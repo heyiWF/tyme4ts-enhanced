@@ -1,4 +1,4 @@
-import {FestivalCategory as Cat, FestivalPeriods, Festivals, FolkFestival, HolidayCalendar, HolidayType, SolarDay} from './tyme.mjs';
+import {DayAlmanac, FestivalCategory as Cat, FestivalPeriods, Festivals, FolkFestival, HolidayCalendar, HolidayType, SolarDay} from './tyme.mjs';
 
 export const eventTypes = {
   holiday: '法定节假日', work: '调休上班日', term: '二十四节气', lunar: '农历节日',
@@ -6,10 +6,12 @@ export const eventTypes = {
   taoist: '道历', foto: '汉传佛历', deity: '民间神诞', hebrew: '希伯来历',
   indian: '印度历', islamic: '伊斯兰历', persian: '波斯历', easter: '复活节相关节日',
   vesak: '佛教节日与月圆日', balinese: '巴厘岛萨卡历',
+  countdown: '倒计时', lunarDay: '农历干支', almanacDay: '老黄历',
 };
 export const sourceLabels = {
   notice: '公告数据', rule: '地区规则', tyme: 'tyme 节日表', folk: '民俗节日表', '6tail': '6tail 纪念日表',
   official: '官方纪念日与活动', foto: '佛历表', taoist: '道历表', yuxiaji: '玉匣记', foreign: '外历节日表',
+  cn: '中国日历',
 };
 export const exportRegions = [...HolidayCalendar.getRegions(), 'IL'];
 const importedNotices = new Map();
@@ -20,6 +22,216 @@ export function importDataset(code, dataset) {
 }
 const calendarSources = {foto: 'foto', taoist: 'taoist', yuxiaji: 'deity', islamic: 'islamic', hebrew: 'hebrew', timeanddate: 'indian'};
 const iso = day => [day.getYear(), day.getMonth(), day.getDay()].map(n => String(n).padStart(2, '0')).join('-');
+const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
+
+/* ---------- 中国大陆：连续假期、补班与逐日信息 ---------- */
+
+export const chinaPresetLabels = {
+  off: '通用导出', holiday: '假期逐日', countdown: '假期 + 倒计时',
+  lunar: '假期 + 农历干支', almanac: '假期 + 农历干支 + 老黄历', full: '全部',
+};
+
+const chinaPresetTypes = {
+  off: null,
+  holiday: ['holiday', 'work'],
+  countdown: ['holiday', 'work', 'countdown'],
+  lunar: ['holiday', 'work', 'lunarDay'],
+  almanac: ['holiday', 'work', 'lunarDay', 'almanacDay'],
+  full: ['holiday', 'work', 'countdown', 'lunarDay', 'almanacDay', 'term', 'lunar', 'folk'],
+};
+
+export function chinaTypes(preset) {
+  const types = chinaPresetTypes[preset];
+  return types ? types.slice() : null;
+}
+
+const dateNumber = (date) => {
+  const [year, month, day] = date.split('-').map(Number);
+  return Date.UTC(year, month - 1, day) / 86400000;
+};
+const isoFromNumber = (number) => {
+  const date = new Date(number * 86400000);
+  return [date.getUTCFullYear(), String(date.getUTCMonth() + 1).padStart(2, '0'), String(date.getUTCDate()).padStart(2, '0')].join('-');
+};
+const nextIso = (date) => isoFromNumber(dateNumber(date) + 1);
+const dayFromIso = (date) => {
+  const [year, month, day] = date.split('-').map(Number);
+  return SolarDay.fromYmd(year, month, day);
+};
+const chinaAliases = {'国庆中秋': ['国庆节', '中秋节']};
+const chinaNames = (names) => {
+  const result = [];
+  for (const raw of names) for (const part of raw.split('、')) {
+    for (const name of chinaAliases[part] || [part]) if (name && !result.includes(name)) result.push(name);
+  }
+  return result;
+};
+
+const chinaPeriodCache = new Map();
+function chinaPeriods(year) {
+  const hit = chinaPeriodCache.get(year);
+  if (hit) return hit;
+  const byDate = new Map();
+  for (let y = year - 1; y <= year + 1; y++) {
+    for (const holiday of HolidayCalendar.of('CN').getDays(y, true)) {
+      const date = iso(holiday.getDay());
+      byDate.set(date, {date, number: dateNumber(date), work: holiday.isWork(), name: holiday.getName()});
+    }
+  }
+  const list = [...byDate.values()].sort((a, b) => a.number - b.number);
+  const periods = [];
+  for (let i = 0; i < list.length;) {
+    if (list[i].work) { i++; continue; }
+    let j = i + 1;
+    while (j < list.length && !list[j].work && list[j].number === list[j - 1].number + 1) j++;
+    const group = list.slice(i, j), names = chinaNames(group.map(day => day.name));
+    const start = group[0].date, end = group[group.length - 1].date;
+    periods.push({start, end, startN: group[0].number, endN: group[group.length - 1].number,
+      total: group.length, names, label: names.join('、')});
+    i = j;
+  }
+  const holidayByDate = new Map();
+  for (const period of periods) {
+    for (let n = period.startN; n <= period.endN; n++) holidayByDate.set(isoFromNumber(n), period);
+  }
+  const workGroups = new Map();
+  for (const workday of list) {
+    if (!workday.work) continue;
+    const names = chinaNames([workday.name]);
+    let best = null;
+    for (const period of periods) {
+      if (!names.some(name => period.names.includes(name))) continue;
+      const distance = Math.min(Math.abs(workday.number - period.startN), Math.abs(workday.number - period.endN));
+      if (!best || distance < best.distance || (distance === best.distance && period.startN >= workday.number && best.period.startN < workday.number)) {
+        best = {period, distance};
+      }
+    }
+    if (!best) continue;
+    const key = best.period.start + '|' + best.period.label;
+    if (!workGroups.has(key)) workGroups.set(key, {period: best.period, days: []});
+    workGroups.get(key).days.push(workday);
+  }
+  const workByDate = new Map();
+  for (const {period, days} of workGroups.values()) {
+    days.sort((a, b) => a.number - b.number);
+    days.forEach((day, index) => workByDate.set(day.date, {
+      label: period.label, index: index + 1, total: days.length,
+      start: days[0].date, end: days[days.length - 1].date,
+    }));
+  }
+  const result = {periods, holidayByDate, workByDate};
+  if (chinaPeriodCache.size >= 8) chinaPeriodCache.delete(chinaPeriodCache.keys().next().value);
+  chinaPeriodCache.set(year, result);
+  return result;
+}
+
+const lunarText = (day) => {
+  const lunar = day.getLunarDay();
+  return `${lunar.getYearSixtyCycle().getName()}年${lunar.getLunarMonth().getName()}${lunar.getName()}`;
+};
+const ganzhiText = (day) => {
+  const lunar = day.getLunarDay();
+  return `${lunar.getYearSixtyCycle().getName()}年 ${lunar.getYearSixtyCycle().getEarthBranch().getZodiac().getName()}年 `
+    + `${lunar.getMonthSixtyCycle().getName()}月 ${lunar.getSixtyCycle().getName()}日`;
+};
+const weekText = (day) => '星期' + WEEK[day.getWeek().getIndex()];
+const termText = (day) => {
+  const termDay = day.getTermDay();
+  return termDay.getDayIndex() === 0 ? termDay.getSolarTerm().getName() : '';
+};
+
+function decorateChinaRows(rows, year) {
+  const {holidayByDate, workByDate} = chinaPeriods(year);
+  for (const row of rows) {
+    if (!row.holiday || row.regions.length !== 1 || row.regions[0] !== 'CN') continue;
+    const day = dayFromIso(row.date);
+    if (row.work) {
+      const work = workByDate.get(row.date);
+      if (!work) continue;
+      row.workPeriod = work;
+      row.detail = [`补班：${work.label} 第${work.index}天/共${work.total}天`, `农历：${lunarText(day)}`, weekText(day)].join('\n');
+    } else {
+      const period = holidayByDate.get(row.date);
+      if (!period) continue;
+      const index = dateNumber(row.date) - period.startN + 1;
+      row.period = {label: period.label, index, total: period.total, start: period.start, end: period.end};
+      row.detail = [`第${index}天/共${period.total}天`, `假期：${period.start} 至 ${period.end}`,
+        `农历：${lunarText(day)}`, weekText(day)].join('\n');
+    }
+  }
+}
+
+function countdownState(number, period, withYear = false) {
+  const name = (withYear ? Number(period.start.slice(0, 4)) + '年' : '') + period.label;
+  if (number >= period.startN && number <= period.endN) {
+    const left = period.endN - number;
+    if (left === 0) return `今天${name}假期结束`;
+    if (left === 1) return `明天${name}假期结束`;
+    if (number === period.startN) return `今天${name}假期`;
+    return `还有${left}天${name}假期结束`;
+  }
+  const days = period.startN - number;
+  if (days === 1) return `明天${name}假期`;
+  if (days === 2) return `后天${name}假期`;
+  return `还有${days}天${name}假期`;
+}
+
+function countdownRow(day, periods) {
+  const number = dateNumber(iso(day));
+  const current = periods.find(period => number >= period.startN && number <= period.endN);
+  const next = periods.find(period => period.startN > number);
+  const target = current || next;
+  if (!target) return null;
+  const spring = periods.find(period => period.names.includes('春节') && period.endN >= number);
+  const text = `『${countdownState(number, target)}』`;
+  const location = spring ? `「${countdownState(number, spring, true)}」` : '';
+  const detail = [text, location, `农历：${lunarText(day)}`, weekText(day)].filter(Boolean).join('\n');
+  return {date: iso(day), last: iso(day), end: nextIso(iso(day)), name: text, types: ['countdown'],
+    group: 'cn', source: 'cn', regions: ['CN'], rawName: true, location, detail};
+}
+
+function lunarRow(day) {
+  const lunar = day.getLunarDay();
+  const summary = `『农历${lunar.getLunarMonth().getName()}${lunar.getName()}』`;
+  const term = termText(day), festivals = Festivals.of(day).getNames();
+  const detail = [`农历：${lunarText(day)}`, `干支：${ganzhiText(day)}`, `公历：${iso(day)} ${weekText(day)}`,
+    term ? `节气：${term}` : '', festivals.length ? `节日：${festivals.join('、')}` : ''].filter(Boolean).join('\n');
+  return {date: iso(day), last: iso(day), end: nextIso(iso(day)), name: summary, types: ['lunarDay'],
+    group: 'cn', source: 'cn', regions: ['CN'], rawName: true, location: ganzhiText(day), detail};
+}
+
+function almanacRow(day) {
+  const almanac = DayAlmanac.fromSolarDay(day), advice = almanac.getDutyAdvice();
+  const duty = almanac.getDuty().getName();
+  const detail = [`建除：${duty}日`, `宜：${advice.getRecommends()}`, `忌：${advice.getAvoids()}`,
+    `冲煞：${almanac.getClash().toString()}`, `农历：${lunarText(day)}`].join('\n');
+  return {date: iso(day), last: iso(day), end: nextIso(iso(day)), name: `『黄历·${duty}日』`, types: ['almanacDay'],
+    group: 'cn', source: 'cn', regions: ['CN'], rawName: true, detail};
+}
+
+/**
+ * 中国大陆增强日程：每日倒计时、农历干支、建除宜忌。
+ * 假期与补班由 regionalYear(..., {china: true}) 逐日标注，这里只追加新类型。
+ */
+export function chinaExtras(year, preset) {
+  const types = chinaPresetTypes[preset];
+  if (!types) return [];
+  const want = new Set(types);
+  if (!['countdown', 'lunarDay', 'almanacDay'].some(type => want.has(type))) return [];
+  const {periods} = chinaPeriods(year), rows = [];
+  let day = SolarDay.fromYmd(year, 1, 1);
+  while (day.getYear() === year) {
+    const next = day.next(1);
+    if (want.has('countdown')) {
+      const row = countdownRow(day, periods);
+      if (row) rows.push(row);
+    }
+    if (want.has('lunarDay')) rows.push(lunarRow(day));
+    if (want.has('almanacDay')) rows.push(almanacRow(day));
+    day = next;
+  }
+  return rows;
+}
 
 function entryType(entry) {
   const source = entry.getSource(), name = entry.getName();
@@ -108,13 +320,15 @@ function collectHolidays(code, year, rows) {
 }
 
 // Each candidate retains its own region, type and source until all filters have matched.
-export function regionalYear(regions, year) {
+// The optional {china: true} enables the mainland subscription labels; the default path stays unchanged.
+export function regionalYear(regions, year, options = {}) {
   const rows = [];
   for (const code of regions) collectHolidays(code, year, rows);
   for (const row of festivalYear(year)) {
     const matches = regions.filter(code => row.regions.includes('*') || row.regions.includes(code) || row.regions.includes(code.split('-')[0]));
     if (matches.length) rows.push({...row, regions: matches});
   }
+  if (options.china && regions.includes('CN')) decorateChinaRows(rows, year);
   return rows;
 }
 
@@ -128,7 +342,10 @@ export function selectEvents(rows, types, sources, skipWeekends) {
     let event = merged.get(key);
     if (!event) {
       event = {date: row.date, last: row.last, end: row.end, name: row.name, work: !!row.work,
-        types: new Set(), regions: new Set(), holidayRegions: new Set(), sources: new Set(), notes: new Set()};
+        types: new Set(), regions: new Set(), holidayRegions: new Set(), sources: new Set(), notes: new Set(),
+        detail: row.detail, location: row.location, rawName: !!row.rawName,
+        period: row.period, workPeriod: row.workPeriod,
+        status: row.work ? 'TENTATIVE' : 'CONFIRMED', transp: row.work ? 'OPAQUE' : 'TRANSPARENT'};
       merged.set(key, event);
     }
     matched.forEach(type => event.types.add(type));
@@ -137,6 +354,11 @@ export function selectEvents(rows, types, sources, skipWeekends) {
       if (row.holiday) event.holidayRegions.add(code);
     }
     event.sources.add(sourceLabels[row.source] || row.source);
+    if (row.detail) event.detail = row.detail;
+    if (row.location) event.location = row.location;
+    if (row.rawName) event.rawName = true;
+    if (row.period) event.period = row.period;
+    if (row.workPeriod) event.workPeriod = row.workPeriod;
     if (row.note) event.notes.add(row.note);
     if (row.scope) event.notes.add(row.scope);
   }

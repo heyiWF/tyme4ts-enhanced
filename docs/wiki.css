@@ -360,4 +360,21 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:24px 0 32px;color:rgba
 .ics-raw summary{cursor:pointer;font-weight:650;color:var(--green);padding:12px 0 8px}
 .ics-raw pre{font-size:12px;line-height:1.7;max-height:340px;overflow:auto}
 #ics-count{margin-left:10px;font-size:12px;color:var(--ink-3)}
+.ics-cn{margin-top:18px;padding-top:15px;border-top:1px dashed var(--line)}
+.ics-cn-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ics-cn-head p{margin:0;max-width:660px;font-size:12px;color:var(--ink-2);line-height:1.7}
+#ics-cn-preset{min-width:268px}
+.ics-cn-options{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--ink-2)}
+.ics-cn-options label{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ics-cn-options input[type=checkbox]{flex:none;margin:0;accent-color:var(--green)}
+.ics-cn-times{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ics-cn-times input[type=time]{width:108px}
+.ics-cn-times input[type=number]{width:78px}
+.ics-cn-times label{font-size:12px}
+#ics-cn-note{flex:1;min-width:180px;color:var(--ink-3);font-size:12px}
+#ics-stats [data-type=countdown]{background:#e4eafa;color:#405789}
+#ics-stats [data-type=lunarDay]{background:#faeed5;color:#735014}
+#ics-stats [data-type=almanacDay]{background:#eee5f4;color:#614374}
+.ics-table.wide{min-width:860px}
 @media(max-width:900px){.ics-config{grid-template-columns:1fr;gap:6px}.pick{max-height:200px}}
+@media(max-width:600px){.ics-cn-head{display:block}#ics-cn-preset{width:100%;margin-top:8px}.ics-cn-options{gap:10px}}

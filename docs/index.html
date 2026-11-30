@@ -506,7 +506,7 @@ const ics = c.toIcs(2025);</pre>
 
   <section id="page-export" class="doc hide">
     <div class="page-heading tone-violet">
-      <div><span class="eyebrow">CALENDAR EXPORT</span><h2>日历导出</h2><p>选择国家或地区，再勾选要导出的假日、节气或历法节日。可在下载前查看全部事件，生成的 ICS 文件可导入 Apple 日历、Outlook 或 Google 日历。</p></div>
+      <div><span class="eyebrow">CALENDAR EXPORT</span><h2>日历导出</h2><p>选择国家或地区，再勾选要导出的假日、节气或历法节日。选择中国大陆后可切换「中国大陆日历」方案，按天导出带「第x天/共x天」的假期与补班，并叠加倒计时、农历、黄历。生成的 ICS 可导入 Apple 日历、Outlook 或 Google 日历。</p></div>
       <span class="page-badge">RFC 5545</span>
     </div>
     <div class="content-panel">
@@ -539,6 +539,31 @@ const ics = c.toIcs(2025);</pre>
           </details>
         </div>
       </div>
+      <div class="ics-cn hide" id="ics-cn-panel">
+        <div class="ics-cn-head">
+          <div>
+            <div class="ics-label">中国大陆日历<span class="note">选择 CN 后可用；选择方案后按天标注</span></div>
+            <p class="note">选择方案后，法定假期与调休补班按天展开，标题含「第x天/共x天」。可叠加每日倒计时、农历干支、建除宜忌与二十四节气；补班可设为 09:00–18:00 并提前提醒。选「通用导出」时保持原有行为。</p>
+          </div>
+          <select id="ics-cn-preset" aria-label="中国大陆日历方案">
+            <option value="off">通用导出（使用上方事件类型）</option>
+            <option value="holiday">中国大陆假期 · 逐日</option>
+            <option value="countdown">假期 + 每日倒计时</option>
+            <option value="lunar">假期 + 农历干支</option>
+            <option value="almanac">假期 + 农历干支 + 老黄历</option>
+            <option value="full">全部（含二十四节气与传统节日）</option>
+          </select>
+        </div>
+        <div class="ics-cn-options" id="ics-cn-options">
+          <label><input id="ics-cn-alarm" type="checkbox" checked>补班日程加提醒</label>
+          <div class="ics-cn-times" id="ics-cn-times">
+            <label>上班 <input id="ics-cn-start" type="time" value="09:00" aria-label="补班上班时间"></label>
+            <label>下班 <input id="ics-cn-end" type="time" value="18:00" aria-label="补班下班时间"></label>
+            <label>提前 <input id="ics-cn-before" type="number" min="0" max="9999" step="1" value="60" aria-label="提前提醒分钟"> 分钟</label>
+          </div>
+          <span class="note" id="ics-cn-note"></span>
+        </div>
+      </div>
       <div class="searchbar ics-actions">
         <button id="ics-preview" type="button">生成预览</button>
         <button id="ics-download" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg><span>下载 .ics</span></button>
@@ -561,8 +586,14 @@ const ics = c.toIcs(2025);</pre>
         <li>节日按本目录收录的日期和地区筛选。子地区继承全国适用的节日，法定安排取所选地区自己的日历。国际日可在所有地区选取。</li>
         <li>同日同名、期间一致的事件会合并，调休上班单独列出。各类型分别计数，一个事件可以属于多个类型。</li>
         <li>公告仅适用于公布的年份和范围。伊斯兰历节日表采用算术回历，可能与当地观月公告相差一天。只需当地放假安排时，可单选法定节假日。</li>
+        <li><strong>中国大陆：</strong>选择方案后，假期与补班按库内连续放假日逐日展开，标题含「第x天/共x天」；补班可设为 09:00–18:00 并提前提醒。未选择方案时，通用导出与旧版一致。「共x天」按连续区间计，个别年份官方通知把相邻周末写作「与周末连休」时，可能与通知的天数相差 1–2 天。倒计时、农历干支与建除宜忌按日生成，五年约 1800 条。</li>
+        <li><strong>订阅：</strong>下载的 .ics 可直接导入；若放到可公开访问的静态地址（例如本 Wiki 所在的 GitHub Pages），在日历应用中添加该 URL 即可订阅，文件更新后客户端会按订阅周期刷新。本页不托管个人生成的文件。</li>
         <li><strong>程序接口：</strong><code>HolidayCalendar.of('CN').toIcs(2026)</code> 可在代码中导出单地区单年的法定节假日；本页的组合筛选在浏览器内完成，不上传任何数据。</li>
       </ul>
+      <details class="ics-advanced">
+        <summary>如何作为订阅日历使用</summary>
+        <p>下载的 .ics 可直接打开导入。若要自动更新，请把文件放到可公开访问的静态地址，再在日历应用中添加该 URL：iPhone 日历 → 添加日历 → 添加订阅日历；Android 日历 → 设置 → 日程导入 → URL 导入；Outlook / Google 日历 → 从 URL 订阅。</p>
+      </details>
     </div>
   </section>
 
@@ -693,7 +724,7 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
 <footer><div class="wrap"><span id="ver"></span> · MIT License · 历法基础来自 6tail/tyme4ts · 全部计算在浏览器本地完成</div></footer>
 
 <script type="module">
-import {eventTypes, sourceLabels, exportRegions, importDataset, regionalYear, selectEvents} from './ics-events.mjs';
+import {eventTypes, sourceLabels, exportRegions, importDataset, regionalYear, selectEvents, chinaExtras, chinaTypes, chinaPresetLabels} from './ics-events.mjs';
 import {DATASETS, VERSION, SOURCES} from './holidays-data.js';
 import {API_FIELDS} from './api-reference.js';
 if (location.hash.startsWith('#api-')) history.scrollRestoration = 'manual';
@@ -1710,7 +1741,13 @@ const icsLabels = (values, label) => [...values].map(label).join('、');
 const icsTypeNames = types => icsLabels(types, type => eventTypes[type]);
 const icsPlaces = regions => icsLabels(regions, icsRegionName);
 
-function icsSummary(ev, multi) {
+function icsSummary(ev, multi, china = false) {
+  if (china) {
+    const places = multi && ev.holidayRegions.size ? icsPlaces(ev.holidayRegions) + ' ' : '';
+    if (ev.rawName) return ev.name;
+    if (ev.period) return places + `「${ev.period.label} 假期」 第${ev.period.index}天/共${ev.period.total}天`;
+    if (ev.workPeriod) return places + `「${ev.workPeriod.label} 补班」 第${ev.workPeriod.index}天/共${ev.workPeriod.total}天`;
+  }
   let name = ev.name;
   if (ev.work && !/上班|（班）/.test(name)) name += '（调休上班）';
   return multi && (ev.types.has('holiday') || ev.work) ? icsPlaces(ev.holidayRegions) + ' ' + name : name;
@@ -1718,8 +1755,8 @@ function icsSummary(ev, multi) {
 
 const icsEscape = (text) => text.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n');
 
-/* RFC 5545：每行至多 75 个 UTF-8 字节，续行空格也计入 */
-function icsFold(line) {
+/* 通用导出沿用改动前的折行行为，保证输出与旧版一致 */
+function icsFoldLegacy(line) {
   let result = '', bytes = 0;
   for (const ch of line) {
     const code = ch.codePointAt(0), width = code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0x10000 ? 3 : 4;
@@ -1730,13 +1767,34 @@ function icsFold(line) {
   return result;
 }
 
+/* RFC 5545：每行至多 75 个 UTF-8 字节，续行空格也计入；不拆开 \n、\,、\; 等转义对 */
+function icsFold(line) {
+  const chars = Array.from(line);
+  let result = '', bytes = 0;
+  for (let i = 0; i < chars.length;) {
+    const escaped = chars[i] === '\\' && i + 1 < chars.length;
+    const token = escaped ? chars[i] + chars[i + 1] : chars[i];
+    let width = 0;
+    for (const ch of token) {
+      const code = ch.codePointAt(0);
+      width += code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0x10000 ? 3 : 4;
+    }
+    if (bytes + width > 75) { result += '\r\n '; bytes = 1; }
+    result += token;
+    bytes += width;
+    i += escaped ? 2 : 1;
+  }
+  return result;
+}
+
 function icsHash(text) {
   let h = 5381;
   for (let i = 0; i < text.length; i++) h = (h * 33 + text.charCodeAt(i)) >>> 0;
   return h.toString(36);
 }
 
-function icsSerialize(cfg, events) {
+/* 通用导出：保持与本次改动前一致，不附加天数、农历、状态或提醒 */
+function icsSerializeStandard(cfg, events) {
   const prop = (key, value) => key + ':' + icsEscape(value);
   const date = s => s.replace(/-/g, '');
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
@@ -1756,15 +1814,127 @@ function icsSerialize(cfg, events) {
       '来源：' + [...ev.sources].join('、'), ...ev.notes].join('\n');
     lines.push('BEGIN:VEVENT', 'UID:' + date(ev.date) + '-' + icsHash(ev.date + ev.name) + suffix + '@tyme-enhanced.wiki',
       'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + date(ev.date), 'DTEND;VALUE=DATE:' + date(ev.end),
-      prop('SUMMARY', icsSummary(ev, cfg.regions.length > 1)), prop('DESCRIPTION', description),
+      prop('SUMMARY', icsSummary(ev, cfg.regions.length > 1, false)), prop('DESCRIPTION', description),
       'CATEGORIES:' + [...[...ev.types].map(t => eventTypes[t]), ...ev.regions].map(icsEscape).join(','), 'END:VEVENT');
+  }
+  return lines.concat('END:VCALENDAR').map(icsFoldLegacy).join('\r\n') + '\r\n';
+}
+
+/* 中国大陆方案：逐日天数、倒计时、农历黄历、补班时间与提醒 */
+function icsSerializeChina(cfg, events) {
+  const prop = (key, value) => key + ':' + icsEscape(value);
+  const date = s => s.replace(/-/g, '');
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+  const lines = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Tyme Enhanced//Wiki Calendar Export//ZH', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+    'X-WR-TIMEZONE:Asia/Shanghai',
+    prop('X-WR-CALNAME', 'Tyme Enhanced ' + cfg.years + ' ' + icsPlaces(cfg.regions) + ' · ' + chinaPresetLabels[cfg.china]),
+    prop('X-WR-CALDESC', [
+      '地区：' + icsPlaces(cfg.regions), '事件类型：' + icsTypeNames(cfg.types),
+      '中国大陆方案：' + chinaPresetLabels[cfg.china],
+      '来源：' + icsLabels(cfg.sources, s => sourceLabels[s]), '略过普通周末：' + (cfg.skipRest ? '是' : '否'),
+      '公告仅适用其公布范围。规则推算与未来年份以当地公告为准。',
+    ].join('\n')),
+  ];
+  for (const ev of events) {
+    // Retain the previous UID for single-day holidays when re-importing a calendar.
+    const suffix = ev.work ? '-work' : ev.last !== ev.date ? '-' + date(ev.last) : '';
+    const summary = icsSummary(ev, cfg.regions.length > 1, true);
+    const meta = ['类型：' + icsTypeNames(ev.types), '地区：' + icsPlaces(ev.regions),
+      '来源：' + [...ev.sources].join('、'), ...ev.notes].join('\n');
+    const description = ev.detail ? ev.detail + '\n\n' + meta : meta;
+    const event = ['BEGIN:VEVENT', 'UID:' + date(ev.date) + '-' + icsHash(ev.date + ev.name) + suffix + '@tyme-enhanced.wiki',
+      'DTSTAMP:' + stamp];
+    if (ev.timed) {
+      event.push('DTSTART:' + date(ev.date) + 'T' + ev.timed.start, 'DTEND:' + date(ev.date) + 'T' + ev.timed.end);
+    } else {
+      event.push('DTSTART;VALUE=DATE:' + date(ev.date), 'DTEND;VALUE=DATE:' + date(ev.end));
+    }
+    event.push(prop('SUMMARY', summary));
+    if (ev.location) event.push(prop('LOCATION', ev.location));
+    event.push(prop('DESCRIPTION', description),
+      'CATEGORIES:' + [...[...ev.types].map(t => eventTypes[t]), ...ev.regions].map(icsEscape).join(','),
+      'STATUS:' + (ev.status || 'CONFIRMED'), 'TRANSP:' + (ev.transp || 'TRANSPARENT'));
+    if (ev.alarm) {
+      event.push('BEGIN:VALARM', 'TRIGGER:-PT' + ev.alarm + 'M', 'ACTION:DISPLAY',
+        prop('DESCRIPTION', summary), 'END:VALARM');
+    }
+    event.push('END:VEVENT');
+    lines.push(...event);
   }
   return lines.concat('END:VCALENDAR').map(icsFold).join('\r\n') + '\r\n';
 }
 
+function icsSerialize(cfg, events) {
+  return cfg.china && cfg.china !== 'off' ? icsSerializeChina(cfg, events) : icsSerializeStandard(cfg, events);
+}
+
 const icsChecked = id => [...$(id).querySelectorAll('input:checked')].map(input => input.value);
-let icsRows = [], icsResult = null, icsPage = 0, icsRevision = 0;
+let icsRows = [], icsResult = null, icsPage = 0, icsRevision = 0, icsPresetTypes = null, icsLockedRegions = null;
 const typePreferences = new Map(), sourcePreferences = new Map();
+const chinaPreset = () => $('ics-cn-preset').value;
+const chinaAlarm = () => $('ics-cn-alarm').checked;
+const chinaTime = (id, fallback) => ($(id).value || fallback).replace(':', '') + '00';
+const chinaBefore = () => {
+  const value = Number($('ics-cn-before').value);
+  return Number.isFinite(value) ? Math.min(9999, Math.max(0, Math.trunc(value))) : 60;
+};
+
+function setRegionLock(locked) {
+  if (locked && !icsLockedRegions) icsLockedRegions = icsChecked('ics-regions');
+  for (const input of $('ics-regions').querySelectorAll('input')) {
+    const isCN = input.value === 'CN';
+    input.disabled = locked && !isCN;
+    if (locked) input.checked = isCN;
+    else if (icsLockedRegions) input.checked = icsLockedRegions.includes(input.value);
+  }
+  if (!locked) icsLockedRegions = null;
+  for (const id of ['ics-region-query', 'ics-region-all', 'ics-region-none']) $(id).disabled = locked;
+}
+
+function updateChinaPanel(hasCN, preset) {
+  if (!hasCN && preset !== 'off') {
+    $('ics-cn-preset').value = 'off';
+    preset = 'off';
+  }
+  $('ics-cn-panel').classList.toggle('hide', !hasCN);
+  const locked = hasCN && preset !== 'off';
+  $('ics-type-label').classList.toggle('hide', locked);
+  $('ics-cats').classList.toggle('hide', locked);
+  document.querySelector('.ics-advanced').classList.toggle('hide', locked);
+  setRegionLock(locked);
+  $('ics-cn-options').classList.toggle('hide', !locked);
+  $('ics-cn-times').classList.toggle('hide', !chinaAlarm());
+  return locked;
+}
+
+function applyChinaAlarm(events) {
+  const on = chinaAlarm();
+  const start = chinaTime('ics-cn-start', '09:00'), end = chinaTime('ics-cn-end', '18:00'), before = chinaBefore();
+  for (const ev of events) {
+    if (!ev.work || !ev.regions.has('CN')) continue;
+    ev.status = 'TENTATIVE';
+    ev.transp = 'OPAQUE';
+    if (on) {
+      ev.timed = {start, end};
+      ev.alarm = before;
+      const label = ($('ics-cn-start').value || '09:00') + '–' + ($('ics-cn-end').value || '18:00');
+      const lines = ev.detail ? ev.detail.split('\n') : [];
+      lines.splice(Math.min(1, lines.length), 0, '补班时间：' + label);
+      ev.detail = lines.join('\n');
+    }
+  }
+}
+
+function applyChinaFormat(events) {
+  for (const ev of events) {
+    if (ev.rawName || ev.period || ev.workPeriod) continue;
+    if (ev.types.has('term') || ev.types.has('lunar') || ev.types.has('folk')) {
+      ev.name = '『' + ev.name + '』';
+      ev.rawName = true;
+    }
+  }
+}
 
 function setIcsStatus(text, error = false) {
   $('ics-status').textContent = text;
@@ -1786,6 +1956,7 @@ function icsChips(id, labels, available, preferences, defaultOn) {
 }
 
 function refreshIcsSources() {
+  if (chinaPreset() !== 'off') return;
   const types = new Set(icsChecked('ics-cats'));
   const matching = icsRows.filter(row => row.types.some(t => types.has(t)));
   $('ics-rest-option').classList.toggle('hide', !matching.some(row => row.weekend));
@@ -1802,13 +1973,16 @@ async function refreshIcsTypes() {
   const revision = ++icsRevision;
   clearIcsResult();
   icsRows = [];
+  icsPresetTypes = null;
   $('ics-cats').replaceChildren();
-  refreshIcsSources();
+  $('ics-sources').replaceChildren();
   $('ics-preview').disabled = $('ics-download').disabled = true;
-  const regions = icsChecked('ics-regions');
+  const preset = chinaPreset();
+  const locked = updateChinaPanel(icsChecked('ics-regions').includes('CN'), preset);
+  const regions = locked ? ['CN'] : icsChecked('ics-regions');
   $('ics-region-count').textContent = `已选 ${regions.length} / ${exportRegions.length}`;
-  const from = $('ics-from'), to = $('ics-to');
   if (!regions.length) { setIcsStatus('请选择至少一个国家或地区。'); return; }
+  const from = $('ics-from'), to = $('ics-to');
   if (!from.value || !to.value || !from.validity.valid || !to.validity.valid) {
     setIcsStatus('请输入 1900 至 2100 之间的整数年份。', true); return;
   }
@@ -1820,10 +1994,19 @@ async function refreshIcsTypes() {
       setIcsStatus(`正在读取 ${year} 年事件…`);
       await new Promise(resolve => setTimeout(resolve, 16));
       if (revision !== icsRevision) return;
-      rows.push(...regionalYear(regions, year));
+      rows.push(...regionalYear(regions, year, locked ? {china: true} : undefined));
+      if (locked) rows.push(...chinaExtras(year, preset));
     }
     icsRows = rows;
     const available = new Set(rows.flatMap(row => row.types));
+    if (locked) {
+      icsPresetTypes = new Set((chinaTypes(preset) || []).filter(type => available.has(type)));
+      const names = [...icsPresetTypes].map(type => eventTypes[type]).join('、');
+      $('ics-cn-note').textContent = icsPresetTypes.size ? '将导出：' + names : '当前方案没有可用事件。';
+      $('ics-preview').disabled = $('ics-download').disabled = !icsPresetTypes.size;
+      setIcsStatus(icsPresetTypes.size ? `中国大陆方案：${chinaPresetLabels[preset]} · 候选 ${rows.length} 条` : '当前方案没有可用事件。');
+      return;
+    }
     const primary = available.has('holiday') ? 'holiday' : available.has('hebrew') ? 'hebrew' : [...available][0];
     icsChips('ics-cats', eventTypes, available, typePreferences, key => key === primary);
     refreshIcsSources();
@@ -1836,29 +2019,42 @@ function initIcs() {
   if ($('ics-regions').childElementCount) return;
   $('ics-regions').innerHTML = exportRegions.map(code => `<label data-r="${code}"><input type="checkbox" value="${code}"${code === region ? ' checked' : ''}><b>${esc(icsRegionName(code))}</b><span>${code}</span></label>`).join('');
   $('ics-from').value = $('ics-to').value = current.getFullYear();
+  $('ics-cn-times').classList.toggle('hide', !chinaAlarm());
   refreshIcsTypes();
 }
 
 function generateIcs() {
-  const types = new Set(icsChecked('ics-cats')), sources = new Set(icsChecked('ics-sources'));
+  const preset = chinaPreset(), locked = preset !== 'off';
+  const regions = locked ? ['CN'] : icsChecked('ics-regions');
+  const types = locked ? new Set(icsPresetTypes || []) : new Set(icsChecked('ics-cats'));
+  const sources = locked
+    ? new Set(icsRows.filter(row => row.types.some(type => types.has(type))).map(row => row.group))
+    : new Set(icsChecked('ics-sources'));
   if (!types.size || !sources.size) {
-    setIcsStatus(types.size ? '请至少选择一个数据来源。' : '请至少选择一种事件类型。', true); return null;
+    setIcsStatus(locked ? '当前方案没有可用事件。' : types.size ? '请至少选择一个数据来源。' : '请至少选择一种事件类型。', true); return null;
   }
-  const regions = icsChecked('ics-regions'), from = $('ics-from').value, to = $('ics-to').value;
-  const years = from === to ? from : from + '-' + to, skipRest = $('ics-rest').checked;
+  const from = $('ics-from').value, to = $('ics-to').value;
+  const years = from === to ? from : from + '-' + to, skipRest = !locked && $('ics-rest').checked;
   const events = selectEvents(icsRows, types, sources, skipRest);
   if (!events.length) { setIcsStatus('当前筛选条件下没有可导出的事件。', true); return null; }
-  const cfg = {regions, years, types, sources, skipRest};
-  const codes = regions.length > 3 ? regions[0] + '+' + (regions.length - 1) + 'regions' : regions.join('+');
-  const file = `tyme-${years}-${codes}-${[...types].join('-')}.ics`;
-  icsResult = {events, multi: regions.length > 1, text: icsSerialize(cfg, events), file};
+  if (locked) {
+    applyChinaAlarm(events);
+    applyChinaFormat(events);
+  }
+  const cfg = {regions, years, types, sources, skipRest, china: preset};
+  const file = locked
+    ? `tyme-cn-${preset}-${years}.ics`
+    : `tyme-${years}-${regions.length > 3 ? regions[0] + '+' + (regions.length - 1) + 'regions' : regions.join('+')}-${[...types].join('-')}.ics`;
+  icsResult = {events, multi: regions.length > 1, china: locked, text: icsSerialize(cfg, events), file};
   icsPage = 0;
   const counts = new Map();
   for (const ev of events) for (const t of ev.types) counts.set(t, (counts.get(t) || 0) + 1);
   $('ics-count').textContent = `共 ${events.length} 个事件`;
   $('ics-stats').innerHTML = Object.keys(eventTypes).filter(t => counts.has(t)).map(t =>
     `<span data-type="${t}">${eventTypes[t]} <b>${counts.get(t)}</b></span>`).join('');
-  $('ics-text').textContent = icsResult.text;
+  $('ics-text').textContent = icsResult.text.length > 300000
+    ? icsResult.text.slice(0, 300000) + '\n\n… 文本较大，已截断显示；下载文件包含完整内容。'
+    : icsResult.text;
   $('ics-result').classList.remove('hide');
   renderIcsPage();
   setIcsStatus(file);
@@ -1866,19 +2062,27 @@ function generateIcs() {
 }
 
 function renderIcsPage() {
-  const {events, multi} = icsResult;
+  const {events, multi, china} = icsResult;
   const pages = Math.ceil(events.length / ICS_PAGE_SIZE);
   const start = icsPage * ICS_PAGE_SIZE, end = Math.min(start + ICS_PAGE_SIZE, events.length);
   $('ics-pager').classList.toggle('hide', pages <= 1);
   $('ics-prev').disabled = icsPage === 0;
   $('ics-next').disabled = icsPage === pages - 1;
   $('ics-page').textContent = `第 ${icsPage + 1} / ${pages} 页 · ${start + 1}–${end} 条`;
+  const detail = events.some(ev => ev.detail);
+  const heads = ['日期', '事件', '事件类型', '地区', '来源'].concat(detail ? ['说明'] : []);
   const rows = events.slice(start, end).map(ev => {
-    const cells = [ev.date === ev.last ? ev.date : ev.date + ' 至 ' + ev.last, icsSummary(ev, multi),
+    const cells = [ev.date === ev.last ? ev.date : ev.date + ' 至 ' + ev.last, icsSummary(ev, multi, china),
       icsTypeNames(ev.types), icsPlaces(ev.regions), [...ev.sources].join('、')];
+    if (detail) {
+      const lines = (ev.detail || '').split('\n');
+      if (ev.types.has('countdown')) lines.shift();
+      cells.push(lines.slice(0, 2).join(' · '));
+    }
     return '<tr>' + cells.map(value => '<td>' + esc(value) + '</td>').join('') + '</tr>';
   });
-  $('ics-list').innerHTML = '<table class="ics-table"><thead><tr><th>日期</th><th>事件</th><th>事件类型</th><th>地区</th><th>来源</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>';
+  $('ics-list').innerHTML = '<table class="ics-table' + (detail ? ' wide' : '') + '"><thead><tr>'
+    + heads.map(head => '<th>' + head + '</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table>';
 }
 
 $('ics-prev').onclick = () => { icsPage--; renderIcsPage(); };
@@ -1889,6 +2093,12 @@ $('ics-region-all').onclick = () => { $('ics-regions').querySelectorAll('label:n
 $('ics-region-none').onclick = () => { $('ics-regions').querySelectorAll('input').forEach(i => { i.checked = false; }); refreshIcsTypes(); };
 ['ics-from', 'ics-to'].forEach(id => { $(id).oninput = refreshIcsTypes; });
 $('ics-rest').onchange = () => { clearIcsResult(); refreshIcsSources(); };
+$('ics-cn-preset').onchange = refreshIcsTypes;
+$('ics-cn-alarm').onchange = () => {
+  $('ics-cn-times').classList.toggle('hide', !chinaAlarm());
+  clearIcsResult();
+};
+['ics-cn-start', 'ics-cn-end', 'ics-cn-before'].forEach(id => { $(id).oninput = clearIcsResult; });
 for (const [id, prefs] of [['ics-cats', typePreferences], ['ics-sources', sourcePreferences]]) {
   $(id).onchange = e => {
     const input = e.target;

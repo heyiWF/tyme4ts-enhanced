@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {exportRegions, importDataset, regionalYear, selectEvents, sourceLabels} from '../docs/ics-events.mjs';
+import {chinaExtras, chinaTypes, exportRegions, importDataset, regionalYear, selectEvents, sourceLabels} from '../docs/ics-events.mjs';
 import {Festivals, HolidayCalendar, SolarDay} from '../docs/tyme.mjs';
 
 const year = (...regions) => regionalYear(regions, 2026);
+const chinaYear = (value) => regionalYear(['CN'], value, {china: true});
 const select = (rows, ...types) => selectEvents(rows, new Set(types), new Set(Object.keys(sourceLabels)), true);
 
 describe('Wiki ICS regional export', () => {
@@ -80,5 +81,65 @@ describe('Wiki ICS regional export', () => {
         assert.equal(activity.end, '2026-04-27');
         const previous = select(regionalYear(['CN'], 2024), 'activity');
         assert.deepEqual(previous, []);
+    });
+
+    it('labels every mainland holiday day with its period index and total', () => {
+        const events = select(chinaYear(2026), 'holiday');
+        const day = (date) => events.find(e => e.date === date);
+        assert.deepEqual(day('2026-01-01').period, {label: '元旦', index: 1, total: 3, start: '2026-01-01', end: '2026-01-03'});
+        assert.equal(day('2026-02-15').period.index, 1);
+        assert.equal(day('2026-02-23').period.index, 9);
+        assert.equal(day('2026-02-23').period.total, 9);
+    });
+
+    it('groups mainland make-up workdays by their holiday', () => {
+        const events = select(chinaYear(2026), 'work');
+        const work = (date) => events.find(e => e.date === date);
+        assert.deepEqual(work('2026-02-14').workPeriod, {label: '春节', index: 1, total: 2, start: '2026-02-14', end: '2026-02-28'});
+        assert.equal(work('2026-02-28').workPeriod.index, 2);
+        assert.equal(work('2026-09-20').workPeriod.label, '国庆节');
+        assert.equal(work('2026-10-10').workPeriod.index, 2);
+    });
+
+    it('joins adjacent mid-autumn and national-day holidays into one period', () => {
+        const events = select(chinaYear(2023), 'holiday');
+        const first = events.find(e => e.date === '2023-09-29'), last = events.find(e => e.date === '2023-10-06');
+        assert.equal(first.period.label, '中秋节、国庆节');
+        assert.equal(first.period.total, 8);
+        assert.equal(last.period.index, 8);
+    });
+
+    it('keeps the generic mainland export free of daily period labels', () => {
+        const events = select(year('CN'), 'holiday');
+        assert.ok(events.length);
+        assert.ok(events.every(e => !e.period && !e.workPeriod && !e.detail));
+        assert.equal(events.find(e => e.date === '2026-01-01').name, '元旦');
+    });
+
+    it('adds countdown, lunar and almanac rows for the mainland preset', () => {
+        const rows = chinaExtras(2026, 'full');
+        assert.deepEqual([...new Set(rows.flatMap(r => r.types))].sort(), ['almanacDay', 'countdown', 'lunarDay']);
+        assert.equal(rows.length, 365 * 3);
+        const countdown = rows.find(r => r.types.includes('countdown') && r.date === '2026-01-01');
+        assert.equal(countdown.name, '『今天元旦假期』');
+        assert.equal(countdown.location, '「还有45天2026年春节假期」');
+        const lunar = rows.find(r => r.types.includes('lunarDay') && r.date === '2026-02-17');
+        assert.equal(lunar.name, '『农历正月初一』');
+        assert.match(lunar.location, /^丙午年 马年 /);
+        const almanac = rows.find(r => r.types.includes('almanacDay') && r.date === '2026-02-17');
+        assert.match(almanac.detail, /^建除：/);
+        assert.match(almanac.detail, /宜：/);
+        assert.match(almanac.detail, /忌：/);
+    });
+
+    it('keeps non-mainland holiday labels untouched', () => {
+        const events = select(regionalYear(['HK'], 2026), 'holiday');
+        assert.ok(events.length && events.every(e => !e.period));
+    });
+
+    it('exposes the mainland preset type lists', () => {
+        assert.deepEqual(chinaTypes('holiday'), ['holiday', 'work']);
+        assert.ok(chinaTypes('full').includes('almanacDay'));
+        assert.equal(chinaTypes('off'), null);
     });
 });
