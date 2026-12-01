@@ -232,7 +232,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink-3);f
       <button data-page="regions"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg>地区</button>
       <button data-page="export"><svg viewBox="0 0 24 24"><path d="M12 3v10m-3.5-3.5L12 13l3.5-3.5M5 15v3a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-3"/></svg>导出</button>
       <button data-page="calendars"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(30 12 12)"/></svg>历法</button>
-      <button data-page="data"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7"/></svg>数据</button>
+      <button data-page="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>关于</button>
     </nav>
   </div>
 </header>
@@ -668,13 +668,13 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
     </div>
   </section>
 
-  <section id="page-data" class="doc hide">
+  <section id="page-about" class="doc hide">
     <div class="page-heading tone-gold">
-      <div><span class="eyebrow">DATA &amp; LICENSE</span><h2>数据来源与许可</h2><p>数据分别来自官方资料、开源数据与传统文本，核验程度与许可逐项说明。凡无公开算法的栏目（原版吉数、三级时辰吉凶、出版社运程文案），一律标注为「推演」，不与原版数值混同。</p></div>
-      <span class="page-badge">可复核</span>
+      <div><span class="eyebrow">ABOUT &amp; DATA</span><h2>关于本站</h2><p>Tyme Enhanced 是多历法与通胜 TypeScript 引擎，覆盖公历、农历、干支、节气、神煞、择日与 78 个地区的节假日。本页汇总数据来源、核验方式、许可与友情链接；凡无公开算法的栏目，一律标注为「推演」，不与原版数值混同。</p></div>
+      <span class="page-badge">MIT · 可复核</span>
     </div>
 
-    <div class="stats" id="data-stats"></div>
+    <div class="stats" id="about-stats"></div>
     <div class="content-panel">
       <h3>官方资料与接入状态</h3>
       <p id="source-checked"></p>
@@ -717,6 +717,110 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
         <li>原版「今日吉数」「吉祥生肖排名」：无公开算法，本库仅给出可复算的推演值。</li>
         <li>回历与观月历的逐日差异：本库分别提供算术回历、乌姆库拉表与 Diyanet 近似算法，均不能代替当地观月公告。</li>
       </ul>
+    </div>
+
+    <div class="content-panel">
+      <h3>友情链接</h3>
+      <p>以下列出本项目直接使用的上游资料、同类开源项目和中国节假日订阅实现，便于核对数据、比较算法或自行扩展。许可以各仓库为准；链接不构成本项目对其数据适用范围或未来变更的认证。官方公告、天文台与政府年度表见上方「官方资料与接入状态」。</p>
+
+      <h3>历法与通胜基础</h3>
+      <div class="source-grid">
+        <article class="source-card">
+          <span class="source-status">历法基础 · MIT</span>
+          <h4><a href="https://github.com/6tail/tyme4ts" target="_blank" rel="noopener noreferrer">6tail/tyme4ts ↗</a></h4>
+          <p>Tyme 的 TypeScript 实现：公历、农历、藏历、回历、节气、干支、生肖、月相与法定假日。</p>
+        </article>
+        <article class="source-card">
+          <span class="source-status">通胜数据 · MIT</span>
+          <h4><a href="https://github.com/6tail/lunar-typescript" target="_blank" rel="noopener noreferrer">6tail/lunar-typescript ↗</a></h4>
+          <p>农历、老黄历、佛历、道历、节日、宜忌、神煞与彭祖百忌；本库四张节日表由此解析生成。</p>
+        </article>
+        <article class="source-card">
+          <span class="source-status">多语言 · MIT</span>
+          <h4>Lunar 系列</h4>
+          <p><a href="https://github.com/6tail/lunar-java" target="_blank" rel="noopener noreferrer">lunar-java</a> · <a href="https://github.com/6tail/lunar-python" target="_blank" rel="noopener noreferrer">lunar-python</a> · <a href="https://github.com/6tail/lunar-go" target="_blank" rel="noopener noreferrer">lunar-go</a> · <a href="https://github.com/6tail/lunar-php" target="_blank" rel="noopener noreferrer">lunar-php</a> · <a href="https://github.com/6tail/lunar-csharp" target="_blank" rel="noopener noreferrer">lunar-csharp</a></p>
+          <p class="note">多语言实现，便于逐字段对照老黄历输出。</p>
+        </article>
+        <article class="source-card">
+          <span class="source-status">多语言 · MIT</span>
+          <h4>Tyme 系列</h4>
+          <p><a href="https://github.com/6tail/tyme4j" target="_blank" rel="noopener noreferrer">tyme4j</a> · <a href="https://github.com/6tail/tyme4py" target="_blank" rel="noopener noreferrer">tyme4py</a> · <a href="https://github.com/6tail/tyme4go" target="_blank" rel="noopener noreferrer">tyme4go</a> · <a href="https://github.com/6tail/tyme4php" target="_blank" rel="noopener noreferrer">tyme4php</a> · <a href="https://github.com/6tail/tyme4rs" target="_blank" rel="noopener noreferrer">tyme4rs</a> · <a href="https://github.com/6tail/tyme4swift" target="_blank" rel="noopener noreferrer">tyme4swift</a></p>
+          <p class="note">Java / Python / Go / PHP / Rust / Swift 移植，可用于跨语言验收与算法对照。</p>
+        </article>
+      </div>
+
+      <h3>中国节假日与订阅日历</h3>
+      <div class="source-grid">
+        <article class="source-card">
+          <span class="source-status">订阅日历 · ICS</span>
+          <h4><a href="https://github.com/lanceliao/china-holiday-calender" target="_blank" rel="noopener noreferrer">lanceliao/china-holiday-calender ↗</a></h4>
+          <p>中国法定节假日、调休、补班 ICS 订阅与节假日 API；对应 <a href="https://www.shuyz.com/posts/china-holiday-calender" target="_blank" rel="noopener noreferrer">shuyz.com 的订阅日历</a>。</p>
+        </article>
+        <article class="source-card">
+          <span class="source-status">订阅日历 · MIT</span>
+          <h4><a href="https://github.com/YangH9/ChinaCalendar" target="_blank" rel="noopener noreferrer">YangH9/ChinaCalendar ↗</a></h4>
+          <p>中国节日、纪念日、调休、二十四节气、天干地支农历的 ICS 订阅；对应 <a href="https://yangh9.github.io/ChinaCalendar" target="_blank" rel="noopener noreferrer">yangh9.github.io/ChinaCalendar</a>。</p>
+        </article>
+        <article class="source-card">
+          <span class="source-status">节假日判断 · MIT</span>
+          <h4><a href="https://github.com/LKI/chinese-calendar" target="_blank" rel="noopener noreferrer">LKI/chinese-calendar ↗</a></h4>
+          <p>判断某日是否为中国法定节假日/工作日，可用于交叉核对调休安排。</p>
+        </article>
+      </div>
+
+      <h3>其他历法算法与数据</h3>
+      <div class="source-grid">
+        <article class="source-card">
+          <span class="source-status">藏历 · MIT</span>
+          <h4><a href="https://github.com/stonelf/zangli" target="_blank" rel="noopener noreferrer">stonelf/zangli ↗</a></h4>
+          <p>藏历与公历转换；本库藏历数据来源。</p>
+        </article>
+        <article class="source-card">
+          <span class="source-status">藏历/蒙古历/不丹历 · MIT</span>
+          <h4><a href="https://github.com/hnw/date-tibetan" target="_blank" rel="noopener noreferrer">hnw/date-tibetan ↗</a></h4>
+          <p>Phugpa 藏历、蒙古历与不丹历计算；本库相关模块的参考实现。</p>
+        </article>
+        <article class="source-card">
+          <span class="source-status">缅甸历 · MIT</span>
+          <h4><a href="https://github.com/yan9a/mcal" target="_blank" rel="noopener noreferrer">yan9a/mcal ↗</a></h4>
+          <p>缅甸历计算；本库缅甸历参考实现。</p>
+        </article>
+        <article class="source-card">
+          <span class="source-status">韩国阴历 · MIT</span>
+          <h4><a href="https://github.com/usingsky/korean_lunar_calendar_js" target="_blank" rel="noopener noreferrer">usingsky/korean_lunar_calendar_js ↗</a></h4>
+          <p>韩国阴历与公历转换。</p>
+        </article>
+        <article class="source-card">
+          <span class="source-status">尼泊尔历 · MIT</span>
+          <h4><a href="https://github.com/anishbhimgc/django-bikram-sambat" target="_blank" rel="noopener noreferrer">anishbhimgc/django-bikram-sambat ↗</a></h4>
+          <p>Bikram Sambat 日期与年度月长表；本库尼泊尔历数据参考。</p>
+        </article>
+        <article class="source-card">
+          <span class="source-status">泰国阴历 · MIT</span>
+          <h4><a href="https://github.com/hmmbug/pythaidate" target="_blank" rel="noopener noreferrer">hmmbug/pythaidate ↗</a></h4>
+          <p>泰国阴历（Chulasakarat）日期转换。</p>
+        </article>
+        <article class="source-card">
+          <span class="source-status">越南农历 · MIT</span>
+          <h4><a href="https://github.com/beiryu/vn-skills" target="_blank" rel="noopener noreferrer">beiryu/vn-skills ↗</a></h4>
+          <p>越南本地化日期与农历工具；本库越南农历参考。</p>
+        </article>
+        <article class="source-card">
+          <span class="source-status">斯里兰卡节假日 · MIT</span>
+          <h4><a href="https://github.com/Dilshan-H/srilanka-holidays" target="_blank" rel="noopener noreferrer">Dilshan-H/srilanka-holidays ↗</a></h4>
+          <p>斯里兰卡官方节假日 JSON/CSV/ICS 与 API；本库斯里兰卡节假日数据来源之一。</p>
+        </article>
+        <article class="source-card">
+          <span class="source-status">斯里兰卡节假日 · CC BY 4.0</span>
+          <h4><a href="https://github.com/HiranthaSandaruwan/sri-lanka-public-holidays" target="_blank" rel="noopener noreferrer">HiranthaSandaruwan/sri-lanka-public-holidays ↗</a></h4>
+          <p>斯里兰卡公共、银行与 mercantile 假日及 Poya 日；本库斯里兰卡节假日数据来源之一。</p>
+        </article>
+        <article class="source-card">
+          <span class="source-status">民俗资料 · Apache-2.0</span>
+          <h4><a href="https://github.com/jangviktor-web/nihaixia-app" target="_blank" rel="noopener noreferrer">jangviktor-web/nihaixia-app ↗</a></h4>
+          <p>《玉匣记》神明诞辰资料的整理来源；本库神诞表据此转录。</p>
+        </article>
+      </div>
     </div>
   </section>
 </main>
@@ -1528,7 +1632,7 @@ function renderRegionDetail() {
 }
 
 
-function renderData() {
+function renderAbout() {
   $('source-checked').textContent = '资料核验日期：' + SOURCES.verifiedOn;
   $('official-sources').innerHTML = SOURCES.sources.map((s) => `<article class="source-card"><span class="source-status">${esc(s.status)} · ${esc(s.format)}</span><h4><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)} ↗</a></h4><p>${esc(s.scope)}</p><p class="note">${esc(s.boundary)}</p></article>`).join('');
   const stat = Festivals.getStat();
@@ -1550,7 +1654,7 @@ function renderData() {
   ];
   $('audit-note').textContent = '已核验表示与所列官方年度表逐日匹配，仅适用于每份表的范围，不承诺未来不修订。规则推算、传统民俗与待核验数据不计入该数量。天文台独立对照覆盖 4,390 个农历日期与 288 个节气；2057 年存在已记录的 30 日差异，详见逐项核验报告。';
 
-  $('data-stats').innerHTML = cards.map((c) =>
+  $('about-stats').innerHTML = cards.map((c) =>
     `<div class="s"><b>${esc(c[1])}</b><span>${esc(c[0])}</span><em>${esc(c[2])}</em></div>`).join('');
 }
 
@@ -1569,12 +1673,13 @@ $('region').onchange = (e) => {
 $('genname').onclick = () => renderNames(almanac());
 $('q').oninput = () => renderFields();
 
-const TABS = ['almanac', 'fields', 'festivals', 'regions', 'export', 'calendars', 'data'];
+const TABS = ['almanac', 'fields', 'festivals', 'regions', 'export', 'calendars', 'about'];
 
 function hashPage() {
   if (location.hash.startsWith('#api-')) return 'fields';
   const h = location.hash.replace('#', '');
-  return h.indexOf('tab-') === 0 ? h.slice(4) : '';
+  const page = h.indexOf('tab-') === 0 ? h.slice(4) : '';
+  return page === 'data' ? 'about' : page;
 }
 
 
@@ -2132,7 +2237,7 @@ function activate(page, scroll) {
   if (page === 'regions') { renderRegionCards(); renderRegionDetail(); }
   if (page === 'export') initIcs();
   if (page === 'calendars') { if (!$('cdate').value) $('cdate').value = todayStr(); renderCalendars(); }
-  if (page === 'data') renderData();
+  if (page === 'about') renderAbout();
   if (scroll) window.scrollTo({top: 0, behavior: 'smooth'});
 }
 

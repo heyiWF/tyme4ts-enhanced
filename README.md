@@ -14,7 +14,7 @@
 
 零运行时依赖，提供 CJS、ESM 与 TypeScript 声明，适合日历应用、节日聚合、通胜展示和跨语言移植。
 
-[在线 Wiki](https://heyiWF.github.io/tyme4ts-enhanced/) · [开发文档与 138 个字段示例](https://heyiWF.github.io/tyme4ts-enhanced/#tab-fields) · [官方资料与接入状态](./docs/SOURCES.md) · [逐项核验报告](./docs/DATA-REVIEW.md) · [历史审查报告](./docs/AUDIT.md) · [移植指南](./docs/PORTING.md) · [变更记录](./CHANGELOG.md)
+[在线 Wiki](https://heyiWF.github.io/tyme4ts-enhanced/) · [关于与友情链接](https://heyiWF.github.io/tyme4ts-enhanced/#tab-about) · [开发文档与 138 个字段示例](https://heyiWF.github.io/tyme4ts-enhanced/#tab-fields) · [官方资料与接入状态](./docs/SOURCES.md) · [逐项核验报告](./docs/DATA-REVIEW.md) · [历史审查报告](./docs/AUDIT.md) · [移植指南](./docs/PORTING.md) · [变更记录](./CHANGELOG.md)
 
 当前仓库版本 **1.16.0**：78 个地区代码、159 份数据文件，其中 **138 份已核验年度表、2,234 条日期记录**；另有 21 份待核验文件，不进入官方日历接口和 Wiki 自动导入。已完成原定六项优先接入：日本、台湾机关办公日历、香港天文台对照、美国 OPM、全国科普月、全民阅读活动周。本次未发布 npm 包；注册表版本可能晚于仓库。
 
@@ -541,3 +541,35 @@ npm run docs      # 构建并同步 docs/tyme.mjs
 本仓库是 [tyme4ts](https://github.com/6tail/tyme4ts) 的衍生作品：上游部分版权归 **6tail** 所有；本仓库的修改与扩展部分（含各国历法模块、斯里兰卡节假日数据及配套测试、文档与站点）版权归 **heyiWF** 所有。两部分代码以 MIT 许可发布，完整声明见 [LICENSE](./LICENSE)。第三方数据保留各自许可：英国公告为 OGL v3.0、日本为 PDL 1.0，部分斯里兰卡文件为 CC BY 4.0；HKO 数据及其他官方资料保留出处和适用条款，详见 SOURCES.md。代码的 MIT 许可不覆盖这些数据条款。
 
 ICS 仅提供日期级解析和有限年度循环转换；`COUNT`、`UNTIL`、多值规则、`EXDATE` 等无法无损表达的事件保留在 `getUnsupported()`，不会悄悄转为永久循环。`getOneOffDays()` 只包含没有 RRULE 的起始日，时区和复杂循环需由调用方处理。
+
+---
+
+## 十七、友情链接
+
+> 以下列出本项目直接使用的上游资料、同类开源项目和中国节假日订阅实现，便于核对数据、比较算法或自行扩展。许可以各仓库为准；链接不构成本项目对其数据适用范围或未来变更的认证。在线版见 [Wiki 关于页](https://heyiWF.github.io/tyme4ts-enhanced/#tab-about)；官方公告、天文台与政府年度表见 [docs/SOURCES.md](./docs/SOURCES.md)。
+
+### 历法与通胜基础
+
+- [6tail/tyme4ts](https://github.com/6tail/tyme4ts) — Tyme 的 TypeScript 实现，支持公历、农历、藏历、回历、节气、干支、生肖、月相与法定假日；本库的历法基础。
+- [6tail/lunar-typescript](https://github.com/6tail/lunar-typescript) — 农历、老黄历、佛历、道历、节日、宜忌、神煞、彭祖百忌等数据与算法；本库四张节日表由此解析生成。
+- [6tail/lunar-java](https://github.com/6tail/lunar-java) · [lunar-python](https://github.com/6tail/lunar-python) · [lunar-go](https://github.com/6tail/lunar-go) · [lunar-php](https://github.com/6tail/lunar-php) · [lunar-csharp](https://github.com/6tail/lunar-csharp) — Lunar 系列的多语言实现，便于逐字段对照老黄历输出。
+- [6tail/tyme4j](https://github.com/6tail/tyme4j) · [tyme4py](https://github.com/6tail/tyme4py) · [tyme4go](https://github.com/6tail/tyme4go) · [tyme4php](https://github.com/6tail/tyme4php) · [tyme4rs](https://github.com/6tail/tyme4rs) · [tyme4swift](https://github.com/6tail/tyme4swift) — Tyme 的 Java / Python / Go / PHP / Rust / Swift 移植，可用于跨语言验收与算法对照。
+
+### 中国节假日与订阅日历
+
+- [lanceliao/china-holiday-calender](https://github.com/lanceliao/china-holiday-calender) — 中国法定节假日、调休、补班 ICS 订阅与节假日 API；对应 [shuyz.com 的「中国节假日补班日历订阅」](https://www.shuyz.com/posts/china-holiday-calender)。
+- [YangH9/ChinaCalendar](https://github.com/YangH9/ChinaCalendar) — 中国节日、纪念日、调休、二十四节气、天干地支农历的 ICS 订阅；对应 [yangh9.github.io/ChinaCalendar](https://yangh9.github.io/ChinaCalendar)。
+- [LKI/chinese-calendar](https://github.com/LKI/chinese-calendar) — 判断某日是否为中国法定节假日/工作日，可用于交叉核对调休安排。
+
+### 其他历法算法与数据
+
+- [stonelf/zangli](https://github.com/stonelf/zangli) — 藏历与公历转换；本库藏历数据来源。
+- [hnw/date-tibetan](https://github.com/hnw/date-tibetan) — 藏历（Phugpa）、蒙古历与不丹历计算；本库相关模块的参考实现。
+- [yan9a/mcal](https://github.com/yan9a/mcal) — 缅甸历计算；本库缅甸历参考实现。
+- [usingsky/korean_lunar_calendar_js](https://github.com/usingsky/korean_lunar_calendar_js) — 韩国阴历与公历转换。
+- [anishbhimgc/django-bikram-sambat](https://github.com/anishbhimgc/django-bikram-sambat) — 尼泊尔 Bikram Sambat 日期与年度月长表。
+- [hmmbug/pythaidate](https://github.com/hmmbug/pythaidate) — 泰国阴历（Chulasakarat）日期转换。
+- [beiryu/vn-skills](https://github.com/beiryu/vn-skills) — 越南本地化日期与农历工具。
+- [Dilshan-H/srilanka-holidays](https://github.com/Dilshan-H/srilanka-holidays) — 斯里兰卡官方节假日 JSON/CSV/ICS 与 API。
+- [HiranthaSandaruwan/sri-lanka-public-holidays](https://github.com/HiranthaSandaruwan/sri-lanka-public-holidays) — 斯里兰卡公共、银行与 mercantile 假日及 Poya 日（CC BY 4.0）。
+- [jangviktor-web/nihaixia-app](https://github.com/jangviktor-web/nihaixia-app) — 《玉匣记》神明诞辰资料的整理来源（Apache-2.0），本库神诞表据此转录。
