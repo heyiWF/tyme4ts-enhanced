@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {chinaExtras, chinaTypes, exportRegions, importDataset, regionalYear, selectEvents, sourceLabels} from '../docs/ics-events.mjs';
+import {chinaExtras, chinaTypes, chinaWorkTiming, exportRegions, importDataset, regionalYear, selectEvents, sourceLabels} from '../docs/ics-events.mjs';
 import {Festivals, HolidayCalendar, SolarDay} from '../docs/tyme.mjs';
 
 const year = (...regions) => regionalYear(regions, 2026);
@@ -101,6 +101,16 @@ describe('Wiki ICS regional export', () => {
         assert.equal(work('2026-10-10').workPeriod.index, 2);
     });
 
+    it('anchors shifts in Beijing time and preserves reminders at the start of work', () => {
+        const timing = (start, end, minutes) => chinaWorkTiming('2026-01-04', start, end, minutes);
+        assert.deepEqual(timing('00:15', '09:00', 0), {
+            start: '20260103T161500Z', end: '20260104T010000Z', trigger: 'PT0M',
+        });
+        assert.equal(timing('09:00', '18:00', 60).trigger, '-PT60M');
+        for (const end of ['08:59', '09:00', '']) assert.throws(() => timing('09:00', end, 0), RangeError);
+        for (const minutes of [NaN, -1, 0.5, 10000]) assert.throws(() => timing('09:00', '18:00', minutes), RangeError);
+    });
+
     it('joins adjacent mid-autumn and national-day holidays into one period', () => {
         const events = select(chinaYear(2023), 'holiday');
         const first = events.find(e => e.date === '2023-09-29'), last = events.find(e => e.date === '2023-10-06');
@@ -114,6 +124,26 @@ describe('Wiki ICS regional export', () => {
         assert.ok(events.length);
         assert.ok(events.every(e => !e.period && !e.workPeriod && !e.detail));
         assert.equal(events.find(e => e.date === '2026-01-01').name, '元旦');
+    });
+
+    it('exports a complete cross-year holiday once with an exclusive end, even for a single selected year', () => {
+        const span = y => regionalYear(['CN'], y, {china: 'span'});
+        const a = span(2023), b = span(2024);
+        for (const rows of [a, b, [...a, ...b]]) {
+            const events = select(rows, 'holiday', 'work');
+            const newYear = events.filter(e => e.date === '2023-12-30');
+            assert.equal(newYear.length, 1);
+            assert.equal(newYear[0].last, '2024-01-01');
+            assert.equal(newYear[0].end, '2024-01-02');
+            assert.match(newYear[0].name, /元旦.*共3天/);
+            assert.ok(events.filter(e => e.work).every(e => e.date === e.last));
+        }
+    });
+
+    it('does not invent a holiday period or countdown from festival rules alone', () => {
+        const events = select(regionalYear(['CN'], 2098, {china: 'holiday'}), 'holiday');
+        assert.ok(events.length && events.every(e => !e.period));
+        assert.deepEqual(chinaExtras(2098, 'countdown'), []);
     });
 
     it('adds countdown, lunar and almanac rows for the mainland preset', () => {

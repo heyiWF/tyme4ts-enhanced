@@ -18,6 +18,7 @@ const importedNotices = new Map();
 
 export function importDataset(code, dataset) {
   HolidayCalendar.of(code).importJson(JSON.stringify(dataset));
+  if (code === 'CN') chinaPeriodCache.clear();
   for (const day of dataset.days || []) importedNotices.set(code + '|' + day.date, {dataset, day});
 }
 const calendarSources = {foto: 'foto', taoist: 'taoist', yuxiaji: 'deity', islamic: 'islamic', hebrew: 'hebrew', timeanddate: 'indian'};
@@ -27,13 +28,14 @@ const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
 /* ---------- 中国大陆：连续假期、补班与逐日信息 ---------- */
 
 export const chinaPresetLabels = {
-  off: '通用导出', holiday: '假期逐日', countdown: '假期 + 倒计时',
+  off: '通用导出', holiday: '假期逐日', span: '整段假期', countdown: '假期 + 倒计时',
   lunar: '假期 + 农历干支', almanac: '假期 + 农历干支 + 老黄历', full: '全部',
 };
 
 const chinaPresetTypes = {
   off: null,
   holiday: ['holiday', 'work'],
+  span: ['holiday', 'work'],
   countdown: ['holiday', 'work', 'countdown'],
   lunar: ['holiday', 'work', 'lunarDay'],
   almanac: ['holiday', 'work', 'lunarDay', 'almanacDay'],
@@ -43,6 +45,19 @@ const chinaPresetTypes = {
 export function chinaTypes(preset) {
   const types = chinaPresetTypes[preset];
   return types ? types.slice() : null;
+}
+
+// The export form supplies minute-precision Beijing time. UTC preserves the instant on import.
+export function chinaWorkTiming(date, start, end, minutes) {
+  const clock = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+  if (!clock.test(start) || !clock.test(end) || end <= start) {
+    throw new RangeError('请填写补班时间，下班时间须晚于当天的上班时间。');
+  }
+  if (!Number.isInteger(minutes) || minutes < 0 || minutes > 9999) {
+    throw new RangeError('提前提醒时间须为 0 至 9999 之间的整数分钟。');
+  }
+  const utc = time => new Date(date + 'T' + time + ':00+08:00').toISOString().replace(/[-:]/g, '').replace('.000Z', 'Z');
+  return {start: utc(start), end: utc(end), trigger: minutes ? '-PT' + minutes + 'M' : 'PT0M'};
 }
 
 const dateNumber = (date) => {
@@ -74,7 +89,9 @@ function chinaPeriods(year) {
   const byDate = new Map();
   for (let y = year - 1; y <= year + 1; y++) {
     for (const holiday of HolidayCalendar.of('CN').getDays(y, true)) {
-      const date = iso(holiday.getDay());
+      const day = holiday.getDay(), date = iso(day);
+      // A recurrence gives a festival date, but cannot establish the length of a public holiday.
+      if (!day.getLegalHoliday() && !importedNotices.has('CN|' + date)) continue;
       byDate.set(date, {date, number: dateNumber(date), work: holiday.isWork(), name: holiday.getName()});
     }
   }
@@ -140,7 +157,7 @@ const termText = (day) => {
   return termDay.getDayIndex() === 0 ? termDay.getSolarTerm().getName() : '';
 };
 
-function decorateChinaRows(rows, year) {
+function decorateChinaRows(rows, year, span) {
   const {holidayByDate, workByDate} = chinaPeriods(year);
   for (const row of rows) {
     if (!row.holiday || row.regions.length !== 1 || row.regions[0] !== 'CN') continue;
@@ -153,6 +170,15 @@ function decorateChinaRows(rows, year) {
     } else {
       const period = holidayByDate.get(row.date);
       if (!period) continue;
+      if (span) {
+        row.name = `「${period.label} 假期」 共${period.total}天`;
+        row.rawName = true;
+        row.date = period.start;
+        row.last = period.end;
+        row.end = nextIso(period.end);
+        row.detail = `假期：${period.start} 至 ${period.end}`;
+        continue;
+      }
       const index = dateNumber(row.date) - period.startN + 1;
       row.period = {label: period.label, index, total: period.total, start: period.start, end: period.end};
       row.detail = [`第${index}天/共${period.total}天`, `假期：${period.start} 至 ${period.end}`,
@@ -218,7 +244,8 @@ export function chinaExtras(year, preset) {
   if (!types) return [];
   const want = new Set(types);
   if (!['countdown', 'lunarDay', 'almanacDay'].some(type => want.has(type))) return [];
-  const {periods} = chinaPeriods(year), rows = [];
+  const periods = want.has('countdown') ? chinaPeriods(year).periods : [], rows = [];
+  if (!periods.length && !want.has('lunarDay') && !want.has('almanacDay')) return rows;
   let day = SolarDay.fromYmd(year, 1, 1);
   while (day.getYear() === year) {
     const next = day.next(1);
@@ -324,11 +351,13 @@ function collectHolidays(code, year, rows) {
 export function regionalYear(regions, year, options = {}) {
   const rows = [];
   for (const code of regions) collectHolidays(code, year, rows);
+  if (options.china && regions.includes('CN')) decorateChinaRows(rows, year, options.china === 'span');
+  // Holiday-only presets do not need the daily festival catalogue.
+  if (options.china && chinaPresetTypes[options.china] && options.china !== 'full') return rows;
   for (const row of festivalYear(year)) {
     const matches = regions.filter(code => row.regions.includes('*') || row.regions.includes(code) || row.regions.includes(code.split('-')[0]));
     if (matches.length) rows.push({...row, regions: matches});
   }
-  if (options.china && regions.includes('CN')) decorateChinaRows(rows, year);
   return rows;
 }
 
