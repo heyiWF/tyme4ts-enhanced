@@ -28,7 +28,7 @@ const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
 /* ---------- 中国大陆：连续假期、补班与逐日信息 ---------- */
 
 export const chinaPresetLabels = {
-  off: '通用导出', holiday: '假期逐日', span: '整段假期', countdown: '假期 + 倒计时',
+  off: '通用导出', holiday: '假期逐日', span: '整段假期', festivalDay: '只导出节日当天', countdown: '假期 + 倒计时',
   lunar: '假期 + 农历干支', almanac: '假期 + 农历干支 + 老黄历', full: '全部',
 };
 
@@ -36,6 +36,7 @@ const chinaPresetTypes = {
   off: null,
   holiday: ['holiday', 'work'],
   span: ['holiday', 'work'],
+  festivalDay: ['holiday'],
   countdown: ['holiday', 'work', 'countdown'],
   lunar: ['holiday', 'work', 'lunarDay'],
   almanac: ['holiday', 'work', 'lunarDay', 'almanacDay'],
@@ -350,8 +351,20 @@ function collectHolidays(code, year, rows) {
 // The optional {china: true} enables the mainland subscription labels; the default path stays unchanged.
 export function regionalYear(regions, year, options = {}) {
   const rows = [];
-  for (const code of regions) collectHolidays(code, year, rows);
-  if (options.china && regions.includes('CN')) decorateChinaRows(rows, year, options.china === 'span');
+  for (const code of regions) {
+    if (code === 'CN' && options.china === 'festivalDay') {
+      for (const rule of HolidayCalendar.of(code).getRules()) {
+        const day = rule.getDay(year);
+        if (!day) continue;
+        const date = iso(day);
+        rows.push({date, last: date, end: iso(day.next(1)), name: rule.getName(), types: ['holiday'],
+          group: 'rule', source: 'rule', regions: [code], holiday: true});
+      }
+    } else {
+      collectHolidays(code, year, rows);
+    }
+  }
+  if (options.china && options.china !== 'festivalDay' && regions.includes('CN')) decorateChinaRows(rows, year, options.china === 'span');
   // Holiday-only presets do not need the daily festival catalogue.
   if (options.china && chinaPresetTypes[options.china] && options.china !== 'full') return rows;
   for (const row of festivalYear(year)) {

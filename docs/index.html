@@ -543,12 +543,13 @@ const ics = c.toIcs(2025);</pre>
         <div class="ics-cn-head">
           <div>
             <div class="ics-label">中国大陆日历</div>
-            <p class="note">假期可逐日标注或整段导出。补班可按北京时间设置上下班和提醒时间。</p>
+            <p class="note">可只导出节日当天，也可逐日或整段导出假期。补班可按北京时间设置上下班和提醒时间。</p>
           </div>
           <select id="ics-cn-preset" aria-label="中国大陆日历方案">
             <option value="off">通用导出（使用上方事件类型）</option>
             <option value="holiday">中国大陆假期 · 逐日</option>
             <option value="span">中国大陆假期 · 整段</option>
+            <option value="festivalDay">只导出节日当天</option>
             <option value="countdown">假期 + 每日倒计时</option>
             <option value="lunar">假期 + 农历干支</option>
             <option value="almanac">假期 + 农历干支 + 老黄历</option>
@@ -1999,7 +2000,7 @@ function updateChinaPanel(hasCN, preset) {
   $('ics-cats').classList.toggle('hide', locked);
   document.querySelector('.ics-advanced').classList.toggle('hide', locked);
   setRegionLock(locked);
-  $('ics-cn-options').classList.toggle('hide', !locked);
+  $('ics-cn-options').classList.toggle('hide', !locked || !chinaTypes(preset)?.includes('work'));
   $('ics-cn-times').classList.toggle('hide', !chinaAlarm());
   return locked;
 }

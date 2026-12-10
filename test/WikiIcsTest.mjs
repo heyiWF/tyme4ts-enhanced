@@ -92,6 +92,27 @@ describe('Wiki ICS regional export', () => {
         assert.equal(day('2026-02-23').period.total, 9);
     });
 
+    it('exports each mainland festival on its actual date as a one-day event', () => {
+        const rows = regionalYear(['CN'], 2026, {china: 'festivalDay'});
+        assert.deepEqual(chinaTypes('festivalDay'), ['holiday']);
+        assert.deepEqual(chinaExtras(2026, 'festivalDay'), []);
+        const events = select(rows, 'holiday', 'work');
+        assert.deepEqual(events.map(e => [e.name, e.date]), [
+            ['元旦', '2026-01-01'], ['春节', '2026-02-17'], ['清明节', '2026-04-05'],
+            ['劳动节', '2026-05-01'], ['端午节', '2026-06-19'], ['中秋节', '2026-09-25'], ['国庆节', '2026-10-01'],
+        ]);
+        for (const event of events) {
+            assert.equal(event.last, event.date);
+            assert.equal(Date.parse(event.end) - Date.parse(event.date), 86400000);
+            assert.ok(!event.work && !event.period);
+        }
+    });
+
+    it('keeps both festivals when Mid-Autumn Festival falls on National Day', () => {
+        const events = select(regionalYear(['CN'], 2020, {china: 'festivalDay'}), 'holiday');
+        assert.deepEqual(new Set(events.filter(e => e.date === '2020-10-01').map(e => e.name)), new Set(['中秋节', '国庆节']));
+    });
+
     it('groups mainland make-up workdays by their holiday', () => {
         const events = select(chinaYear(2026), 'work');
         const work = (date) => events.find(e => e.date === date);
