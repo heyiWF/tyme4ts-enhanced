@@ -1,10 +1,10 @@
 # 数据逐项核验报告
 
-首轮核验 2026-11-02，本次增量核验于 **2026-11-23** 更新，逐表核验日期见 JSON 清单。本次目标是让“已核验”能够追溯到独立官方来源，不能以规则算得出、测试通过或第三方汇编一致代替官方证据。
+首轮核验 2026-11-02，最近一次增量核验于 **2026-12-13** 更新，逐表核验日期见 JSON 清单。本次目标是让“已核验”能够追溯到独立官方来源，不能以规则算得出、测试通过或第三方汇编一致代替官方证据。
 
 ## 年度数据清单
 
-仓库共 159 份年度/州级文件：**138 份已核验年度表、2,234 条记录**，另有 **21 份待核验文件、251 条记录**。日期记录包含补班及机关普通周末。逐行日期、名称、工作日标记、状态、来源及范围见 [JSON 清单](../data/quality-review.json)（Wiki 内为 [data-review.json](./data-review.json)）。
+仓库共 164 份年度/州级文件：**143 份已核验年度表、2,317 条记录**，另有 **21 份待核验文件、251 条记录**。日期记录包含补班及机关普通周末。逐行日期、名称、工作日标记、状态、来源及范围见 [JSON 清单](../data/quality-review.json)（Wiki 内为 [data-review.json](./data-review.json)）。
 
 | 地区与范围 | 年份 | 表数 | 核验方法 |
 | --- | --- | ---: | --- |
@@ -12,6 +12,10 @@
 | 台湾政府机关办公日历 | 2025–2027 | 3 | 人事行政总处附件逐月转录，118/120/121 个休息日，只有 2025 年列补班。普通周末一并列入 |
 | 美国 OPM 常规联邦工作安排 | 2011–2030 | 20 | 年度表逐行对照；实际公历年归档，共 209 日；不含地区性就职日和临时总统行政休假 |
 | 英国三个银行假日地区 | 2019–2028 | 30 | GOV.UK JSON 独立快照与年度生成；保留一次性公告、替代日 |
+| 澳门 | 2027 | 1 | [特区政府年表](https://www.gov.mo/zh-hant/public-holidays/year-2027/?noredirect=zh_hant)的首张表，20 个公众假期。公共行政人员的 2 个半天豁免、6 个补假另列，未并入 |
+| 菲律宾 | 2027 | 1 | [总统公告第 1427 号](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/7/102791)规定的 18 个非工作日，2 月 25 日为工作日。第二条明确两项伊斯兰节日另行公告 |
+| 南非 | 2026–2027 | 2 | [全国年表](https://www.gov.za/about-sa/public-holidays)结合[总统公告](https://www.presidency.gov.za/president-ramaphosa-declares-election-day-4-november-2026-public-holiday)补列 2026-11-04 选举日。2027-12-26 为星期日，依周日补假规则并对照[政府公报 52178](https://www.education.gov.za/Portals/0/Documents/Publications/2025/Published%202027%20School%20Calendar.pdf?ver=2025-02-28-142145-627)及[西开普政府列表](https://www.westerncape.gov.za/education/school-calendar)列入 12 月 27 日。排除学校专属假日 |
+| 香港 | 2027 | 1 | [政府公告](https://www.info.gov.hk/gia/general/202605/15/P2026051400304p.htm)列明星期日以外 17 日，农历年初二逢星期日，改列初四。11 月 27 日[政府青年网站](https://www.youth.gov.hk/en/cultural-leisure/stories/6cc5a6ef-2957-413d-9349-bcbe6e788880)更新订阅说明，另列雇员法定假日，两者适用范围不同 |
 | 新加坡 | 2025–2027 | 3 | MOM 全年日期集合；星期日补假有休息日适用条件，不将星期六自动补到周一 |
 | 印度尼西亚 | 2026–2027 | 2 | 三部长联合决定中全国假日 17/18 日，不含共同休假；观月结果仍以最终公告为准 |
 | 斯里兰卡公众假日 | 2027 | 1 | 公报 2493/05 与央行 B/P 名单逐日对照，共 25 日。普通银行周末及商业分类另计 |
@@ -52,11 +56,11 @@
 
 这 21 份文件保留原始署名与 `verification: 'pending'`，便于后续逐项修复，但**不进入 OfficialHolidayCalendar，Wiki 也不自动导入**。手动使用 `HolidayCalendar.fromJson()` 仍由调用方选择，README 明示其状态。
 
-中国大陆全国 2001–2026 的既有调休编码、其他国家推算规则，以及原有佛历、道历、神诞和民俗文本，不属于这 138 份年度表的认证范围。新增七项中国纪念日设立年及丰收节依据已在上次审查中逐条记录；科普月和阅读活动周本次作为独立多日活动接入，不转换为法定放假。
+中国大陆全国 2001–2026 的既有调休编码、其他国家推算规则，以及原有佛历、道历、神诞和民俗文本，不属于这 143 份年度表的认证范围。新增七项中国纪念日设立年及丰收节依据已在上次审查中逐条记录；科普月和阅读活动周本次作为独立多日活动接入，不转换为法定放假。
 
 ## 复核入口
 
-- [official-review.json](../scripts/fixtures/official-review.json)：11 份公告的独立日期、区间与补班集合，附逐表来源。
+- [official-review.json](../scripts/fixtures/official-review.json)：15 份公告的独立日期、区间与补班集合，附逐表来源。
 - [taiwan-office.json](../scripts/fixtures/taiwan-office.json)：机关日历附件来源、放假区间、补班和全年总数；年度输出中的哈希针对规范化转录 JSON，不是 PDF 字节。
 - [opm-holidays.json](../scripts/fixtures/opm-holidays.json)：独立转录行、原文星期和勘误。
 - [hko-calendar.json](../scripts/fixtures/hko-calendar.json)：每年来源、原始日期行哈希、月起点、节气；原始日期行另附 hko-rows.json。

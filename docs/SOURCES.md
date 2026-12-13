@@ -1,6 +1,6 @@
 # 官方资料、接入状态与更新方法
 
-首轮核验：2026-11-02；最近增量复核：2026-11-23。原“下一步优先接入”六项已按原顺序完成。逐日清单见 [data/quality-review.json](../data/quality-review.json)，核验边界、已知差异和待核验项见 [DATA-REVIEW.md](./DATA-REVIEW.md)。
+首轮核验于 2026-11-02 完成。2026-12-13 补充香港、澳门、菲律宾 2027 年和南非 2026、2027 年公众假期。逐日清单见 [data/quality-review.json](../data/quality-review.json)，核验边界、已知差异和待核验项见 [DATA-REVIEW.md](./DATA-REVIEW.md)。
 
 ## 六项优先接入的结果
 
@@ -34,6 +34,8 @@
 | 波兰 | 12 月 24 日自 2025 年起放假 | [议会公布的休假法](https://isap.sejm.gov.pl/isap.nsf/download.xsp/WDU20250000296/O/D20250296.pdf) |
 | 意大利 | 10 月 4 日圣方济各节自 2026 年起为全国假日 | [第 151 号法律](https://www.normattiva.it/eli/id/2025/10/10/25G00153/CONSOLIDATED/20260925) |
 | 美国加州 | 3 月 31 日自 2026 年起改称农场工人日 | [加州劳资关系部公告](https://dir.ca.gov/OPRL/Important_Notices_Archive/03-30-2026.pdf) |
+| 澳门 | 只取全年公众假期 | [特区政府年表](https://www.gov.mo/zh-hant/public-holidays/year-2027/?noredirect=zh_hant) |
+| 菲律宾 | 2027 年已公布的全国休假日，开斋节和古尔邦节另行公布 | [第 1427 号公告](https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/7/102791) |
 | 南非 | 2026 年 11 月 4 日为全国一次性选举公休日 | [总统府公告](https://www.presidency.gov.za/president-ramaphosa-declares-election-day-4-november-2026-public-holiday) |
 | 泰国 | 2026 年 12 月 16 日为一次性政府公休日，金融机构另有同日公告 | [泰国政府公告](https://thailand.go.th/public/issue-focus-detail/cabinet-declares-16-december-a-special-government-holiday-for-royal-cremation-ceremony)、[泰国央行公告](https://www.bot.or.th/content/dam/bot/documents/en/news-and-media/news/2026/news-20261117.pdf) |
 | 马来西亚 | 2027 年 6 月 8 日回历新年补假适用于以周日为周休的地区，吉打、吉兰丹及登嘉楼除外 | [假期法第 3 条](https://www.kabinet.gov.my/storage/2024/11/1951_12_31_act369.pdf)、[雪兰莪机构日历](https://nmrr.gov.my/storage/7JnPDHJfyP97xyRG858sBUnWTejICGSO2MyB1XSC.pdf) |

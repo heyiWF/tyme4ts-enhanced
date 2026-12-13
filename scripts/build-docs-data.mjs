@@ -21,6 +21,7 @@ const datasets = files.map((file) => JSON.parse(readFileSync(join(DIR, file), 'u
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 const sources = JSON.parse(readFileSync('data/sources.json', 'utf8'));
 copyFileSync('data/quality-review.json', 'docs/data-review.json');
+copyFileSync('LICENSE', 'docs/LICENSE.txt');
 
 const header = `/**
  * 逐年节假日公告数据（自动生成，请勿手工编辑）

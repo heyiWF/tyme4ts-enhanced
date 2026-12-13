@@ -1102,5 +1102,13 @@
     "expression": "[FestivalOrdinals.get('全国中小学生安全教育日', SolarDay.fromYmd(2026,3,30)), FestivalOrdinals.get('中国农民丰收节', SolarDay.fromYmd(2024,9,22))]",
     "description": "三月最后一个星期一对应2026年第31个安全教育日；2024年秋分为9月22日，对应第7个丰收节。错误的月日返回null。",
     "parameters": "先按实际规则确定日期；不能用上一年的月日硬编码浮动纪念日。"
+  },
+  {
+    "id": "api-139",
+    "group": "神煞",
+    "title": "可切换通胜",
+    "expression": "a.getTungShing('cnlunar')",
+    "description": "按日选择宜忌、神煞、冲肖、方位及吉时的来源。宋韶光逐日表缺失时返回 null。",
+    "parameters": "默认 tyme，可传 cnlunar、folk、weighted 或 new MasterSungCalendar(records)。"
   }
 ]

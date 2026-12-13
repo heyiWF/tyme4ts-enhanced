@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import {execFileSync} from 'node:child_process';
+import {createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
@@ -10,11 +11,18 @@ const report = JSON.parse(execFileSync(process.execPath, [process.env.npm_execpa
 const files = new Set(report.files.map((f) => f.path));
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 for (const file of [pkg.main, pkg.module, pkg.types, ...Object.values(pkg.exports['.']),
-    'README.md', 'LICENSE', 'data/holidays/GB-2026.json', 'data/holidays/JP-2020.json',
+    'README.md', 'LICENSE', 'dist/lib/mastersung.json', 'data/holidays/GB-2026.json', 'data/holidays/JP-2020.json',
     'data/holidays/TW-2026.json', 'data/holidays/TW-2027.json', 'data/holidays/US-2027.json', 'data/quality-review.json']) {
     assert(files.has(file.replace(/^\.\//, '')), `Published package is missing ${file}`);
 }
 for (const file of files) {
     assert(!/^(?:\.tmp-|node_modules\/|test\/|docs\/)/.test(file), `Unexpected package file: ${file}`);
+}
+assert.deepEqual(readFileSync('dist/lib/mastersung.json'), readFileSync('docs/mastersung.json'));
+assert.equal([...files].filter(file => file.endsWith('mastersung.json')).length, 1);
+for (const entry of [createRequire(import.meta.url)(pkg.name), await import(pkg.name)]) {
+    const {DayAlmanac} = entry;
+    assert.equal(DayAlmanac.fromYmd(2026,12,12).getTungShing('mastersung')?.grade, '中吉');
+    assert.equal(DayAlmanac.fromYmd(2015,4,15).getTungShing('mastersung'), null);
 }
 console.log(`Package verified: ${files.size} files; CJS, ESM, types, README, license and holiday data present`);

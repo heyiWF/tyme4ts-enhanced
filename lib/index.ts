@@ -43,3 +43,4 @@ export * from './festival/catalog';
 export * from './almanac/extra';
 export * from './text/folk';
 export * from './almanac/day-almanac';
+export * from './almanac/tung-shing';

@@ -1517,5 +1517,16 @@ export const API_FIELDS = [
     "output": "[\n  {\n    \"id\": \"CN:全国中小学生安全教育日\",\n    \"ordinal\": 31,\n    \"region\": \"CN\",\n    \"scope\": \"当地纪念日的举办序号\",\n    \"sources\": [\n      \"https://www.moe.gov.cn/srcsite/A06/s3325/202503/t20250331_1185528.html\",\n      \"https://www.moe.gov.cn/jyb_xxgk/xxgk_jyta/jyta_jcys/201611/t20161104_287709.html\"\n    ],\n    \"verifiedOn\": \"2026-11-10\"\n  },\n  {\n    \"id\": \"CN:中国农民丰收节\",\n    \"ordinal\": 7,\n    \"region\": \"CN\",\n    \"scope\": \"当地纪念日的举办序号\",\n    \"sources\": [\n      \"https://nmfsj.moa.gov.cn/xwzx_25646/ywjj/202508/t20250815_6476482.htm\",\n      \"https://nmfsj.moa.gov.cn/xwzx_25646/ywjj/201809/t20180903_6156728.htm\"\n    ],\n    \"verifiedOn\": \"2026-11-10\"\n  }\n]",
     "returns": "(FestivalOrdinalInfo | null)[]",
     "code": "import {DayAlmanac, FestivalOrdinals, SolarDay} from 'tyme4ts-enhanced';\n\nconst a = DayAlmanac.fromYmd(2025, 4, 3);\nconst value = [FestivalOrdinals.get('全国中小学生安全教育日', SolarDay.fromYmd(2026,3,30)), FestivalOrdinals.get('中国农民丰收节', SolarDay.fromYmd(2024,9,22))];\n// 返回类型：(FestivalOrdinalInfo | null)[]\nconsole.log(value);"
+  },
+  {
+    "id": "api-139",
+    "group": "神煞",
+    "title": "可切换通胜",
+    "expression": "a.getTungShing('cnlunar')",
+    "description": "按日选择宜忌、神煞、冲肖、方位及吉时的来源。宋韶光逐日表缺失时返回 null。",
+    "parameters": "默认 tyme，可传 cnlunar、folk、weighted 或 new MasterSungCalendar(records)。",
+    "output": "{\n  \"method\": \"cnlunar\",\n  \"recommends\": [\n    \"经络\",\n    \"纳财\",\n    \"栽种\",\n    \"牧养\",\n    \"安葬\",\n    \"筑堤防\",\n    \"塞穴\",\n    \"补垣\",\n    \"立券交易\",\n    \"酝酿\",\n    \"纳畜\",\n    \"覃恩\",\n    \"恤孤茕\",\n    \"雪冤\",\n    \"安抚边境\",\n    \"选将\",\n    \"裁制\"\n  ],\n  \"avoids\": [\n    \"祭祀\",\n    \"出行\",\n    \"结婚姻\",\n    \"宴会\",\n    \"嫁娶\",\n    \"安床\",\n    \"修造\",\n    \"求医疗病\",\n    \"上表章\",\n    \"上官\",\n    \"进人口\",\n    \"竖柱上梁\",\n    \"开市\",\n    \"修置产室\",\n    \"开渠\",\n    \"穿井\",\n    \"上册\",\n    \"颁诏\",\n    \"施恩\",\n    \"招贤\",\n    \"举正直\",\n    \"宣政事\",\n    \"布政事\",\n    \"庆赐\",\n    \"出师\",\n    \"临政\",\n    \"纳采\",\n    \"搬移\",\n    \"疗目\",\n    \"营建\",\n    \"修宫室\",\n    \"开仓\",\n    \"整手足甲\",\n    \"针刺\",\n    \"祈福\",\n    \"求嗣\",\n    \"解除\",\n    \"远回\"\n  ],\n  \"clash\": \"猴\",\n  \"directions\": {\n    \"joy\": \"南\",\n    \"wealth\": \"南\",\n    \"fortune\": \"东南\",\n    \"yang\": \"东\",\n    \"yin\": \"东南\"\n  },\n  \"goodGods\": [\n    \"五合\",\n    \"五富\",\n    \"大葬\",\n    \"鸣吠\",\n    \"不守塚\",\n    \"王日\",\n    \"天医\",\n    \"福厚\",\n    \"吉庆\",\n    \"普护\",\n    \"兵吉\"\n  ],\n  \"badGods\": [\n    \"黄沙\",\n    \"殃败\",\n    \"五鬼\",\n    \"血支\",\n    \"游祸\",\n    \"归忌\",\n    \"宝日\"\n  ],\n  \"luckyHours\": [\n    \"子\",\n    \"丑\",\n    \"辰\",\n    \"巳\",\n    \"未\",\n    \"戌\"\n  ],\n  \"reason\": \"协纪规则 · 从忌不从宜。中次：凶胜于吉，遇德从宜亦从忌，不遇从忌不从宜。\"\n}",
+    "returns": "TungShingReading",
+    "code": "import {DayAlmanac} from 'tyme4ts-enhanced';\n\nconst a = DayAlmanac.fromYmd(2025, 4, 3);\nconst value = a.getTungShing('cnlunar');\n// 返回类型：TungShingReading\nconsole.log(value);"
   }
 ];

@@ -1,6 +1,38 @@
 {
-  "verifiedOn": "2026-11-23",
+  "verifiedOn": "2026-12-13",
   "sources": [
+    {
+      "title": "澳门 · 公众假期",
+      "status": "已接入",
+      "format": "特区政府年表",
+      "url": "https://www.gov.mo/zh-hant/public-holidays/year-2027/?noredirect=zh_hant",
+      "scope": "澳门 2027 年公众假期共 20 天。另列的公共行政人员补假和半天豁免不计入。",
+      "boundary": "区分公众假期与强制性假日，未合并公共行政人员专用日期。"
+    },
+    {
+      "title": "菲律宾 · 总统公告",
+      "status": "已接入",
+      "format": "最高法院电子图书馆法令原文",
+      "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/7/102791",
+      "scope": "菲律宾 2027 年第 1427 号公告已定的 10 个常规假日与 8 个特别非工作日。开斋节和古尔邦节待另行公布。",
+      "boundary": "2 月 25 日为特别工作日，非休假或调休补班。伊斯兰节日日期须另查总统公告。"
+    },
+    {
+      "title": "香港 · 政府公众假期公告",
+      "status": "已接入",
+      "format": "政府新闻公报",
+      "url": "https://www.info.gov.hk/gia/general/202605/15/P2026051400304p.htm",
+      "scope": "香港 2027 年公众假期，共 17 天，含农历年初四补假。",
+      "boundary": "略去普通星期日。雇员法定假日另有适用范围。"
+    },
+    {
+      "title": "南非 · 全国公众假日",
+      "status": "已接入",
+      "format": "政府年表与专项公告",
+      "url": "https://www.gov.za/about-sa/public-holidays",
+      "scope": "2026、2027 年各 14 天，含周日顺延的补假。",
+      "boundary": "2026 年选举日与 2027 年善意节补假另查专项来源，详见核验报告。"
+    },
     {
       "title": "英国 · GOV.UK 银行假日",
       "status": "已接入",

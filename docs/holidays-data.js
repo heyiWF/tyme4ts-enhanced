@@ -2,7 +2,7 @@
  * 逐年节假日公告数据（自动生成，请勿手工编辑）
  *
  * 由 scripts/build-docs-data.mjs 从 data/holidays/*.json 生成。
- * 覆盖 CN-2027、CN-NX-2025、CN-NX-2026、CN-XJ-2025、CN-XJ-2026、EG-2026、GB-2019、GB-2020、GB-2021、GB-2022、GB-2023、GB-2024、GB-2025、GB-2026、GB-2027、GB-2028、GB-NIR-2019、GB-NIR-2020、GB-NIR-2021、GB-NIR-2022、GB-NIR-2023、GB-NIR-2024、GB-NIR-2025、GB-NIR-2026、GB-NIR-2027、GB-NIR-2028、GB-SCT-2019、GB-SCT-2020、GB-SCT-2021、GB-SCT-2022、GB-SCT-2023、GB-SCT-2024、GB-SCT-2025、GB-SCT-2026、GB-SCT-2027、GB-SCT-2028、ID-2026、ID-2027、JP-1955、JP-1956、JP-1957、JP-1958、JP-1959、JP-1960、JP-1961、JP-1962、JP-1963、JP-1964、JP-1965、JP-1966、JP-1967、JP-1968、JP-1969、JP-1970、JP-1971、JP-1972、JP-1973、JP-1974、JP-1975、JP-1976、JP-1977、JP-1978、JP-1979、JP-1980、JP-1981、JP-1982、JP-1983、JP-1984、JP-1985、JP-1986、JP-1987、JP-1988、JP-1989、JP-1990、JP-1991、JP-1992、JP-1993、JP-1994、JP-1995、JP-1996、JP-1997、JP-1998、JP-1999、JP-2000、JP-2001、JP-2002、JP-2003、JP-2004、JP-2005、JP-2006、JP-2007、JP-2008、JP-2009、JP-2010、JP-2011、JP-2012、JP-2013、JP-2014、JP-2015、JP-2016、JP-2017、JP-2018、JP-2019、JP-2020、JP-2021、JP-2022、JP-2023、JP-2024、JP-2025、JP-2026、JP-2027、LK-2025、LK-2026、LK-2027、MY-2025、MY-2026、MY-2027、SG-2025、SG-2026、SG-2027、TH-2025、TH-2026、TH-2027、TW-2025、TW-2026、TW-2027、US-2011、US-2012、US-2013、US-2014、US-2015、US-2016、US-2017、US-2018、US-2019、US-2020、US-2021、US-2022、US-2023、US-2024、US-2025、US-2026、US-2027、US-2028、US-2029、US-2030，另有马来西亚 13 个州级增补文件。
+ * 覆盖 CN-2027、CN-NX-2025、CN-NX-2026、CN-XJ-2025、CN-XJ-2026、EG-2026、GB-2019、GB-2020、GB-2021、GB-2022、GB-2023、GB-2024、GB-2025、GB-2026、GB-2027、GB-2028、GB-NIR-2019、GB-NIR-2020、GB-NIR-2021、GB-NIR-2022、GB-NIR-2023、GB-NIR-2024、GB-NIR-2025、GB-NIR-2026、GB-NIR-2027、GB-NIR-2028、GB-SCT-2019、GB-SCT-2020、GB-SCT-2021、GB-SCT-2022、GB-SCT-2023、GB-SCT-2024、GB-SCT-2025、GB-SCT-2026、GB-SCT-2027、GB-SCT-2028、HK-2027、ID-2026、ID-2027、JP-1955、JP-1956、JP-1957、JP-1958、JP-1959、JP-1960、JP-1961、JP-1962、JP-1963、JP-1964、JP-1965、JP-1966、JP-1967、JP-1968、JP-1969、JP-1970、JP-1971、JP-1972、JP-1973、JP-1974、JP-1975、JP-1976、JP-1977、JP-1978、JP-1979、JP-1980、JP-1981、JP-1982、JP-1983、JP-1984、JP-1985、JP-1986、JP-1987、JP-1988、JP-1989、JP-1990、JP-1991、JP-1992、JP-1993、JP-1994、JP-1995、JP-1996、JP-1997、JP-1998、JP-1999、JP-2000、JP-2001、JP-2002、JP-2003、JP-2004、JP-2005、JP-2006、JP-2007、JP-2008、JP-2009、JP-2010、JP-2011、JP-2012、JP-2013、JP-2014、JP-2015、JP-2016、JP-2017、JP-2018、JP-2019、JP-2020、JP-2021、JP-2022、JP-2023、JP-2024、JP-2025、JP-2026、JP-2027、LK-2025、LK-2026、LK-2027、MO-2027、MY-2025、MY-2026、MY-2027、PH-2027、SG-2025、SG-2026、SG-2027、TH-2025、TH-2026、TH-2027、TW-2025、TW-2026、TW-2027、US-2011、US-2012、US-2013、US-2014、US-2015、US-2016、US-2017、US-2018、US-2019、US-2020、US-2021、US-2022、US-2023、US-2024、US-2025、US-2026、US-2027、US-2028、US-2029、US-2030、ZA-2026、ZA-2027，另有马来西亚 13 个州级增补文件。
  */
 export const VERSION = "1.16.0";
 
@@ -2599,6 +2599,85 @@ export const DATASETS = [
    {
     "date": "2028-12-26",
     "name": "Boxing Day"
+   }
+  ]
+ },
+ {
+  "region": "HK",
+  "year": 2027,
+  "mode": "replace",
+  "source": "https://www.info.gov.hk/gia/general/202605/15/P2026051400304p.htm",
+  "scope": "香港公众假期，列出星期日以外的 17 天，含农历年初四补假。与《雇佣条例》法定假日的范围不同",
+  "verification": "official",
+  "verifiedOn": "2026-12-12",
+  "days": [
+   {
+    "date": "2027-01-01",
+    "name": "元旦"
+   },
+   {
+    "date": "2027-02-06",
+    "name": "农历年初一"
+   },
+   {
+    "date": "2027-02-08",
+    "name": "农历年初三"
+   },
+   {
+    "date": "2027-02-09",
+    "name": "农历年初四（补假）"
+   },
+   {
+    "date": "2027-03-26",
+    "name": "耶稣受难节"
+   },
+   {
+    "date": "2027-03-27",
+    "name": "耶稣受难节翌日"
+   },
+   {
+    "date": "2027-03-29",
+    "name": "复活节星期一"
+   },
+   {
+    "date": "2027-04-05",
+    "name": "清明节"
+   },
+   {
+    "date": "2027-05-01",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-05-13",
+    "name": "佛诞"
+   },
+   {
+    "date": "2027-06-09",
+    "name": "端午节"
+   },
+   {
+    "date": "2027-07-01",
+    "name": "香港特别行政区成立纪念日"
+   },
+   {
+    "date": "2027-09-16",
+    "name": "中秋节翌日"
+   },
+   {
+    "date": "2027-10-01",
+    "name": "国庆日"
+   },
+   {
+    "date": "2027-10-08",
+    "name": "重阳节"
+   },
+   {
+    "date": "2027-12-25",
+    "name": "圣诞节"
+   },
+   {
+    "date": "2027-12-27",
+    "name": "圣诞节后第一个工作日"
    }
   ]
  },
@@ -8398,6 +8477,97 @@ export const DATASETS = [
   "verifiedOn": "2026-11-23"
  },
  {
+  "region": "MO",
+  "year": 2027,
+  "mode": "replace",
+  "source": "https://www.gov.mo/zh-hant/public-holidays/year-2027/?noredirect=zh_hant",
+  "scope": "澳门 2027 年公众假期共 20 天。另列的公共行政人员补假和半天豁免不计入。",
+  "verification": "official",
+  "verifiedOn": "2026-12-13",
+  "days": [
+   {
+    "date": "2027-01-01",
+    "name": "元旦"
+   },
+   {
+    "date": "2027-02-06",
+    "name": "农历正月初一"
+   },
+   {
+    "date": "2027-02-07",
+    "name": "农历正月初二"
+   },
+   {
+    "date": "2027-02-08",
+    "name": "农历正月初三"
+   },
+   {
+    "date": "2027-03-26",
+    "name": "耶稣受难日"
+   },
+   {
+    "date": "2027-03-27",
+    "name": "复活节前日"
+   },
+   {
+    "date": "2027-04-05",
+    "name": "清明节"
+   },
+   {
+    "date": "2027-05-01",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-05-13",
+    "name": "佛诞节"
+   },
+   {
+    "date": "2027-06-09",
+    "name": "端午节"
+   },
+   {
+    "date": "2027-09-16",
+    "name": "中秋节翌日"
+   },
+   {
+    "date": "2027-10-01",
+    "name": "国庆日"
+   },
+   {
+    "date": "2027-10-02",
+    "name": "国庆日翌日"
+   },
+   {
+    "date": "2027-10-08",
+    "name": "重阳节"
+   },
+   {
+    "date": "2027-11-02",
+    "name": "追思节"
+   },
+   {
+    "date": "2027-12-08",
+    "name": "圣母无原罪瞻礼"
+   },
+   {
+    "date": "2027-12-20",
+    "name": "澳门特别行政区成立纪念日"
+   },
+   {
+    "date": "2027-12-22",
+    "name": "冬至"
+   },
+   {
+    "date": "2027-12-24",
+    "name": "圣诞节前日"
+   },
+   {
+    "date": "2027-12-25",
+    "name": "圣诞节"
+   }
+  ]
+ },
+ {
   "region": "MY",
   "year": 2025,
   "source": "publicholidays.com.my / kalendarmalaysia.com / malaysiacalendar.com 三站交叉",
@@ -9202,6 +9372,89 @@ export const DATASETS = [
   "scope": "已找到 2026 年联邦及州矩阵，但原文件混入补假、不同州适用日期且含 2025/2027；未逐项确认所有临时通告与补假，不能称完整官方公告。",
   "reviewSource": "https://www.kelantanlibrary.gov.my/v4/images/download/jadual-hari-kelepasan-am/HKA-2026.pdf",
   "reviewedOn": "2026-11-02"
+ },
+ {
+  "region": "PH",
+  "year": 2027,
+  "mode": "replace",
+  "source": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/7/102791",
+  "scope": "菲律宾 2027 年第 1427 号公告已定的 10 个常规假日与 8 个特别非工作日。开斋节和古尔邦节待另行公布。",
+  "verification": "official",
+  "verifiedOn": "2026-12-13",
+  "days": [
+   {
+    "date": "2027-01-01",
+    "name": "元旦"
+   },
+   {
+    "date": "2027-02-06",
+    "name": "农历新年"
+   },
+   {
+    "date": "2027-03-25",
+    "name": "濯足节"
+   },
+   {
+    "date": "2027-03-26",
+    "name": "耶稣受难日"
+   },
+   {
+    "date": "2027-03-27",
+    "name": "黑色星期六"
+   },
+   {
+    "date": "2027-04-09",
+    "name": "巴丹日"
+   },
+   {
+    "date": "2027-05-01",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-06-12",
+    "name": "独立日"
+   },
+   {
+    "date": "2027-08-21",
+    "name": "尼诺·阿基诺日"
+   },
+   {
+    "date": "2027-08-30",
+    "name": "英雄节"
+   },
+   {
+    "date": "2027-11-01",
+    "name": "诸圣节"
+   },
+   {
+    "date": "2027-11-02",
+    "name": "追思节"
+   },
+   {
+    "date": "2027-11-30",
+    "name": "博尼法西奥日"
+   },
+   {
+    "date": "2027-12-08",
+    "name": "圣母无原罪瞻礼"
+   },
+   {
+    "date": "2027-12-24",
+    "name": "圣诞节前日"
+   },
+   {
+    "date": "2027-12-25",
+    "name": "圣诞节"
+   },
+   {
+    "date": "2027-12-30",
+    "name": "黎刹纪念日"
+   },
+   {
+    "date": "2027-12-31",
+    "name": "年末假日"
+   }
+  ]
  },
  {
   "region": "SG",
@@ -12292,12 +12545,192 @@ export const DATASETS = [
     "name": "Christmas Day"
    }
   ]
+ },
+ {
+  "region": "ZA",
+  "year": 2026,
+  "mode": "replace",
+  "source": "https://www.gov.za/about-sa/public-holidays",
+  "scope": "南非全国公众假日，含妇女节补假和总统宣布的 11 月 4 日地方政府选举日。",
+  "verification": "official",
+  "verifiedOn": "2026-12-13",
+  "amendments": [
+   {
+    "source": "https://www.presidency.gov.za/president-ramaphosa-declares-election-day-4-november-2026-public-holiday",
+    "added": "2026-11-04",
+    "note": "总统另行宣布地方政府选举日为全国公众假日。"
+   }
+  ],
+  "days": [
+   {
+    "date": "2026-01-01",
+    "name": "元旦"
+   },
+   {
+    "date": "2026-03-21",
+    "name": "人权日"
+   },
+   {
+    "date": "2026-04-03",
+    "name": "耶稣受难日"
+   },
+   {
+    "date": "2026-04-06",
+    "name": "家庭日"
+   },
+   {
+    "date": "2026-04-27",
+    "name": "自由日"
+   },
+   {
+    "date": "2026-05-01",
+    "name": "劳动节"
+   },
+   {
+    "date": "2026-06-16",
+    "name": "青年节"
+   },
+   {
+    "date": "2026-08-09",
+    "name": "妇女节"
+   },
+   {
+    "date": "2026-08-10",
+    "name": "妇女节（补假）"
+   },
+   {
+    "date": "2026-09-24",
+    "name": "遗产日"
+   },
+   {
+    "date": "2026-11-04",
+    "name": "地方政府选举日"
+   },
+   {
+    "date": "2026-12-16",
+    "name": "和解日"
+   },
+   {
+    "date": "2026-12-25",
+    "name": "圣诞节"
+   },
+   {
+    "date": "2026-12-26",
+    "name": "善意节"
+   }
+  ]
+ },
+ {
+  "region": "ZA",
+  "year": 2027,
+  "mode": "replace",
+  "source": "https://www.gov.za/about-sa/public-holidays",
+  "scope": "南非全国公众假日，含人权日、善意节逢周日的周一补假。12 月 27 日另据政府公报及西开普省政府年历核对。",
+  "verification": "official",
+  "verifiedOn": "2026-12-13",
+  "amendments": [
+   {
+    "source": "https://www.westerncape.gov.za/education/school-calendar",
+    "added": "2027-12-27",
+    "note": "全国网站列明周日补假规则，逐日表漏列此日。政府公报第 52178 号和西开普省政府均列为公众假日。"
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-01-01",
+    "name": "元旦"
+   },
+   {
+    "date": "2027-03-21",
+    "name": "人权日"
+   },
+   {
+    "date": "2027-03-22",
+    "name": "人权日（补假）"
+   },
+   {
+    "date": "2027-03-26",
+    "name": "耶稣受难日"
+   },
+   {
+    "date": "2027-03-29",
+    "name": "家庭日"
+   },
+   {
+    "date": "2027-04-27",
+    "name": "自由日"
+   },
+   {
+    "date": "2027-05-01",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-06-16",
+    "name": "青年节"
+   },
+   {
+    "date": "2027-08-09",
+    "name": "妇女节"
+   },
+   {
+    "date": "2027-09-24",
+    "name": "遗产日"
+   },
+   {
+    "date": "2027-12-16",
+    "name": "和解日"
+   },
+   {
+    "date": "2027-12-25",
+    "name": "圣诞节"
+   },
+   {
+    "date": "2027-12-26",
+    "name": "善意节"
+   },
+   {
+    "date": "2027-12-27",
+    "name": "善意节（补假）"
+   }
+  ]
  }
 ];
 
 export const SOURCES = {
- "verifiedOn": "2026-11-23",
+ "verifiedOn": "2026-12-13",
  "sources": [
+  {
+   "title": "澳门 · 公众假期",
+   "status": "已接入",
+   "format": "特区政府年表",
+   "url": "https://www.gov.mo/zh-hant/public-holidays/year-2027/?noredirect=zh_hant",
+   "scope": "澳门 2027 年公众假期共 20 天。另列的公共行政人员补假和半天豁免不计入。",
+   "boundary": "区分公众假期与强制性假日，未合并公共行政人员专用日期。"
+  },
+  {
+   "title": "菲律宾 · 总统公告",
+   "status": "已接入",
+   "format": "最高法院电子图书馆法令原文",
+   "url": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/7/102791",
+   "scope": "菲律宾 2027 年第 1427 号公告已定的 10 个常规假日与 8 个特别非工作日。开斋节和古尔邦节待另行公布。",
+   "boundary": "2 月 25 日为特别工作日，非休假或调休补班。伊斯兰节日日期须另查总统公告。"
+  },
+  {
+   "title": "香港 · 政府公众假期公告",
+   "status": "已接入",
+   "format": "政府新闻公报",
+   "url": "https://www.info.gov.hk/gia/general/202605/15/P2026051400304p.htm",
+   "scope": "香港 2027 年公众假期，共 17 天，含农历年初四补假。",
+   "boundary": "略去普通星期日。雇员法定假日另有适用范围。"
+  },
+  {
+   "title": "南非 · 全国公众假日",
+   "status": "已接入",
+   "format": "政府年表与专项公告",
+   "url": "https://www.gov.za/about-sa/public-holidays",
+   "scope": "2026、2027 年各 14 天，含周日顺延的补假。",
+   "boundary": "2026 年选举日与 2027 年善意节补假另查专项来源，详见核验报告。"
+  },
   {
    "title": "英国 · GOV.UK 银行假日",
    "status": "已接入",

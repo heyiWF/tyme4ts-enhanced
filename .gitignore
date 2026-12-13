@@ -9,3 +9,5 @@ node_modules/
 docs/_*.png
 .tmp-up/
 .tmp-mh.js
+docs/mastersung.local.json*
+docs/mastersung.json.tmp

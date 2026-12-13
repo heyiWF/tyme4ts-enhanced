@@ -14,15 +14,55 @@
 
 零运行时依赖，提供 CJS、ESM 与 TypeScript 声明，适合日历应用、节日聚合、通胜展示和跨语言移植。
 
-[在线 Wiki](https://heyiWF.github.io/tyme4ts-enhanced/) · [关于与友情链接](https://heyiWF.github.io/tyme4ts-enhanced/#tab-about) · [开发文档与 138 个字段示例](https://heyiWF.github.io/tyme4ts-enhanced/#tab-fields) · [官方资料与接入状态](./docs/SOURCES.md) · [逐项核验报告](./docs/DATA-REVIEW.md) · [历史审查报告](./docs/AUDIT.md) · [移植指南](./docs/PORTING.md) · [变更记录](./CHANGELOG.md)
+[在线 Wiki](https://heyiWF.github.io/tyme4ts-enhanced/) · [更多与友情链接](https://heyiWF.github.io/tyme4ts-enhanced/#tab-about) · [开发文档与 139 个字段示例](https://heyiWF.github.io/tyme4ts-enhanced/#tab-fields) · [官方资料与接入状态](./docs/SOURCES.md) · [逐项核验报告](./docs/DATA-REVIEW.md) · [历史审查报告](./docs/AUDIT.md) · [移植指南](./docs/PORTING.md) · [变更记录](./CHANGELOG.md)
 
-当前仓库版本 **1.16.0**：78 个地区代码、159 份数据文件，其中 **138 份已核验年度表、2,234 条日期记录**；另有 21 份待核验文件，不进入官方日历接口和 Wiki 自动导入。已完成原定六项优先接入：日本、台湾机关办公日历、香港天文台对照、美国 OPM、全国科普月、全民阅读活动周。本次未发布 npm 包；注册表版本可能晚于仓库。
+当前仓库版本 **1.16.0**：78 个地区代码、164 份数据文件，其中 **143 份已核验年度表、2,317 条日期记录**；另有 21 份待核验文件，不进入官方日历接口和 Wiki 自动导入。已完成原定六项优先接入：日本、台湾机关办公日历、香港天文台对照、美国 OPM、全国科普月、全民阅读活动周。本次未发布 npm 包；注册表版本可能晚于仓库。
 
 历法转换、民俗纪念日与法定放假是不同的数据层。算法可推算日期，但临时移日、行业适用范围、观月结果仍以当地公告为准。各项核验范围见资料目录。
 
 新增节日序号：`Festivals.of(SolarDay.fromYmd(2026, 11, 9)).getNames(true)` 可输出「第35个全国消防日」。条目、`SolarFestival` 和地区日历的 `Holiday` 支持 `getOrdinal()`、`getOrdinalName()`、`getOrdinalInfo()`；保留原有名称接口。已逐项核验的序列及范围见 [节日序号核验表](./docs/FESTIVAL-ORDINALS.md)，现覆盖122个独立计数口径（62个国际、37个中国大陆及23个其他国家公共假日），包括2026年第13个中国烈士纪念日、五年一次的世界统计日、浮动星期和秋分规则。世界防治结核病日区分中国官方宣传与国际活动序列，查询结果保留计数范围。无法确定传统起点或完整次数的节日返回 `null`，不把周年或放假天数当作届数。
 
 ---
+
+## 通胜版本与 Wiki 工具
+
+同一日期可以按调用选择版本。未指定时沿用 Tyme 的月支、日干支周期表。原来的 `getSixtyCycleDay()`、`getDutyAdvice()` 和 `getHourFortunes()` 保持原有语义。
+
+```ts
+import {DayAlmanac, MasterSungCalendar, type MasterSungRecord} from 'tyme4ts-enhanced';
+
+const day = DayAlmanac.fromYmd(2026, 12, 12);
+for (const method of ['tyme', 'cnlunar', 'folk', 'weighted'] as const) {
+  const r = day.getTungShing(method);
+  console.log(r.method, r.recommends, r.avoids, r.luckyHours, r.directions);
+}
+
+const sung = day.getTungShing('mastersung'); // 内置实录，未收录的日期返回 null
+console.log(sung?.grade, sung?.recommends, sung?.discrepancies);
+
+function lookup(rows: MasterSungRecord[]) {
+  const pages = new MasterSungCalendar(rows);
+  return day.getTungShing(pages); // 缺少当日时返回 null
+}
+```
+
+| 版本 | 宜忌与分歧处理 | 其他字段 |
+| --- | --- | --- |
+| `tyme` | 月支 × 日干支查表 | Tyme 神煞、日干方位，黄道兼贵人、日禄或六合计吉 |
+| `cnlunar` | 移植 [cnlunar-js 0.2.0](https://github.com/zither/cnlunar-js/tree/5fec95450d4f56b418419bb554067b98acfd2ba9) 的神煞、用事等第和铺注规则，含岁神。底层历法和节气统一由 Tyme 提供，农历年起岁神，节月定建除，土王用事按四立前 18 日 | 换用对应神煞、阴阳贵人方及六十日时辰表。已在东八区逐日比对 2026–2027 的宜、忌、吉神、凶神及前十二时辰吉时。其他年份可能因底层历法或不同移植版本而有差异 |
+| `folk` | 项目建除规则叠加值神、月六合、彭祖百忌、月破、岁破、四离和四绝，同名冲突从忌 | 共用 Tyme 神煞、方位和时辰 |
+| `weighted` | 项目港式近似。建除 ±3、干支禁忌 −2.8、值神 ±2.5、凶煞 −1.6、吉神 +1.2、吉时佐证 +1，同项只取一次吉时。阈值 ±2.4 | 共用 Tyme 神煞、方位和时辰。权重来自调研报告，事项映射由本项目制定，不代表宋韶光或其他出版物 |
+| `mastersung` 或 `MasterSungCalendar` | [宋韶光每日通胜](https://www.mastersung.com/almanac/)的内置实录或自定义逐日资料，按 ISO 公历日期精确匹配 | 保留原页日评、冲肖、吉时、方位、特别提示。原载农历见 `sourceLunar`，农历、日干支或冲肖差异见 `discrepancies`。无记录返回 `null`，空栏表示未列。神煞和逐时附注另标 Tyme 来源 |
+
+[内置实录](./docs/mastersung.json)共 8,429 天，覆盖 2005-01-01 至 2028-01-31。仅缺 2015-04-15 和 2015-04-25。57 天的农历日期、岁次、日干支或冲肖与 Tyme 有差异，保留原值并单独提示。记录按日期排序，每行一天。资料来源为宋韶光官网，相关权利归原权利人，项目 MIT 许可适用于程序代码。
+
+Wiki 与 npm 包共用这份 JSON。构建时将其原样复制到 `dist/lib/`，CommonJS 和 ESM 均可直接按日期查询。单独部署 `tyme.mjs` 时请把 `mastersung.json` 放在同一目录并以 `application/json` 提供。ESM 环境需要支持 JSON 导入属性。可用 `python -m http.server 8000 --bind 127.0.0.1 --directory docs` 启动[本地 Wiki](http://127.0.0.1:8000/)。在黄历中可临时导入相同结构的自定义逐日表，随时恢复内置数据。
+
+维护时可在仓库根目录运行 `node scripts/mastersung.mjs 2028-02-01..2028-02-29` 补录已公开的日期。可分多段，按参数顺序串行读取，跳过已有记录。需安装 curl。官网跳转到明文 HTTP，仅取公开日页，不发送登录凭据。请求间隔至少 2.5 秒，无响应时等待后有限重试，遇 HTTP 429 等非 200 响应即停止。连续两天空白就结束该段。更新后请核对来源与差异。
+
+使用 `node scripts/verify-mastersung.mjs 2026-01-01 2028-01-31` 离线核对指定日期区间。无参数时从首条查到末条。遇到缺日、重复日期、无效字段以及农历、日干支或冲肖差异会返回非零状态。岁次按正月初一或立春换年均视为可接受。报告中的 `gaps` 可直接用作补录区间。原始字段保留在内置逐日表中，核对过程不改写内容。
+
+Wiki 保留七个栏目。黄历页可切换版本、对照推算、筛选吉日、对比三天、在浏览器保存常用筛选与候选日期及查看逐时明细。历法页提供独立月历、全年总览、双向换算和农历生日。节日页按农历年列出神诞与初一十五，导出页按公历年筛选。“更多”里可按年查犯太岁、摄太岁和还太岁，直接沿用吉日筛选。用事与太岁档期参考[通胜香港的口径](https://tungshing.hk/sources)，仅作民俗参考。
 
 ## 一、能力总览
 
@@ -227,7 +267,7 @@ gb.importJson(readFileSync('data/holidays/GB-SCT-2026.json', 'utf8'));
 
 各地区均带 `getNote()` 说明覆盖范围，例如美国仅列联邦假日、德国仅列全德统一假日，州省与宗教节日可用 `importJson` 追加。
 
-年度 JSON 位于 [`data/holidays/`](./data/holidays/)。每份表包含 `verification`、`scope` 和来源；138 份已核验表使用完整替换。马来西亚、泰国、斯里兰卡的 21 份旧文件仍待核验，不能作为已认证的完整放假安排。逐日清单可查 [`data/quality-review.json`](./data/quality-review.json)。
+年度 JSON 位于 [`data/holidays/`](./data/holidays/)。每份表包含 `verification`、`scope` 和来源；143 份已核验表使用完整替换。马来西亚、泰国、斯里兰卡的 21 份旧文件仍待核验，不能作为已认证的完整放假安排。逐日清单可查 [`data/quality-review.json`](./data/quality-review.json)。
 
 ```ts
 import {readFileSync} from 'node:fs';
@@ -450,7 +490,7 @@ c.toTymeEvents().forEach((e) => EventManager.update(e.getName(), e));
 
 ## 十一、准确性：以公开黄历逐项校验
 
-测试以 2025-04-03（乙巳年三月初六，壬寅日）为基准，与多家公开发布的黄历逐项对照，全部一致：
+默认 Tyme 版的样例测试以 2025-04-03（乙巳年三月初六，壬寅日）为基准，与多家公开发布的黄历逐项对照，全部一致：
 
 | 项目 | 本库结果 | 公开黄历 |
 | --- | --- | --- |
@@ -525,7 +565,7 @@ npm run build && npm run gen:conformance   # 重新生成向量
 
 ```bash
 npm ci            # 使用已提交的 lockfile，开发/CI 使用 Node.js 24 或 26
-npm run check     # lint、类型检查、812 项测试、构建、上游数据与发布包校验
+npm run check     # lint、类型检查、全量测试、构建、上游数据与发布包校验
 npm run gen:official # 从已提交官方资料离线再生成表、核验清单与运行时数据
 npm run audit:holidays
 npm run build     # 生成 CJS / ESM / d.ts

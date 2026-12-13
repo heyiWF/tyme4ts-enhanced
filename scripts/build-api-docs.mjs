@@ -38,7 +38,7 @@ let source=`import {${imports.join(',')}} from './lib';\n`;
 values.forEach((f,i)=>{source+=`function example${i}() {\n${base}\nconst value = ${f.expression};\nconsole.log(${f.display});\n}\n`;});
 guideBodies.forEach((body,i)=>{source+=`function guide${i}() {\n${body}\n}\n`;});
 const file=resolve('__api_docs__.ts');
-const options={target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Node10,strict:true,skipLibCheck:true,noEmit:true};
+const options={target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.ESNext,moduleResolution:ts.ModuleResolutionKind.Node10,resolveJsonModule:true,esModuleInterop:true,strict:true,skipLibCheck:true,noEmit:true};
 const host=ts.createCompilerHost(options),oldGet=host.getSourceFile.bind(host);
 host.getSourceFile=(path,...args)=>resolve(path)===file?ts.createSourceFile(file,source,options.target,true):oldGet(path,...args);
 const program=ts.createProgram([file],options,host);

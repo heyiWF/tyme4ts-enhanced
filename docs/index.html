@@ -217,6 +217,10 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink-3);f
 }
 </style>
 <link rel="stylesheet" href="./wiki.css">
+<link rel="stylesheet" href="./tung-shing.css">
+<script>
+  try { document.documentElement.dataset.theme = localStorage.getItem('tyme.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
+</script>
 </head>
 <body>
 <header class="site">
@@ -232,8 +236,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink-3);f
       <button data-page="regions"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg>地区</button>
       <button data-page="export"><svg viewBox="0 0 24 24"><path d="M12 3v10m-3.5-3.5L12 13l3.5-3.5M5 15v3a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-3"/></svg>导出</button>
       <button data-page="calendars"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(30 12 12)"/></svg>历法</button>
-      <button data-page="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>关于</button>
+      <button data-page="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>更多</button>
     </nav>
+    <button id="theme" aria-label="切换深浅色主题"></button>
   </div>
 </header>
 
@@ -242,18 +247,28 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink-3);f
   <section id="page-almanac">
     <div class="bar">
       <button id="prev">← 前一日</button>
-      <input type="date" id="date">
+      <input type="date" id="date" min="1000-01-01" max="9998-12-31" aria-label="黄历日期">
       <button id="next">后一日 →</button>
       <button id="today">今天</button>
       <span class="sp"></span>
-      <select id="region"></select>
+      <div class="bar-settings">
+        <label><span>通胜</span> <select id="edition" class="edition" aria-label="通胜版本"></select></label>
+        <select id="region" aria-label="假期地区"></select>
+      </div>
     </div>
 
+    <div class="tool-row" id="sung-panel" hidden>
+      <button type="button" id="sung-import">导入自定义表</button>
+      <button type="button" id="sung-reset" hidden>恢复内置实录</button>
+      <input type="file" id="sung-file" accept=".json,application/json" hidden>
+      <span id="sung-status" role="status"></span><a id="sung-link" target="_blank" rel="noopener noreferrer">查看官网当日 ↗</a>
+    </div>
     <div class="hero">
       <div class="hero-main">
         <span class="hero-kicker">每日历书 · DAILY ALMANAC</span>
         <div class="daynum" id="daynum">3</div>
         <div class="daymeta">
+          <div id="animal"></div>
           <div class="lunar-big" id="lunar">农历三月初六</div>
           <div id="meta" style="color:var(--ink-2);font-size:13.5px"></div>
           <div class="tags" id="tags"></div>
@@ -266,27 +281,66 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink-3);f
           <div class="note" id="bazi-note"></div>
         </div>
         <div class="side-card tone-gold">
-          <h4>节气 · 物候</h4>
+          <div id="season"></div><h4>节气 · 物候</h4>
           <div id="terms" class="list"></div>
         </div>
       </div>
     </div>
 
+    <div class="tool-row shortcuts">
+      <button data-tool="good-days">查吉日</button><button data-tool="perpetual">月历与万年历</button>
+      <button data-tool="converter">农历换算与生日</button><button data-tool="taisui">犯摄还太岁</button>
+      <button data-tool="worship">神诞与初一十五</button><button data-tool="hour-table">逐时明细</button>
+    </div>
+    <details class="card tone-jade toolbox" id="good-days">
+      <summary>查吉日 <small>按事项、时段和生肖筛选</small></summary>
+      <form id="good-form">
+        <div class="tool-row">
+          <label>从<input type="date" id="good-from" min="1000-01-01" max="9998-12-31" required></label>
+          <label>到<input type="date" id="good-to" min="1000-01-01" max="9998-12-31" required></label>
+          <button type="button" id="good-month">所选月</button><button type="button" id="good-year">所选年</button>
+          <label>事项<select id="good-action"></select></label>
+          <label>同日也宜<select id="good-also"></select></label>
+          <label><input type="checkbox" id="weekends"> 仅周末</label>
+        </div>
+        <div class="tool-row" id="combos"><span>常用组合</span><button type="button">搬家＋入宅</button><button type="button">搬家＋安床</button><button type="button">入宅＋安床</button></div>
+        <fieldset><legend>避开相冲的生肖（可多选）</legend><div class="choices" id="exclusions"></div></fieldset>
+        <div class="tool-row"><button class="solid" type="submit">查询吉日</button><button id="copy-filter" type="button">复制筛选链接</button>
+          <button id="save-good" type="button" disabled>导出全部 ICS</button><span id="good-status" role="status"></span></div>
+        <div id="day-check"></div>
+        <p class="note">最多查 732 天，按日期排列。只保留明确列为宜且未列为忌的日子，避冲同时筛选日和吉时。未列事项不作推断。最多选三天对比。</p>
+      </form>
+      <div class="tool-row">
+        <button id="pin-filter">保存筛选</button><button id="pin-days" disabled>保存对比日期</button>
+        <button id="clear-compare" disabled>清空对比</button><span id="pin-status" role="status"></span>
+      </div>
+      <details id="pins" class="basis"><summary>常用筛选与候选日期 <small id="pin-count"></small></summary>
+        <p class="note">最多保存 5 组筛选和 12 个日期，仅存于当前浏览器。筛选包括通胜版本，点击日期可按当前版本加入对比。</p>
+        <div class="tool-row" id="filters"></div><div class="tool-row" id="candidates"></div>
+      </details>
+      <div id="compare" class="comparisons"></div><div id="matches" class="scroll-table"></div>
+    </details>
     <section class="module-section" style="--section-color:var(--green)">
       <div class="section-heading"><span class="section-index">01</span><div><h2>日历与宜忌</h2><p>先看日期，再看当日宜忌与吉数</p></div></div>
       <div class="grid">
         <div class="card c7 tone-jade">
-          <h3>月历 <em>点击日期切换</em></h3>
+          <h3>月历 <em><button class="text-link" data-tool="perpetual">浏览其他月份 →</button></em></h3>
           <table class="month" id="month"></table>
         </div>
         <div class="stack c5">
           <div class="card tone-red">
-            <h3>宜忌 <em>协纪辨方书体系</em></h3>
+            <h3>宜忌 <em id="edition-name"></em></h3>
             <div class="yiji">
               <div class="col yi"><h5>宜</h5><div class="chips" id="yi"></div></div>
               <div class="col ji"><h5>忌</h5><div class="chips" id="ji"></div></div>
             </div>
+            <div id="advice-note" role="status"></div>
             <div class="note" id="duty"></div>
+            <details class="basis"><summary>推算依据与各版对照</summary><div id="variants"></div>
+              <p>Tyme 查周期表。协纪版移植 <a href="https://github.com/zither/cnlunar-js">cnlunar-js</a> 的神煞与铺注裁决，以节月定建除、农历年起岁神。民间建除与港式加权为本站推算，两者均以建除为基础。加权版与宋韶光日页独立。</p>
+              <p>民间建除遇冲突从忌。港式加权按事项累计，建除 ±3，彭祖百忌 −2.8，黄黑道 ±2.5，六合与相关吉神每项 +1.2，相关凶神每项 −1.6，吉时佐证最多 +1。满 2.4 列宜，低至 −2.4 列忌。遇破日、四离或四绝，吉日查询排除整日。</p>
+              <p>历法、干支、星宿和逐时方位沿用 Tyme。宋韶光版内置 2005 年 1 月至 2028 年 1 月的官网日页，缺 2015 年 4 月 15、25 日。缺日不补算。导入自定义表仅在当前页面生效。民俗数据仅供参考。<a href="https://tungshing.hk/sources">不同口径说明 ↗</a></p>
+            </details>
           </div>
           <div class="card tone-gold">
             <h3>今日吉数 <em>河图数推演</em></h3>
@@ -303,6 +357,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink-3);f
       <div class="grid">
         <div class="card c4 tone-indigo">
           <h3>干支五行</h3>
+          <div id="mansion"></div>
           <div id="ganzhi" class="list"></div>
         </div>
         <div class="card c4 tone-jade">
@@ -315,22 +370,27 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink-3);f
           <div class="note" id="nine-note"></div>
         </div>
         <div class="card c5 tone-cyan">
-          <h3>方位 <em>日干所定</em></h3>
-          <div class="pos" id="pos"></div>
+          <h3>吉神方位 <em id="pos-method"></em></h3>
+          <div class="radar"><div id="compass"></div><div class="pos" id="pos"></div></div>
           <h3 style="margin-top:16px">冲煞 · 胎神 · 月将</h3>
           <div class="pos" id="misc"></div>
         </div>
         <div class="stack c7">
           <div class="card tone-indigo">
-            <h3>十二时辰吉凶 <em>黄道黑道</em></h3>
+            <h3>十二时辰吉凶 <em id="hours-method"></em></h3>
             <div class="hours" id="hours"></div>
-            <div class="note">朱色字为贵人、日禄、六合；「吉」为黄道兼吉神，「中」为黄道，「凶」为黑道。</div>
+            <div class="note" id="hours-note"></div>
           </div>
           <div class="card tone-gold">
             <h3>诸葛武侯择日</h3>
             <div id="wuhou"></div>
           </div>
         </div>
+        <details class="card c12 tone-indigo toolbox" id="hour-table">
+          <summary>逐时明细 <small>干支、纳音、冲煞、值神与喜福财方位</small></summary>
+          <div class="scroll-table" id="hour-detail"></div>
+          <p class="note">按北京时间，以前一晚 23 时开始的子时起算。吉凶取所选版本，其余按 Tyme 时柱推算。贵人、禄、合、刑、害及旬空等为附注，不叠加评分。</p>
+        </details>
       </div>
     </section>
 
@@ -343,7 +403,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink-3);f
             <div id="zodiac" class="list"></div>
           </div>
           <div class="card tone-red">
-            <h3>神明诞辰 <em>玉匣记</em></h3>
+            <h3>神明诞辰 <em><button class="text-link" data-tool="worship">全年与导出 →</button></em></h3>
             <div id="deity" class="list"></div>
           </div>
         </div>
@@ -352,33 +412,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink-3);f
           <div id="holiday" class="list"></div>
           <div class="note" id="region-note"></div>
         </div>
-        <div class="card c6 tone-violet">
-          <h3>周公解梦 <em>维基文库公有领域本</em></h3>
-          <div id="dream"></div>
-          <div class="note" id="dream-note"></div>
-        </div>
-        <div class="card c6 tone-jade">
-          <h3>风水常识</h3>
-          <div id="fengshui"></div>
-          <div class="note">逐日轮换的常识性说明，不作堪舆断验。</div>
-        </div>
-        <div class="card c12 tone-red">
-          <h3>生肖流月运程 <em>以流月地支与生肖关系断吉凶</em></h3>
-          <div class="zo" id="zodiac-fortune"></div>
-        </div>
-        <div class="card c12 tone-violet">
-          <h3>出生取名 <em>依所选日午时八字，取喜用五行之字</em></h3>
-          <div class="bar">
-            <input id="surname" type="text" value="李" aria-label="姓氏" autocomplete="family-name" style="width:92px">
-            <select id="gender" aria-label="性别">
-              <option value="1">男</option><option value="0">女</option>
-            </select>
-            <button id="genname">生成</button>
-            <span id="balance" class="note" style="margin:0"></span>
-          </div>
-          <div class="name-out" id="names"></div>
-          <div class="note" id="name-detail"></div>
-        </div>
+
       </div>
     </section>
   </section>
@@ -545,6 +579,7 @@ const ics = c.toIcs(2025);</pre>
             <div class="ics-label">中国大陆日历</div>
             <p class="note">可只导出节日当天，也可逐日或整段导出假期。补班可按北京时间设置上下班和提醒时间。</p>
           </div>
+          <label>老黄历版本 <select id="ics-edition" class="edition"></select></label>
           <select id="ics-cn-preset" aria-label="中国大陆日历方案">
             <option value="off">通用导出（使用上方事件类型）</option>
             <option value="holiday">中国大陆假期 · 逐日</option>
@@ -610,6 +645,17 @@ const ics = c.toIcs(2025);</pre>
       <span class="count" id="fcount"></span>
       <button id="fexport" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg><span>导出 JSON</span></button>
     </div>
+    <details class="card tone-gold toolbox" id="worship">
+      <summary>神诞与初一十五 <small>按农历年查询和导出</small></summary>
+      <div class="tool-row"><label>农历年<input id="worship-year" type="number" min="1900" max="2100"></label>
+        <label><input id="worship-leap" type="checkbox" checked> 包含闰月</label>
+        <label>导出内容<select id="worship-type"><option value="both">神诞与初一十五</option><option value="deity">只含神诞</option><option value="worship">只含初一十五</option></select></label>
+        <button id="save-worship" class="solid">导出 ICS</button></div>
+      <p class="note">神诞沿用项目《玉匣记》条目，闰月按同名月。初二、十六为民间做牙日，仅供查阅。全年按农历正月至岁末排列，可能跨公历年。按公历年导出可用“导出”页。</p>
+      <div id="worship-table" class="scroll-table"></div>
+      <div class="tool-row"><label>查找神诞<input id="deity-query" type="search" placeholder="如 观音"></label><span id="deity-count" role="status"></span></div>
+      <div id="deity-table" class="scroll-table"></div>
+    </details>
     <div id="fcats" class="cats"></div>
     <div class="content-panel ordinal-guide">
       <h3>这一天是第几个节日？</h3>
@@ -637,11 +683,40 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
   </section>
 
   <section id="page-calendars" class="doc hide">
+    <section class="card tone-jade toolbox" id="perpetual">
+      <h3>万年历 <em id="browse-region"></em></h3>
+      <div class="tool-row"><button id="month-prev" aria-label="上个月">‹</button>
+        <input id="browse-year" type="number" aria-label="万年历年份" min="1000" max="9998">
+        <select id="browse-month" aria-label="万年历月份"></select><button id="month-next" aria-label="下个月">›</button>
+        <input type="date" id="jump-date" required aria-label="跳转公历日期" min="1000-01-01" max="9998-12-31"><button id="jump">跳转</button><button id="browse-today">今天</button>
+        <button id="show-year">全年总览</button></div>
+      <div class="year-grid" id="year-grid" hidden></div>
+      <div class="browse-grid"><table class="month" id="browse-table"></table>
+        <div id="browse-detail" aria-live="polite"></div></div>
+    </section>
+    <section class="card tone-gold toolbox" id="converter">
+      <h3>公农历换算与农历生日</h3>
+      <div class="tool-row"><label>公历<input type="date" id="convert-date" required></label>
+        <button id="to-lunar">转农历 →</button>
+        <label>农历年<input id="lunar-year" type="number" min="1899" max="2100" required></label>
+        <label>月<select id="lunar-month"></select></label><label>日<select id="lunar-day"></select></label>
+        <button id="to-solar">转公历</button><button id="use-day">使用黄历所选日</button></div>
+      <div id="converted" class="response" role="status"></div>
+      <button id="birth-tai" class="text-link">用这个生日查太岁 →</button>
+      <div class="tool-row">
+        <label>生日起始年<input type="number" id="birthday-year" min="1900" max="2100"></label>
+        <label>年数<select id="birthday-count"><option>5</option><option>10</option><option>20</option></select></label>
+        <label>闰月出生，当年也有该闰月<select id="leap-choice"><option value="both">两次都列</option><option value="regular">只过普通月</option><option value="leap">只过闰月</option></select></label>
+        <label>三十遇小月<select id="short-choice"><option value="both">两天都列</option><option value="last">提前至廿九</option><option value="next">顺延至初一</option></select></label>
+        <button class="solid" id="birthday">查农历生日</button><button id="save-birth" disabled>导出 ICS</button></div>
+      <div id="birthday-list" class="scroll-table"></div>
+      <p class="note">按农历年计算，结果可能跨公历年。从出生当年或所选起始年中较晚的一年开始，无对应闰月时按同名普通月。生日只在当前浏览器中计算，不保存个人信息。</p>
+    </section>
     <div class="page-heading tone-indigo">
       <div><span class="eyebrow">CALENDAR COMPARISON</span><h2>历法对照</h2><p>同一公历日期在十八种历法中的表示，涵盖中日韩、南亚、东南亚、西亚与非洲。回历为算术历；乌姆库拉历、Diyanet 历、波斯历、韩国阴历、尼泊尔 Bikram Sambat、不丹历、蒙古历、泰历与越南历各自采用官方或传统口径；超出内置范围的日期会明确显示为不可用。</p></div>
       <span class="page-badge">18 套历法</span>
     </div>
-    <div class="searchbar"><input type="date" id="cdate"><span class="count">选择日期查看对照</span></div>
+    <div class="searchbar"><input type="date" id="cdate" min="1000-01-01" max="9998-12-31" required><span class="count">与万年历同步</span></div>
     <div class="content-panel">
       <table class="checks" id="cal-table"></table>
       <div class="note" id="cal-fest"></div>
@@ -671,6 +746,48 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
   </section>
 
   <section id="page-about" class="doc hide">
+    <div class="tool-row shortcuts"><button data-tool="taisui">太岁查询</button><button data-tool="more-folk">民俗与取名</button><button data-tool="about-top">关于本站与数据来源</button></div>
+        <section class="card tone-red toolbox" id="taisui">
+      <h3>犯太岁、摄太岁与还太岁</h3>
+      <div class="tool-row"><label>太岁年<input type="number" id="tai-year" min="1900" max="2100"></label>
+        <label>我的生肖<select id="tai-sign"></select></label><button data-tool="converter">按生日查生肖</button>
+        <span id="tai-result" role="status"></span></div>
+      <p class="note">出生生肖以农历正月初一为界。知道出生日期时，可在农历换算中选择生日，再点“用这个生日查太岁”。</p>
+      <div id="tai-signs" class="comparisons"></div><div id="tai-dates" class="tool-row"></div>
+      <p class="note">按立春起算流年，以同支、六冲、相刑（含自刑和三刑双方）、六害分别判断。摄太岁又称拜太岁，从立春到冬至前一天取祭祀和祈福皆宜日。还太岁又称谢太岁，从冬至到次年立春前一天取宜祭祀日。点击档期可继续筛选。各地习俗有别，日期仅供民俗参考。<a href="https://tungshing.hk/taisui" target="_blank" rel="noopener noreferrer">参考口径 ↗</a></p>
+    </section>
+    <details class="toolbox" id="more-folk"><summary>民俗与取名 <small id="folk-day"></small></summary>
+      <div class="grid">
+        <div class="card c6 tone-violet">
+          <h3>周公解梦 <em>维基文库公有领域本</em></h3>
+          <div id="dream"></div>
+          <div class="note" id="dream-note"></div>
+        </div>
+        <div class="card c6 tone-jade">
+          <h3>风水常识</h3>
+          <div id="fengshui"></div>
+          <div class="note">逐日轮换的常识性说明，不作堪舆断验。</div>
+        </div>
+        <div class="card c12 tone-red">
+          <h3>生肖流月运程 <em>以流月地支与生肖关系断吉凶</em></h3>
+          <div class="zo" id="zodiac-fortune"></div>
+        </div>
+        <div class="card c12 tone-violet">
+          <h3>出生取名 <em>依所选日午时八字，取喜用五行之字</em></h3>
+          <div class="bar">
+            <input id="surname" type="text" value="李" aria-label="姓氏" autocomplete="family-name" style="width:92px">
+            <select id="gender" aria-label="性别">
+              <option value="1">男</option><option value="0">女</option>
+            </select>
+            <button id="genname">生成</button>
+            <span id="balance" class="note" style="margin:0"></span>
+          </div>
+          <div class="name-out" id="names"></div>
+          <div class="note" id="name-detail"></div>
+        </div>
+      </div>
+    </details>
+    <div id="about-top"></div>
     <div class="page-heading tone-gold">
       <div><span class="eyebrow">ABOUT &amp; DATA</span><h2>关于本站</h2><p>Tyme Enhanced 是多历法与通胜 TypeScript 引擎，覆盖公历、农历、干支、节气、神煞、择日与 78 个地区的节假日。本页汇总数据来源、核验方式、许可与友情链接；凡无公开算法的栏目，一律标注为「推演」，不与原版数值混同。</p></div>
       <span class="page-badge">MIT · 可复核</span>
@@ -702,7 +819,9 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
       <table class="t">
       <tr><th>内容</th><th>来源</th><th>许可 / 性质</th></tr>
       <tr><td>公历、农历、干支、节气、藏历、回历</td><td>6tail/tyme4ts；节气引自许剑伟《寿星天文历》</td><td>MIT</td></tr>
-      <tr><td>宜忌、吉神宜趋、凶神宜忌</td><td>《协纪辨方书》体系，tyme 编码表</td><td>MIT</td></tr>
+      <tr><td>宜忌与神煞</td><td>Tyme 周期表、<a href="https://github.com/zither/cnlunar-js">cnlunar-js 0.2.0</a> 协纪规则</td><td><a href="./LICENSE.txt">MIT 许可与署名</a></td></tr>
+      <tr><td>民间建除、港式加权</td><td>本站根据传统通书规则独立实现，分值和阈值见黄历说明</td><td>项目推算</td></tr>
+      <tr><td>宋韶光逐日通胜</td><td><a href="https://www.mastersung.com/almanac/">宋韶光官网</a>，按日收录，<a href="./mastersung.json" download>下载内置 JSON</a></td><td>原始资料权利归来源方</td></tr>
       <tr><td>神明诞辰</td><td>《玉匣记》三元五腊圣诞；维基文库本，经 nihaixia-app 整理</td><td>公有领域 / Apache-2.0</td></tr>
       <tr><td>周公解梦</td><td>维基文库《周公解夢》</td><td>公有领域</td></tr>
       <tr><td>民俗节日、小众节令</td><td>通行历书；条目对照 6tail/lunar-typescript 整理</td><td>MIT / 传统文本</td></tr>
@@ -821,6 +940,8 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
 <footer><div class="wrap"><span id="ver"></span> · MIT License · 历法基础来自 6tail/tyme4ts · 全部计算在浏览器本地完成</div></footer>
 
 <script type="module">
+import {initTools} from './tung-shing.mjs';
+import {setField} from './pickers.mjs';
 import {eventTypes, sourceLabels, exportRegions, importDataset, regionalYear, selectEvents, chinaExtras, chinaTypes, chinaPresetLabels, chinaWorkTiming} from './ics-events.mjs';
 import {DATASETS, VERSION, SOURCES} from './holidays-data.js';
 import {API_FIELDS} from './api-reference.js';
@@ -861,7 +982,7 @@ function todayStr() {
 }
 
 function syncDateInput() {
-  $('date').value = `${current.getFullYear()}-${pad(current.getMonth() + 1)}-${pad(current.getDate())}`;
+  setField($('date'), `${current.getFullYear()}-${pad(current.getMonth() + 1)}-${pad(current.getDate())}`);
 }
 
 function setToday() {
@@ -872,9 +993,9 @@ function setToday() {
 }
 
 function shift(n) {
-  current = new Date(current.getFullYear(), current.getMonth(), current.getDate() + n);
-  syncDateInput();
-  render();
+  if ((current.getFullYear() === 1000 && n < 0 && $('date').value === '1000-01-01') ||
+      (current.getFullYear() === 9998 && n > 0 && $('date').value === '9998-12-31')) return;
+  selectDay(ymd(almanac().getSolarDay().next(n)));
 }
 
 function almanac() {
@@ -939,7 +1060,6 @@ function renderHero(a) {
   $('meta').innerHTML = `${day.getYear()} 年 ${day.getMonth()} 月 · 星期${week} · ${sc.getYear().getName()}年 ${sc.getMonth().getName()}月 ${sc.getSixtyCycle().getName()}日 · 农历${a.getLunarMonthSize()}月`;
 
   const tags = [];
-  tags.push(`<span class="tag g">${sc.getYear().getName()} ${sc.getMonth().getName()} ${sc.getSixtyCycle().getName()}</span>`);
   tags.push(`<span class="tag">${hijri.getYear()} ${hijri.getHijriMonth().getEnglishName()} ${hijri.getDay()}</span>`);
   if (era) tags.push(`<span class="tag">${era.getName()}${era.getYearName(day)}年</span>`);
   for (const n of a.getFestivalNames()) tags.push(`<span class="tag r">${esc(n)}</span>`);
@@ -956,8 +1076,8 @@ function renderHero(a) {
   const next = term.next(1);
   $('terms').innerHTML = [
     ['节气', `${term.getName()} · 第 ${day.getTermDay().getDayIndex() + 1} 天`],
-    ['交节', term.getJulianDay().getSolarTime().toString().slice(-8)],
-    ['下一节气', `${next.getName()} ${next.getSolarDay().getMonth()}月${next.getSolarDay().getDay()}日`],
+    ['交节', term.getJulianDay().getSolarTime().toString().slice(5)],
+    ['下一节气', `${next.getName()} ${next.getJulianDay().getSolarTime().toString().slice(5,16)}`],
     ['物候', day.getPhenology().getName()],
   ].map(([k, v]) => `<div class="row"><b>${k}</b><span>${esc(v)}</span></div>`).join('');
 
@@ -968,7 +1088,7 @@ function daysInMonth(y, m) {
   return SolarDay.fromYmd(y, m, 1).getSolarMonth().getDayCount();
 }
 
-function renderMonth(a) {
+function renderMonth(a, id = 'month', onDay = selectDay) {
   const day = a.getSolarDay();
   const y = day.getYear(), m = day.getMonth();
   const first = SolarDay.fromYmd(y, m, 1);
@@ -977,6 +1097,10 @@ function renderMonth(a) {
   HolidayCalendar.of(region).getDays(y, true).forEach((h) => { hmap[h.getDay().toString()] = h; });
   const today = todayStr();
   const rows = ['<tr>' + WEEK.map((w) => `<th>${w}</th>`).join('') + '</tr>'];
+  // Include adjacent-year holidays in leading and trailing cells.
+  for (const other of [m === 1 ? y-1 : m === 12 ? y+1 : 0]) {
+    if (other && other >= 1000 && other <= 9998) HolidayCalendar.of(region).getDays(other, true).forEach(h => { hmap[h.getDay().toString()] = h; });
+  }
   const weeks = Math.ceil((first.getWeek().getIndex() + daysInMonth(y, m)) / 7);
   for (let w = 0; w < weeks; w++) {
     const cells = [];
@@ -986,9 +1110,9 @@ function renderMonth(a) {
       const lunar = d.getLunarDay();
       const lunarText = lunar.getDay() === 1 ? lunar.getLunarMonth().getName() : lunar.getName();
       const h = hmap[d.toString()];
-      const folk = FolkFestival.of(d).getName();
-      const cls = [out ? 'out' : '', d.toString() === day.toString() ? 'sel' : '', d.toString() === today ? 'today' : ''].join(' ');
-      cells.push(`<td class="${cls}" data-d="${ymd(d)}">`
+      const folk = d.getTermDay().getDayIndex() === 0 ? d.getTerm().getName() : FolkFestival.of(d).getName();
+      const cls = [out ? 'out' : '', d.toString() === day.toString() ? 'sel' : '', ymd(d) === today ? 'today' : ''].join(' ');
+      cells.push(`<td class="${cls}" data-d="${ymd(d)}" tabindex="0" role="button" aria-label="${ymd(d)} ${lunarText}">`
         + `<div class="d">${d.getDay()}</div><div class="l">${esc(lunarText)}</div>`
         + (h ? `<div class="h">${esc(h.getName().replace('（补假）', '·补'))}</div>` : '')
         + (!h && folk ? `<div class="f">${esc(folk.split('、')[0])}</div>` : '')
@@ -996,65 +1120,41 @@ function renderMonth(a) {
     }
     rows.push('<tr>' + cells.join('') + '</tr>');
   }
-  $('month').innerHTML = rows.join('');
-  $('month').querySelectorAll('td[data-d]').forEach((td) => {
-    td.onclick = () => {
-      const p = td.dataset.d.split('-').map(Number);
-      current = new Date(p[0], p[1] - 1, p[2]);
-      syncDateInput();
-      render();
-    };
+  $(id).innerHTML = rows.join('');
+  $(id).querySelectorAll('td[data-d]').forEach(td => {
+    td.onclick = () => onDay(td.dataset.d);
+    td.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); td.click(); } };
   });
+}
+
+function selectDay(date) {
+  const [y,m,d] = date.split('-').map(Number);
+  if (y < 1000 || y > 9998 || (y === 1582 && m === 10 && d > 4 && d < 15)) { syncDateInput(); return; }
+  current = new Date(y,m-1,d);
+  syncDateInput();
+  render();
 }
 
 function renderCards(a) {
   const sc = a.getSixtyCycleDay();
   const chip = (name) => `<span class="chip">${esc(name)}${AYI_HELP[name] ? `<span class="help" data-k="${esc(name)}">?</span>` : ''}</span>`;
-  $('yi').innerHTML = sc.getRecommends().map((t) => chip(t.getName())).join('') || chip('诸事不宜');
-  $('ji').innerHTML = sc.getAvoids().map((t) => chip(t.getName())).join('') || '<span class="chip">—</span>';
-  const da = a.getDutyAdvice();
-  $('duty').textContent = `十二建：${da.getName()}日 · ${da.getDescription()}`;
-
+  tools.renderDay(a, chip);
   const stem = sc.getSixtyCycle().getHeavenStem();
   const sound = sc.getSixtyCycle().getSound();
   $('ganzhi').innerHTML = [
     ['天干', `${stem.getName()} · ${stem.getElement().getName()}`],
     ['地支', `${sc.getSixtyCycle().getEarthBranch().getName()} · ${sc.getSixtyCycle().getEarthBranch().getElement().getName()}`],
     ['纳音', `${sound.getName()} · ${sound.getElement().getName()}`],
-    ['廿八宿', `${sc.getTwentyEightStar().getName()}宿 · ${sc.getTwentyEightStar().getAnimal().getName()} · ${sc.getTwentyEightStar().getLuck().getName()}`],
     ['值神', `${sc.getTwelveStar().getName()} · ${sc.getTwelveStar().getEcliptic().getName()}`],
     ['九星', `${sc.getNineStar().getName()}${sc.getNineStar().getColor()}`],
   ].map(([k, v]) => `<div class="row"><b>${k}</b><span>${esc(v)}</span></div>`).join('');
 
-  const gods = sc.getGods();
-  $('gods').innerHTML = `<div class="god-list">` + gods.map((g) => {
-    const good = g.getLuck().getName() === '吉';
-    return `<div class="god-row ${good ? 'good' : 'bad'}"><b>${esc(g.getName())}</b><span>${good ? '吉神' : '凶神'}</span></div>`;
-  }).join('') + `</div><div class="note">今日神煞共 ${gods.length} 位，其中吉 ${gods.filter((g) => g.getLuck().getName() === '吉').length} 位。</div>`;
-
-  $('hours').innerHTML = a.getHourFortunes().map((h) => {
-    const cls = h.getName() === '吉' ? 'j' : h.getName() === '凶' ? 'x' : '';
-    const marks = [];
-    if (h.isNoble()) marks.push('贵');
-    if (h.isProsperity()) marks.push('禄');
-    if (h.isCombine()) marks.push('合');
-    return `<div class="hour ${cls}"><div class="n">${h.getHour().getSixtyCycle().getEarthBranch().getName()}</div><div class="g">${h.getName()}</div><div class="m">${marks.join('')}</div></div>`;
-  }).join('');
-
-  $('pos').innerHTML = [
-    ['喜神', stem.getJoyDirection().getName()],
-    ['财神', stem.getWealthDirection().getName()],
-    ['福神', stem.getFortuneDirection().getName()],
-    ['阳贵', stem.getYangDirection().getName()],
-    ['阴贵', stem.getYinDirection().getName()],
-    ['贵人时', a.getNobleHours().map((h) => h.getSixtyCycle().getEarthBranch().getName()).join('、')],
-  ].map(([k, v]) => `<div><span style="color:var(--ink-3)">${k}</span><b>${esc(v)}</b></div>`).join('');
-
   const mg = a.getMonthGeneral();
   $('misc').innerHTML = [
-    ['冲煞', a.getClash().toString()],
+    ['冲煞', tools.clash(a)],
     ['胎神', sc.getFetusDay().getName()],
     ['月将', `${mg.getName()}（${mg.getEarthBranch().getName()}）`],
+    ['贵人时', a.getNobleHours().map(h => h.getSixtyCycle().getEarthBranch().getName()).join('、')],
     ['旬空', a.getVoidBranches().map((b) => b.getName()).join('')],
     ['四离四绝', a.isFourDeparture() ? '四离' : a.isFourSeverance() ? '四绝' : '—'],
   ].map(([k, v]) => `<div><span style="color:var(--ink-3)">${k}</span><b>${esc(v)}</b></div>`).join('');
@@ -1656,7 +1756,7 @@ $('next').onclick = () => shift(1);
 $('today').onclick = setToday;
 $('date').onchange = (e) => {
   const p = e.target.value.split('-').map(Number);
-  if (p[0]) { current = new Date(p[0], p[1] - 1, p[2]); render(); }
+  if (p[0] && e.target.validity.valid) selectDay(e.target.value); else syncDateInput();
 };
 $('region').onchange = (e) => {
   region = e.target.value;
@@ -1769,10 +1869,35 @@ $('fy').value = festYear;
 renderFestCats();
 
 /* ---------- 历法对照 ---------- */
+let pendingDiyanet;
+function distantDiyanet(year, month, day, cells) {
+  const fail = () => { cells[1].textContent = '后台计算不可用'; };
+  try {
+    const task = new Worker(new URL('./diyanet-worker.mjs', import.meta.url), {type:'module'});
+    pendingDiyanet = task;
+    task.onmessage = ({data:[label, count]}) => {
+      if (task !== pendingDiyanet) return;
+      cells[1].textContent = label;
+      cells[3].textContent = count === 30 ? '大月 30 天' : '小月 29 天';
+      task.terminate();
+      pendingDiyanet = null;
+    };
+    task.onerror = () => {
+      if (task !== pendingDiyanet) return;
+      task.terminate();
+      pendingDiyanet = null;
+      fail();
+    };
+    task.postMessage([year,month,day]);
+  } catch { fail(); }
+}
 function renderCalendars() {
+  pendingDiyanet?.terminate();
+  pendingDiyanet = null;
   const v = $('cdate').value || todayStr();
   const [y, m, d] = v.split('-').map(Number);
   const s = SolarDay.fromYmd(y, m, d);
+  const diyanet = Math.abs(y - 2018) > 100 ? null : DiyanetDay.fromSolarDay(s);
   const lunar = s.getLunarDay();
   const hijri = s.getHijriDay();
   const heb = HebrewDay.fromSolarDay(s);
@@ -1789,8 +1914,8 @@ function renderCalendars() {
     ['乌姆库拉历', UmmAlQuraDay.inRange(s) ? UmmAlQuraDay.fromSolarDay(s).toString() : '—（表外年份）',
       UmmAlQuraDay.inRange(s) ? '沙特、阿联酋官方民用历' : '有效区间 1937–2077',
       UmmAlQuraDay.inRange(s) ? (UmmAlQuraDay.fromSolarDay(s).isLeapYear() ? '闰年 355 天' : '平年 354 天') : '—'],
-    ['Diyanet 历', DiyanetDay.fromSolarDay(s).toString(), '土耳其宗教事务局口径',
-      DiyanetDay.fromSolarDay(s).getDayCount() === 30 ? '大月 30 天' : '小月 29 天'],
+    ['Diyanet 历', diyanet?.toString() || '正在推算…', '土耳其宗教事务局口径',
+      !diyanet ? '—' : diyanet.getDayCount() === 30 ? '大月 30 天' : '小月 29 天'],
     ['波斯历', PersianDay.fromSolarDay(s).toString(), '伊朗、阿富汗官方历法',
       PersianDay.fromSolarDay(s).isLeapYear() ? '闰年 366 天' : '平年 365 天'],
     ['Saka 历', safe(() => SakaDay.fromSolarDay(s).toString()), '印度国定民事历',
@@ -1816,11 +1941,11 @@ function renderCalendars() {
   $('cal-table').innerHTML = '<tr><th>历法</th><th>日期</th><th>月名 / 说明</th><th>补充</th></tr>' +
     rows.map((r) => `<tr><td>${esc(r[0])}${CAL_HELP[r[0]] ? `<span class="help" data-k="${esc(r[0])}">?</span>` : ''}</td>` +
       `<td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+  if (!diyanet) distantDiyanet(y,m,d,$('cal-table').rows[1+rows.findIndex(r=>r[0]==='Diyanet 历')].cells);
   const hebF = HebrewFestival.of(s).getNames();
   const indF = IndianFestival.of(s).getNames();
   $('cal-fest').innerHTML = `<b>希伯来节日</b>：${hebF.join('、') || '—'}<br><b>印度节日</b>：${indF.join('、') || '—'}`;
 }
-$('cdate').onchange = () => renderCalendars();
 $('region-query').oninput = () => renderRegionCards();
 $('region-year').onchange = () => {
   const year = Number($('region-year').value);
@@ -1995,6 +2120,7 @@ function updateChinaPanel(hasCN, preset) {
     preset = 'off';
   }
   $('ics-cn-panel').classList.toggle('hide', !hasCN);
+  $('ics-edition').parentElement.hidden = !chinaTypes(preset)?.includes('almanacDay');
   const locked = hasCN && preset !== 'off';
   $('ics-type-label').classList.toggle('hide', locked);
   $('ics-cats').classList.toggle('hide', locked);
@@ -2083,7 +2209,12 @@ async function refreshIcsTypes() {
       await new Promise(resolve => setTimeout(resolve, 16));
       if (revision !== icsRevision) return;
       rows.push(...regionalYear(regions, year, locked ? {china: preset} : undefined));
-      if (locked) rows.push(...chinaExtras(year, preset));
+      if (locked) rows.push(...chinaExtras(year, preset, tools.source()));
+    }
+    if (locked && chinaTypes(preset)?.includes('almanacDay') && $('ics-edition').value === 'mastersung') {
+      const expected = (Date.UTC(end + 1,0,1) - Date.UTC(start,0,1)) / 86400000;
+      const count = rows.filter(r => r.types.includes('almanacDay')).length;
+      if (count !== expected) throw new Error('宋韶光实录缺少 ' + (expected - count) + ' 天。请在黄历页导入完整逐日表，或切换版本。');
     }
     icsRows = rows;
     const available = new Set(rows.flatMap(row => row.types));
@@ -2235,11 +2366,28 @@ window.addEventListener('hashchange', () => {
   revealApiAnchor();
 });
 
+const tools = initTools({$, esc, todayStr, renderMonth, selectDay, renderCalendars, render,
+  regionName: () => CN[region] || region, selected: () => $('date').value,
+  refreshExport: () => { if ($('ics-regions').childElementCount) refreshIcsTypes(); },
+  serialize: (title, rows) => {
+    const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Tyme Enhanced//Almanac//ZH','CALSCALE:GREGORIAN','X-WR-CALNAME:' + icsEscape(title)];
+    const stamp = new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/, 'Z');
+    for (const {date, name, note} of rows) {
+      const start = date.replace(/-/g,'');
+      const end = ymd(SolarDay.fromYmd(...date.split('-').map(Number)).next(1)).replace(/-/g,'');
+      lines.push('BEGIN:VEVENT','UID:' + start + '-' + icsHash(date + name) + '@tyme-enhanced.wiki','DTSTAMP:' + stamp,
+        'DTSTART;VALUE=DATE:' + start, 'DTEND;VALUE=DATE:' + end,'SUMMARY:' + icsEscape(name),
+        'DESCRIPTION:' + icsEscape(note || title),'TRANSP:TRANSPARENT','END:VEVENT');
+    }
+    return lines.concat('END:VCALENDAR').map(icsFold).join('\r\n') + '\r\n';
+  }
+});
 loadDatasets();
 if ($('ver')) $('ver').textContent = 'Tyme Enhanced v' + VERSION;
 initRegion();
 activate(hashPage(), false);
 setToday();
+tools.start();
 revealApiAnchor();
 </script>
 </body>

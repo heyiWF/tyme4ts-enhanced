@@ -3,7 +3,7 @@ import {DayAlmanac, FestivalCategory as Cat, FestivalPeriods, Festivals, FolkFes
 export const eventTypes = {
   holiday: '法定节假日', work: '调休上班日', term: '二十四节气', lunar: '农历节日',
   folk: '传统民俗', anniversary: '纪念日', international: '国际日', activity: '多日活动',
-  taoist: '道历', foto: '汉传佛历', deity: '民间神诞', hebrew: '希伯来历',
+  taoist: '道历', foto: '汉传佛历', deity: '民间神诞', worship: '初一十五', hebrew: '希伯来历',
   indian: '印度历', islamic: '伊斯兰历', persian: '波斯历', easter: '复活节相关节日',
   vesak: '佛教节日与月圆日', balinese: '巴厘岛萨卡历',
   countdown: '倒计时', lunarDay: '农历干支', almanacDay: '老黄历',
@@ -227,11 +227,19 @@ function lunarRow(day) {
     group: 'cn', source: 'cn', regions: ['CN'], rawName: true, location: ganzhiText(day), detail};
 }
 
-function almanacRow(day) {
-  const almanac = DayAlmanac.fromSolarDay(day), advice = almanac.getDutyAdvice();
+function almanacRow(day, source) {
+  const almanac = DayAlmanac.fromSolarDay(day), advice = almanac.getTungShing(source);
+  if (!advice) return null;
   const duty = almanac.getDuty().getName();
-  const detail = [`建除：${duty}日`, `宜：${advice.getRecommends()}`, `忌：${advice.getAvoids()}`,
-    `冲煞：${almanac.getClash().toString()}`, `农历：${lunarText(day)}`].join('\n');
+  const labels = {wealth:'财神', joy:'喜神', fortune:'福神', noble:'贵神', yang:'阳贵', yin:'阴贵'};
+  const directions = Object.entries(labels).filter(([key])=>advice.directions[key])
+    .map(([key,label])=>label + advice.directions[key]);
+  const detail = [`建除：${duty}日`, `宜：${advice.recommends.join('、') || '—'}`, `忌：${advice.avoids.join('、') || '—'}`,
+    advice.method === 'mastersung' ? `官网冲${advice.clash}，Tyme 煞${almanac.getClash().getDirection().getName()}` :
+      `冲煞：冲${advice.clash}煞${almanac.getClash().getDirection().getName()}`,
+    `农历：${lunarText(day)}`,
+    '吉时：' + (advice.luckyHours.join('、') || '未列'), directions.join('、'),
+    advice.grade, advice.caution, advice.note, ...(advice.discrepancies || []), advice.reason].filter(Boolean).join('\n');
   return {date: iso(day), last: iso(day), end: nextIso(iso(day)), name: `『黄历·${duty}日』`, types: ['almanacDay'],
     group: 'cn', source: 'cn', regions: ['CN'], rawName: true, detail};
 }
@@ -240,7 +248,7 @@ function almanacRow(day) {
  * 中国大陆增强日程：每日倒计时、农历干支、建除宜忌。
  * 假期与补班由 regionalYear(..., {china: true}) 逐日标注，这里只追加新类型。
  */
-export function chinaExtras(year, preset) {
+export function chinaExtras(year, preset, source = 'tyme') {
   const types = chinaPresetTypes[preset];
   if (!types) return [];
   const want = new Set(types);
@@ -255,7 +263,10 @@ export function chinaExtras(year, preset) {
       if (row) rows.push(row);
     }
     if (want.has('lunarDay')) rows.push(lunarRow(day));
-    if (want.has('almanacDay')) rows.push(almanacRow(day));
+    if (want.has('almanacDay')) {
+      const row = almanacRow(day, source);
+      if (row) rows.push(row);
+    }
     day = next;
   }
   return rows;
@@ -282,6 +293,11 @@ function festivalYear(year) {
   let day = SolarDay.fromYmd(year, 1, 1);
   while (day.getYear() === year) {
     const next = day.next(1), date = iso(day), end = iso(next);
+    const lunar = day.getLunarDay();
+    if ([1, 15].includes(lunar.getDay())) {
+      rows.push({date, end, last:date, name:'农历' + lunar.getLunarMonth().getName() + lunar.getName(),
+        types:['worship'], group:'tyme', source:'tyme', regions:['CN','HK','MO','TW','SG','MY']});
+    }
     for (const entry of Festivals.getSourceEntries(day, true)) {
       const type = entryType(entry);
       if (!type) continue;
@@ -312,8 +328,8 @@ const ruleCalendars = new Map([
 // Official catalogues also contain events without a matching recurrence rule.
 // Match the actual observance label; substitute days keep their holiday type.
 const noticeCalendars = new Map(Object.entries({
-  easter: ['Good Friday', 'Easter Monday', '耶稣受难日', '复活节', '耶稣升天节', '闻风节'],
-  lunar: ['农历新年', '农历新年次日'],
+  easter: ['Good Friday', 'Easter Monday', '耶稣受难日', '复活节', '耶稣升天节', '闻风节', '耶稣受难节', '耶稣受难节翌日', '复活节星期一', '复活节前日'],
+  lunar: ['农历新年', '农历新年次日', '农历年初一', '农历年初三', '中秋节翌日', '佛诞', '农历正月初一', '农历正月初二', '农历正月初三', '佛诞节'],
   islamic: ['肉孜节', '开斋节', '开斋节次日', '哈芝节', '古尔邦节', '阿拉法特日', '先知登霄日', '伊斯兰新年', '圣纪'],
   indian: ['排灯节', '泰米尔庞格尔节', '湿婆节'],
   vesak: ['卫塞节', '卫塞节次日'],

@@ -4,6 +4,7 @@ import {DeityFestival, FolkFestival} from '../festival/lunar';
 import {Festivals} from '../festival/catalog';
 import {Clash, DailyNumbers, DutyAdvice, HourFortune, LifeRelation, NineStarChart, WuHouDay, ZodiacFortune, ZodiacNumbers} from './extra';
 import {DreamOracle, FengShuiTip} from '../text/folk';
+import {MasterSungCalendar, readTungShing, TungShingReading, TungShingSource} from './tung-shing';
 
 /**
  * 黄历日
@@ -73,6 +74,13 @@ export class DayAlmanac {
 
     getDutyAdvice(): DutyAdvice {
         return DutyAdvice.fromDuty(this.getDuty());
+    }
+
+    /** 仅当逐日资料缺失时返回 null。每次调用独立选择通胜来源。 */
+    getTungShing(source?: Exclude<TungShingSource, MasterSungCalendar | 'mastersung'>): TungShingReading;
+    getTungShing(source: TungShingSource): TungShingReading | null;
+    getTungShing(source: TungShingSource = 'tyme'): TungShingReading | null {
+        return readTungShing(this, source);
     }
 
     /**
