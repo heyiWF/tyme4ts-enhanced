@@ -97,6 +97,8 @@ body :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 
 /* The cover shares its registration lines with the navigation and the calendar. */
 @media screen {
+  /* Keep the cover separate from every tab, including during initial load. */
+  .home main, .home footer { display: none; }
   .home .solar-strip {
     display: flex;
     overflow: hidden;
@@ -153,8 +155,9 @@ header.site {
   pointer-events: none;
 }
 .site-inner::after, .cover::after { left: auto; right: -4px; }
+.cover::before, .cover::after { bottom: -1px; }
 .brand { display: flex; align-items: center; justify-self: start; gap: 7px; color: var(--ink); }
-.brand:hover, .site-actions a:hover, .cover-date:hover { text-decoration: none; }
+.brand:hover, .site-actions a:hover { text-decoration: none; }
 .brand img { width: 38px; height: 38px; box-shadow: none; border-radius: 0; }
 .brand b, .brand span { display: block; color: inherit; letter-spacing: -.045em; font: 720 17px/.94 Outfit, sans-serif; }
 .brand span { font-size: 14px; margin: 1px 0 0; }
@@ -222,7 +225,7 @@ nav.tabs[data-glass-moving] button { transition: none; }
 .cover h1 img { width: 1.4em; height: 1.12em; margin: .04em .055em 0 .12em; }
 .cover p { margin: 24px 0 50px; font-size: clamp(16px, 1.45vw, 20px); color: var(--ink-3); letter-spacing: .16em; }
 #explore { width: min(384px, 100%); min-height: 96px; margin: auto; }
-#explore > a { display: inline-block; padding: 18px 38px; background: var(--track); color: var(--ink); border-radius: 99px; }
+#explore > span { display: inline-block; padding-top: 28px; color: var(--ink-3); }
 #explore [role=slider] { letter-spacing: .055em; }
 #explore [data-glass-slide=label] > span > span:first-child { color: var(--ink-3); }
 #explore svg { display: block; }
@@ -233,7 +236,6 @@ nav.tabs[data-glass-moving] button { transition: none; }
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }
-.cover-date:hover { color: var(--green); }
 
 /* The fixed light is visible through the panels as the page moves. Limit real
    backdrop filters to floating surfaces rather than every row of the API. */
@@ -245,7 +247,6 @@ nav.tabs[data-glass-moving] button { transition: none; }
     --recess: inset 0 2px 5px #07143212, 0 1px 1px var(--rim);
   }
   html:not(.home) body { background: var(--haze) fixed; }
-  .home main.wrap { background: var(--haze); }
   html:not(.home) .site { border-color: var(--edge); box-shadow: 0 5px 20px #07143208; }
   html:not(.home) footer { background: var(--glass); border-color: var(--edge); }
   main :is(.card, .side-card, .content-panel, .stats .s, .searchbar, .api-sidebar,
