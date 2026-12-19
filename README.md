@@ -572,6 +572,10 @@ npm run build     # 生成 CJS / ESM / d.ts
 npm run docs      # 构建并同步 docs/tyme.mjs
 ```
 
+Wiki 的静态文件在 `docs/`，可直接用 HTTP 服务器预览。修改玻璃控件或生肖图标后，依次运行 `npm ci --prefix wiki` 和 `npm run build --prefix wiki` 重新生成界面资源。React 和构建工具仅用于 Wiki，历法库保持零运行时依赖。
+
+界面使用 [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) 的 WebGL2 控件和字节跳动 [IconPark](https://github.com/bytedance/IconPark) 的[十二生肖线稿](./docs/zodiac.svg)。第三方组件、字体与图标的许可见[界面开源许可](./docs/glass-licenses.txt)。
+
 数据勘误请附出处（古籍版本、政府公告或公开黄历截图），本库优先采纳可复核的来源。
 
 ## 十六、许可与致谢

@@ -12,7 +12,7 @@ const tag = (label, tone='jade') => `<span class="tag tone-${tone}">${label}</sp
 const store = (key,val) => { try { localStorage.setItem('tyme.' + key,val); } catch {} };
 const restore = key => { try { return localStorage.getItem('tyme.' + key); } catch { return null; } };
 
-export function initTools({$, esc, todayStr, selected, regionName, renderMonth, renderCalendars, selectDay, render, serialize, refreshExport}) {
+export function initTools({$, esc, todayStr, selected, regionName, renderMonth, renderCalendars, selectDay, render, serialize, refreshExport, transitionTheme, renderTime}) {
   const year = +todayStr().slice(0,4);
   let sung = MasterSungCalendar.getBuiltin(), reading;
   const mode = () => $('edition').value;
@@ -27,14 +27,14 @@ export function initTools({$, esc, todayStr, selected, regionName, renderMonth, 
 
   function theme(value) {
     document.documentElement.dataset.theme = value;
-    $('theme').textContent = value === 'dark' ? '☀ 浅色' : '☾ 深色';
+    $('theme').title = value === 'dark' ? '切换为浅色' : '切换为深色';
     $('theme').setAttribute('aria-pressed', String(value === 'dark'));
   }
   theme(document.documentElement.dataset.theme || 'light');
-  $('theme').onclick = () => {
+  $('theme').onclick = () => transitionTheme(() => {
     theme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
     store('theme', document.documentElement.dataset.theme);
-  };
+  });
 
   function go(id) {
     const target = $(id), page = target.closest('section[id^=page-]');
@@ -109,7 +109,7 @@ export function initTools({$, esc, todayStr, selected, regionName, renderMonth, 
     const sc = a.getSixtyCycleDay(), lunar = a.getLunarDay(), day = a.getSolarDay();
     const animal = lunar.getLunarMonth().getLunarYear().getSixtyCycle().getEarthBranch().getZodiac();
     const star = sc.getTwentyEightStar(), term = day.getTerm();
-    $('animal').innerHTML = zodiacIcon(animal.getIndex()) + animal.getName() + '年';
+    $('animal').innerHTML = zodiacIcon(animal.getName()) + animal.getName() + '年';
     $('season').innerHTML = termIcon(term.getIndex());
     $('mansion').innerHTML = mansionIcon(star) + `<div><b>${star.getName()}${star.getSevenStar().getName()}${star.getAnimal().getName()}</b>
       <small>二十八宿 · ${({东:'东方青龙',北:'北方玄武',西:'西方白虎',南:'南方朱雀'})[star.getZone().getName()]} · ${star.getLuck().getName()}</small></div>`;
@@ -160,7 +160,7 @@ export function initTools({$, esc, todayStr, selected, regionName, renderMonth, 
   const actionOptions = actions.map(k => [k,({赴任:'开工 / 赴任',开市:'开市 / 开张',提车:'提车（参考出行）'})[k] || k]);
   $('good-action').innerHTML = options(actionOptions);
   $('good-also').innerHTML = options([['','不限定'], ...actionOptions]);
-  $('exclusions').innerHTML = animals.map((name,i) => `<label><input type="checkbox" value="${name}">${zodiacIcon(i)}${name}</label>`).join('');
+  $('exclusions').innerHTML = animals.map(name => `<label><input type="checkbox" value="${name}">${zodiacIcon(name)}${name}</label>`).join('');
   let matches = [];
   const comparisons = new Map();
   function criteria() {
@@ -197,7 +197,7 @@ export function initTools({$, esc, todayStr, selected, regionName, renderMonth, 
   $('good-form').onsubmit = e => { e.preventDefault(); runQuery(); };
   function displayComparison() {
     $('pin-days').disabled = $('clear-compare').disabled = !comparisons.size;
-    $('clear-compare').textContent = '清空对比（' + comparisons.size + '/3）';
+    $('clear-compare').querySelector('span').textContent = '清空对比（' + comparisons.size + '/3）';
     $('compare').innerHTML = [...comparisons.values()].map(({date,reading:r,lunar}) =>
       `<article><button data-remove="${date}" aria-label="取消对比 ${date}">×</button>${jump(date)}　${lunar}
         <p>冲${r.clash} · 吉时 ${r.luckyHours.join('、') || '未列'}</p>${r.discrepancies?.length ? '<p>' + esc(r.discrepancies.join(' · ')) + '</p>' : ''}<p>宜　${esc(r.recommends.join('、'))}</p>
@@ -385,7 +385,7 @@ export function initTools({$, esc, todayStr, selected, regionName, renderMonth, 
   $('show-year').onclick = () => {
     const grid = $('year-grid');
     grid.hidden = !grid.hidden;
-    $('show-year').textContent = grid.hidden ? '全年总览' : '收起全年';
+    $('show-year').querySelector('span').textContent = grid.hidden ? '全年总览' : '收起全年';
     if (!grid.hidden) yearGrid();
   };
   $('month-prev').onclick = () => monthAt(cursor.getYear(),cursor.getMonth()-1);
@@ -482,7 +482,7 @@ export function initTools({$, esc, todayStr, selected, regionName, renderMonth, 
     const relevant = relations.filter(([,names])=>names.includes(sign)).map(([key])=>key+'太岁');
     $('tai-result').textContent = result.cycle+'年　'+(sign ? (relevant.join('、') || '未涉及这四类') : '选择生肖查看关系');
     $('tai-signs').innerHTML = relations.map(([key,names])=>`<article class="${names.includes(sign)?'related':''}">
-      <small>${key}太岁</small>${names.map(n=>zodiacIcon(animals.indexOf(n))+n).join(' ')}</article>`).join('');
+      <small>${key}太岁</small>${names.map(n=>zodiacIcon(n)+n).join(' ')}</article>`).join('');
     $('tai-dates').innerHTML = ['she','huan'].map(k=>`<button data-window="${k}">${k==='she'?'摄':'还'}太岁 · ${result[k].from} 至 ${result[k].to} →</button>`).join('');
     $('tai-dates').onclick = e => {
       const range = result[e.target.dataset.window];
@@ -542,7 +542,7 @@ export function initTools({$, esc, todayStr, selected, regionName, renderMonth, 
   };
 
   function start() {
-    initPickers(todayStr);
+    initPickers(todayStr, renderTime);
     period(false);
     showTai();
     browse(selected());

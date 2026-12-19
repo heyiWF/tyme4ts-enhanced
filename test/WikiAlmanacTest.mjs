@@ -1,12 +1,25 @@
 import assert from 'node:assert/strict';
 import {DayAlmanac, LunarDay, MasterSungCalendar} from '../docs/tyme.mjs';
-import {birthdays, goodDays, hourDetails, iso, solar, taiSui, worshipYear} from '../docs/almanac-tools.mjs';
+import {animals, birthdays, goodDays, hourDetails, iso, solar, taiSui, worshipYear} from '../docs/almanac-tools.mjs';
 import {regionalYear, chinaExtras} from '../docs/ics-events.mjs';
 import {readFileSync} from 'node:fs';
 import {parseSung, renderSnapshot} from '../scripts/mastersung.mjs';
 import {inspectSung} from '../scripts/verify-mastersung.mjs';
+import {zodiacIcon, zodiacSigns} from '../docs/almanac-art.mjs';
 
 describe('Wiki 通胜与民俗', () => {
+  it('matches every zodiac name to a distinct local IconPark symbol', () => {
+    const svg = readFileSync(new URL('../docs/zodiac.svg', import.meta.url), 'utf8');
+    const ids = [...svg.matchAll(/<symbol id="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(Object.keys(zodiacSigns), animals);
+    assert.equal(new Set(ids).size, 12);
+    for (const animal of animals) {
+      const id = zodiacSigns[animal];
+      assert.ok(ids.includes(id));
+      assert.ok(zodiacIcon(animal).includes(`href="./zodiac.svg#${id}"`));
+    }
+  });
+
   it('intersects activities, filters both days and hours and distinguishes missing data', () => {
     const filter = {from:'2026-12-20',to:'2027-02-28',actions:['祭祀','祈福'],weekends:true,excluded:['虎','兔']};
     const {rows,missing} = goodDays(filter,'cnlunar');

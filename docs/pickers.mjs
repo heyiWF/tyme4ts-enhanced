@@ -11,7 +11,7 @@ export function setField(input, value) {
 }
 
 // Keep the input editable by keyboard and expose its native value and validity to forms.
-export function initPickers(today) {
+export function initPickers(today, renderTime) {
   if (!window.HTMLDialogElement?.prototype.showModal) return;
   const dialog = document.createElement('dialog');
   dialog.className = 'picker';
@@ -29,9 +29,16 @@ export function initPickers(today) {
   };
   dialog.addEventListener('click', e => { if (e.target === dialog) close(); });
   function timePicker() {
-    const [h,m] = (input.value || '00:00').split(':');
+    const title = (input.id.endsWith('start') ? '上班时间' : '下班时间') + ' · 北京时间';
+    const value = input.value || '00:00';
+    const dispose = renderTime?.(dialog, {title, value, cancel: close, commit});
+    if (dispose) {
+      dialog.addEventListener('close', dispose, {once:true});
+      return;
+    }
+    const [h,m] = value.split(':');
     const list = (n,val) => Array.from({length:n},(_,i)=>`<option ${pad(i)===val?'selected':''}>${pad(i)}</option>`).join('');
-    dialog.innerHTML = `<div><h3>${input.id.endsWith('start')?'上班时间':'下班时间'} · 北京时间</h3><div class="pick-time">
+    dialog.innerHTML = `<div><h3>${title}</h3><div class="pick-time">
       <select aria-label="小时">${list(24,h)}</select> 时 <select aria-label="分钟">${list(60,m)}</select> 分</div>
       <div class="pick-actions"><button>取消</button><button class="solid">确定</button></div></div>`;
     dialog.querySelector('button').onclick = close;
@@ -90,7 +97,7 @@ export function initPickers(today) {
     button.type = 'button';
     button.className = 'open-picker';
     const date = field.type === 'date';
-    button.setAttribute('aria-label', date?'打开日期选择器':'打开时间选择器');
+    button.setAttribute('aria-label', date ? '打开日期选择器' : '选择' + field.getAttribute('aria-label'));
     button.setAttribute('aria-haspopup','dialog');
     button.innerHTML = icon(date?'M4 5H20V21H4ZM8 3V7M16 3V7M4 10H20M8 14H10M14 14H16M8 17H10':'M12 2A10 10 0 1 0 12 22A10 10 0 1 0 12 2M12 6V12L16 14');
     field.before(wrap);
@@ -98,6 +105,11 @@ export function initPickers(today) {
     showValue(field);
     field.addEventListener('input', () => showValue(field));
     field.addEventListener('change', () => showValue(field));
+    // The whole time field opens the reel. Tab still allows direct typing.
+    if (!date) field.addEventListener('click', e => {
+      e.preventDefault();
+      button.click();
+    });
     button.onclick = e => {
       e.preventDefault();
       if (field.disabled) return;
