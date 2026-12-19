@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import {DayAlmanac, LunarDay, MasterSungCalendar} from '../docs/tyme.mjs';
+import {DayAlmanac, LunarDay, MasterSungCalendar, SolarTerm} from '../docs/tyme.mjs';
 import {animals, birthdays, goodDays, hourDetails, iso, solar, taiSui, worshipYear} from '../docs/almanac-tools.mjs';
 import {regionalYear, chinaExtras} from '../docs/ics-events.mjs';
 import {readFileSync} from 'node:fs';
 import {parseSung, renderSnapshot} from '../scripts/mastersung.mjs';
 import {inspectSung} from '../scripts/verify-mastersung.mjs';
-import {zodiacIcon, zodiacSigns} from '../docs/almanac-art.mjs';
+import {solarTermSigns, termIcon, zodiacIcon, zodiacSigns} from '../docs/almanac-art.mjs';
 
 describe('Wiki 通胜与民俗', () => {
   it('matches every zodiac name to a distinct local IconPark symbol', () => {
@@ -17,6 +17,19 @@ describe('Wiki 通胜与民俗', () => {
       const id = zodiacSigns[animal];
       assert.ok(ids.includes(id));
       assert.ok(zodiacIcon(animal).includes(`href="./zodiac.svg#${id}"`));
+    }
+  });
+
+  it('matches all 24 calendar terms to distinct local outline symbols', () => {
+    const svg = readFileSync(new URL('../docs/solar-terms.svg', import.meta.url), 'utf8');
+    const ids = [...svg.matchAll(/<symbol id="([^"]+)"/g)].map(match => match[1]);
+    const names = Array.from({length:24}, (_, i) => SolarTerm.fromIndex(2026, i).getName());
+    assert.deepEqual(new Set(Object.keys(solarTermSigns)), new Set(names));
+    assert.equal(new Set(ids).size, 24);
+    for (const name of names) {
+      const id = solarTermSigns[name];
+      assert.ok(ids.includes(id));
+      assert.ok(termIcon(name).includes(`href="./solar-terms.svg#${id}"`));
     }
   });
 

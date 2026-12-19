@@ -201,7 +201,8 @@ header.site {
   user-select: none;
   transition: color .15s;
 }
-.site-inner nav.tabs:not([data-glass-traveling]) button:is(:hover, .on) { color: var(--ink); }
+/* Touch browsers may leave :hover on the drag origin after the lens lands. */
+.site-inner nav.tabs:not([data-glass-traveling]) button[aria-selected=true] { color: var(--ink); }
 nav.tabs button span:not([data-glass-highlight]) { position: relative; z-index: 20; }
 nav.tabs [data-glass-highlight] {
   position: absolute;
@@ -212,6 +213,8 @@ nav.tabs [data-glass-highlight] {
 }
 nav.tabs[data-glass-moving] [data-glass-highlight] { opacity: 0; }
 nav.tabs[data-glass-moving] button { transition: none; }
+/* After keyboard navigation a touch drag can leave :focus-visible on its origin. */
+nav.tabs:is(:active, [data-glass-moving]) button:focus-visible { outline: none; }
 
 .cover-content { width: 100%; min-width: 0; }
 .cover h1 {
@@ -301,12 +304,19 @@ nav.tabs[data-glass-moving] button { transition: none; }
   .page-heading .eyebrow { display: block; margin-bottom: 12px; }
   .page-heading .page-badge { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); border-radius: 99px; }
   .doc code, .doc .api-entry summary code { background: var(--track); color: var(--ink-2); }
-  body .doc pre code { background: transparent; color: inherit; }
+  body .doc pre code { background: transparent; color: inherit; padding: 0; }
   .api-code-head { background: #282a34; border-color: #363944; color: #e5e7f4; }
   .api-code-head a { color: #d2deff; }
   .api-copy { color: #fff; border-color: #646976; border-radius: 99px; }
   .api-copy:hover { background: #424653; border-color: #9397a5; }
-  .doc pre, .api-main pre.api-code { background: #181921; border-color: #282a34; color: #e9ebf8; }
+  .doc pre, .doc pre.api-code, .ics-raw pre { background: #181921; border-color: #282a34; color: #e9ebf8; }
+  pre .hljs-keyword, pre .hljs-literal { color: #ff91ab; }
+  pre .hljs-string, pre .hljs-regexp { color: #a0e7bb; }
+  pre .hljs-title, pre .hljs-built_in { color: #86c7ff; }
+  pre .hljs-title.class_, pre .hljs-type { color: #d7afff; }
+  pre .hljs-number { color: #ffc68a; }
+  pre .hljs-attr, pre .hljs-property { color: #8de1e6; }
+  pre .hljs-comment { color: #a3a9bd; }
   .api-main pre.api-output { background: var(--paper); border-color: var(--line); color: var(--ink-2); }
   .stats .s b { color: var(--ink); }
   .bar button, .tool-row button:not(.text-link, .open-picker), .searchbar button, .ics-pager button, .toolbox button.solid {
@@ -371,7 +381,8 @@ nav.tabs[data-glass-moving] button { transition: none; }
   .wiki-select button > span { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
   .wiki-select button > svg { transition: rotate .32s cubic-bezier(.2,1.6,.4,1); }
   .wiki-select button[aria-expanded=true] > svg { rotate: 180deg; }
-  body [data-glass-popup] { color: var(--ink); font-size: 14px; }
+  /* Remove the browser's popover frame before the glass starts expanding. */
+  body [data-glass-popup] { border: 0; color: var(--ink); font-size: 14px; }
   body [data-glass-popup] [role=listbox] { max-height: min(42svh, 288px); scrollbar-width: thin; }
   body [data-glass-popup] [role=option] { height: auto; min-height: 40px; line-height: 1.45; padding: 7px 10px; }
   body [data-glass-popup] [role=option][aria-selected=true] { color: var(--green); background-color: var(--green-soft); }
@@ -551,7 +562,6 @@ nav.tabs[data-glass-moving] button { transition: none; }
   .lunar-big { color: var(--ink); letter-spacing: -.04em; font-weight: 650; }
   #page-almanac .hero-main #meta { color: var(--ink-2) !important; }
   #animal { color: var(--ink-2); }
-  #animal svg { border: 1px solid var(--line); background: var(--surface); }
   .hero-main #tags .tag { background: var(--surface); color: var(--ink-2); border-color: var(--line); }
   .hero-main #tags .tag.r { background: var(--red-soft); color: var(--red); }
   .hero-main #tags .tag.g { background: var(--green-soft); color: var(--green); }

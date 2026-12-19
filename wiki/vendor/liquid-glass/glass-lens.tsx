@@ -496,7 +496,8 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
     syncRef.current = sync
     sync(false)
 
-    // Press, drag, release. The pointer is not captured: a tap still clicks the option.
+    // Leave taps alone. Capture real drags on the track so the browser cannot
+    // also click the starting option after we commit the release target.
     let downX = 0
     let downY = 0
     let moved = false
@@ -538,6 +539,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       const x = localX(e)
       const y = localY(e)
       if (!moved && Math.abs(vertical ? y - downY : x - downX) < 4) return
+      if (!moved) root.setPointerCapture(e.pointerId)
       moved = true
       if (vertical) dragY = y
       else dragX = x
@@ -558,7 +560,7 @@ export function GlassLens({ value, orientation, disabled = false }: GlassLensPro
       holdTimer = 0
       pressed = false
       if (moved && (dragX !== null || dragY !== null) && e.type === 'pointerup') {
-        const near = nearest(dragX ?? mx.x, dragY ?? my.x)
+        const near = nearest(vertical ? mx.x : localX(e), vertical ? localY(e) : my.x)
         if (near && !near.el.querySelector('[data-glass-highlight]')) {
           near.el.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }))
           near.el.click()

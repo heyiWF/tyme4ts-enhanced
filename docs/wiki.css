@@ -134,7 +134,6 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .doc>h3{font-size:16px;margin:24px 0 9px}
 .doc code{background:#e9eee7;padding:2px 5px;color:var(--green)}
 pre{margin:0;background:linear-gradient(135deg,#172c25,#203b32);padding:20px 22px;border-radius:14px;box-shadow:var(--shadow)}
-pre .c{color:#91b8a4}
 .searchbar{gap:10px;margin:16px 0;padding:11px 12px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
 .searchbar input{min-width:180px;font-size:13px;background:var(--paper)}
 .searchbar input[type=number],.searchbar input[type=date]{flex:0 0 auto}

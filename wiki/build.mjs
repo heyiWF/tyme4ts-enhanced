@@ -1,11 +1,12 @@
 import { build } from 'esbuild';
 import { copyFile, readFile, writeFile } from 'node:fs/promises';
 import { icons, info } from '@iconify-json/icon-park-outline';
-import { zodiacSigns } from '../docs/almanac-art.mjs';
+import { solarTermSigns, zodiacSigns } from '../docs/almanac-art.mjs';
 
 const { metafile } = await build({
-  entryPoints: ['glass.tsx'],
-  outfile: '../docs/wiki-glass.mjs',
+  entryPoints: {'wiki-glass': 'glass.tsx', 'wiki-highlight': 'highlight.ts'},
+  outdir: '../docs',
+  outExtension: {'.js': '.mjs'},
   bundle: true,
   minify: true,
   target: 'es2022',
@@ -27,24 +28,27 @@ const notices = ['Liquid Glass UI — https://github.com/bilalgursen/liquid-glas
 const wave = await readFile('vendor/liquid-glass/glass-wave-model.ts', 'utf8');
 notices.push(wave.split(/\r?\n\r?\n/)[0].replace(/^\/\/ ?/gm, ''));
 
-// Package only the twelve unmodified outline glyphs, with no runtime CDN.
-const zodiac = Object.entries(zodiacSigns);
-if (zodiac.length !== 12 || icons.width !== 48 || icons.height !== 48) throw Error('Unexpected IconPark zodiac set');
-const symbols = zodiac.map(([, id]) =>
-  `  <symbol id="${id}" viewBox="0 0 48 48">${icons.icons[id + '-zodiac'].body}</symbol>`);
-// Opening the sprite directly shows the full set in zodiac order.
-const preview = zodiac.map(([label, id], i) =>
-  `  <g transform="translate(${i % 4 * 144 + 48} ${Math.floor(i / 4) * 118 + 24})"><use href="#${id}" width="48" height="48"/><text x="24" y="78">${label}</text></g>`);
 const credit = `${info.name} ${info.version} — ${info.author.name} · ${info.author.url} · ${info.license.spdx}`;
-await writeFile('../docs/zodiac.svg', [
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 366" role="img" aria-label="十二生肖">',
-  `  <!-- ${credit}. Zodiac glyphs packaged as symbols. See glass-licenses.txt. -->`,
-  ...symbols,
-  '  <rect width="100%" height="100%" fill="#fafafc"/>',
-  '  <g color="#191920" fill="currentColor" font-size="16" font-family="sans-serif" text-anchor="middle">',
-  ...preview, '  </g>', '</svg>', ''
-].join('\n'));
-notices.push(credit + '\nTwelve zodiac SVGs packaged as symbols. Apache License 2.0 terms included below.');
+// Standalone sprites double as labelled previews. One row per season for solar terms.
+async function writeSprite(file, title, signs, columns, suffix = '') {
+  const entries = Object.entries(signs);
+  const symbols = entries.map(([, id]) =>
+    `  <symbol id="${id}" viewBox="0 0 48 48">${icons.icons[id + suffix].body}</symbol>`);
+  const preview = entries.map(([label, id], i) =>
+    `  <g transform="translate(${i % columns * 144 + 48} ${Math.floor(i / columns) * 118 + 24})"><use href="#${id}" width="48" height="48"/><text x="24" y="78">${label}</text></g>`);
+  await writeFile('../docs/' + file + '.svg', [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${columns * 144} ${Math.ceil(entries.length / columns) * 118 + 12}" role="img" aria-label="${title}">`,
+    `  <!-- ${credit}. Glyphs packaged as symbols. See glass-licenses.txt. -->`,
+    ...symbols,
+    '  <rect width="100%" height="100%" fill="#fafafc"/>',
+    '  <g color="#191920" fill="currentColor" font-size="16" font-family="sans-serif" text-anchor="middle">',
+    ...preview, '  </g>', '</svg>', ''
+  ].join('\n'));
+}
+if (icons.width !== 48 || icons.height !== 48) throw Error('Unexpected IconPark dimensions');
+await writeSprite('zodiac', '十二生肖', zodiacSigns, 4, '-zodiac');
+await writeSprite('solar-terms', '二十四节气', solarTermSigns, 6);
+notices.push(credit + '\nTwelve zodiac and 24 seasonal SVGs packaged as symbols. Apache License 2.0 terms included below.');
 for (const name of [...packages].sort()) {
   const dir = 'node_modules/' + name;
   const { version } = JSON.parse(await readFile(dir + '/package.json', 'utf8'));

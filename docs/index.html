@@ -123,7 +123,6 @@ header.site{position:sticky;top:0}
 .doc p,.doc li{color:var(--ink-2);font-size:14px}
 .doc code{background:#eee9d8;padding:1px 5px;border-radius:4px;font-family:var(--mono);font-size:12.5px}
 pre{background:#1d2b22;color:#e8efe9;padding:15px 17px;border-radius:10px;overflow:auto;font-family:var(--mono);font-size:12.5px;line-height:1.65}
-pre .c{color:#8aa595}
 
 .searchbar{display:flex;gap:10px;align-items:center;margin:16px 0 6px;flex-wrap:wrap}
 .searchbar input{flex:1;min-width:220px;font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper-2)}
@@ -449,7 +448,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink-3);f
         <section class="api-guide content-panel" id="api-start">
           <span class="eyebrow">GETTING STARTED</span><h3>1. 安装与初始化</h3>
           <p>本文针对当前仓库版本 <strong id="api-version"></strong>。多数查询从一个 <code>DayAlmanac</code> 开始；只做历法转换时，也可直接创建 <code>SolarDay</code>。以下字段示例固定使用 <strong>2025-04-03</strong>，不随黄历页日期变化；特殊年度接口在代码中明确写出年份。</p>
-          <pre><code>npm install tyme4ts-enhanced</code></pre>
+          <pre><code><span class="hljs-title">npm</span> <span class="hljs-keyword">install</span> <span class="hljs-string">tyme4ts-enhanced</span></code></pre>
           <p class="note">仓库的新版本尚未发布 npm 时，注册表不包含新增接口。使用仓库源码执行 <code>npm ci</code>、<code>npm run build</code>、<code>npm pack</code>，再在你的项目中安装生成的本地 tgz；不要把包版本不同误判为方法不存在。</p>
           <div class="api-code-head"><b>TypeScript / ESM</b><button type="button" class="api-copy">复制代码</button></div>
           <pre class="api-code"><code>import {DayAlmanac, SolarDay} from 'tyme4ts-enhanced';
@@ -541,7 +540,7 @@ console.log(JSON.stringify(data, null, 2));</code></pre>
     </div>
     <div class="content-panel">
       <h3>追加数据</h3>
-<pre>import {HolidayCalendar} from 'tyme4ts-enhanced';
+<pre class="api-code"><code>import {HolidayCalendar} from 'tyme4ts-enhanced';
 
 const c = HolidayCalendar.create('US');
 c.importJson(JSON.stringify({
@@ -549,8 +548,8 @@ c.importJson(JSON.stringify({
   days: [{date: '2027-12-24', name: '圣诞前夕', work: false}]
 }));
 
-<span class="c">// 反向导出为 iCalendar，可订阅或再解析</span>
-const ics = c.toIcs(2025);</pre>
+// 反向导出为 iCalendar，可订阅或再解析
+const ics = c.toIcs(2025);</code></pre>
       <p class="note">免代码导出：在<a href="#tab-export">日历导出</a>页先选地区，再选该地区收录的事件类型，生成并下载 ICS 文件。</p>
     </div>
   </section>
@@ -1676,6 +1675,25 @@ document.addEventListener('click', (e) => {
   if (el) { showTip(el, el.dataset.k, el.dataset.g); e.stopPropagation(); } else { hideTip(); }
 });
 
+// Load the grammar only when a code sample is visible. Newly opened search
+// results also fire toggle, so collapsed API entries stay plain and cheap.
+let highlighter;
+async function colorCode(block) {
+  if (!block || block.childElementCount || !block.textContent) return;
+  highlighter ??= import('./wiki-highlight.mjs').catch(error => {
+    console.warn('代码高亮未启用', error);
+    return null;
+  });
+  const module = await highlighter;
+  if (!module || !block.isConnected || block.childElementCount) return;
+  block.innerHTML = module.highlight(block.textContent, block.id === 'ics-text' ? 'ical' : 'typescript');
+}
+document.addEventListener('toggle', event => {
+  if (event.target.matches('details.api-entry[open], details.ics-raw[open]')) {
+    colorCode(event.target.querySelector('pre.api-code code, #ics-text'));
+  }
+}, true);
+
 function renderFields() {
   const q = $('q').value.trim().toLowerCase();
   const order = ['基础日期','农历','干支','神煞','择日','民俗','节日','外历','国家历法','官方数据','多日活动'];
@@ -2306,6 +2324,7 @@ function generateIcs() {
   $('ics-text').textContent = icsResult.text.length > 300000
     ? icsResult.text.slice(0, 300000) + '\n\n… 文本较大，已截断显示；下载文件包含完整内容。'
     : icsResult.text;
+  if ($('ics-text').closest('details').open) colorCode($('ics-text'));
   $('ics-result').classList.remove('hide');
   renderIcsPage();
   setIcsStatus(file);
@@ -2373,6 +2392,7 @@ $('ics-download').onclick = () => {
   } catch (e) {
     $('ics-text').textContent = result.text;
     $('ics-text').closest('details').open = true;
+    colorCode($('ics-text'));
     setIcsStatus('下载失败：' + e.message + '。可从下方复制完整 ICS 文本。', true);
   }
 };
@@ -2411,7 +2431,11 @@ function activate(page, scroll) {
     tab.classList.toggle('on', active);
     tab.setAttribute('aria-selected', String(active));
     tab.tabIndex = active ? 0 : -1;
-    if (active) tab.prepend(highlight);
+    if (active) {
+      tab.prepend(highlight);
+      // A drag dispatches click() without moving focus like a native tab click.
+      if (tabs.includes(document.activeElement)) tab.focus({preventScroll: true});
+    }
   }
   TABS.forEach((p) => $('page-' + p).classList.toggle('hide', p !== page));
   glass?.update();
@@ -2421,6 +2445,11 @@ function activate(page, scroll) {
   if (page === 'export') initIcs();
   if (page === 'calendars') { if (!$('cdate').value) $('cdate').value = todayStr(); renderCalendars(); }
   if (page === 'about') renderAbout();
+  if (['fields', 'regions', 'festivals'].includes(page)) {
+    $('page-' + page).querySelectorAll('pre.api-code code').forEach(code => {
+      if (!code.closest('details:not([open])')) colorCode(code);
+    });
+  }
   if (scroll) window.scrollTo({top: 0, behavior: 'instant'});
 }
 

@@ -110,7 +110,7 @@ export function initTools({$, esc, todayStr, selected, regionName, renderMonth, 
     const animal = lunar.getLunarMonth().getLunarYear().getSixtyCycle().getEarthBranch().getZodiac();
     const star = sc.getTwentyEightStar(), term = day.getTerm();
     $('animal').innerHTML = zodiacIcon(animal.getName()) + animal.getName() + '年';
-    $('season').innerHTML = termIcon(term.getIndex());
+    $('season').innerHTML = termIcon(term.getName());
     $('mansion').innerHTML = mansionIcon(star) + `<div><b>${star.getName()}${star.getSevenStar().getName()}${star.getAnimal().getName()}</b>
       <small>二十八宿 · ${({东:'东方青龙',北:'北方玄武',西:'西方白虎',南:'南方朱雀'})[star.getZone().getName()]} · ${star.getLuck().getName()}</small></div>`;
     $('folk-day').textContent = '随黄历日期 · ' + iso(day);
