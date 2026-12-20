@@ -333,7 +333,15 @@ function play(
   const left = Math.max(0, Math.floor(point.x - reach))
   const top = Math.max(0, Math.ceil(options.above ?? 0), Math.floor(point.y - reach))
   const right = Math.min(innerWidth, Math.ceil(point.x + reach))
-  const bottom = Math.min(innerHeight, Math.ceil(point.y + reach))
+  let bottom = Math.min(innerHeight, Math.ceil(point.y + reach))
+  // Keep the caption below the slide in the DOM for the whole drag. Clip only
+  // the lower edge so the title and the sides of the page still bend as far.
+  if (options.keep?.matches('[role="slider"]')) {
+    for (const caption of document.querySelectorAll('[data-sweep-below]')) {
+      const y = caption.getBoundingClientRect().top
+      if (y > point.y) bottom = Math.min(bottom, Math.floor(y))
+    }
+  }
   const w = right - left
   const h = bottom - top
   if (w < 8 || h < 8) return null

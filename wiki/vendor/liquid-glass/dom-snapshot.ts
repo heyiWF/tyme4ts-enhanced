@@ -504,7 +504,9 @@ function drawText(
   range: Range,
 ) {
   const raw = node.textContent ?? ''
-  let text = raw.replace(/\s+/g, ' ').trim()
+  // Keep ideographic and non-breaking spaces at their actual widths when the
+  // full-screen transition takes over from the live page.
+  let text = raw.replace(/[ \t\r\n\f]+/g, ' ').replace(/^ | $/g, '')
   if (!text) return
   range.selectNodeContents(node)
   const lines = [...range.getClientRects()].filter((rect) => rect.width > 0.5)
@@ -544,7 +546,7 @@ function drawText(
     if (!line || !isVisible(rect)) return
     // A leading space takes room only after an inline neighbour (not at the start of a
     // block): then the line box is wider than its words, and the text starts further in.
-    const lead = i === 0 && !rtl && /^\s/.test(raw) && rect.width - ctx.measureText(line).width > space * 0.5 ? space : 0
+    const lead = i === 0 && !rtl && /^[ \t\r\n\f]/.test(raw) && rect.width - ctx.measureText(line).width > space * 0.5 ? space : 0
     const baseline = rect.top - originY + (rect.height - (ascent + descent)) / 2 + ascent
     ctx.fillText(line, rect.left - originX + lead, baseline)
   })
