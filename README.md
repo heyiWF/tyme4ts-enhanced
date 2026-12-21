@@ -594,6 +594,9 @@ ICS 仅提供日期级解析和有限年度循环转换；`COUNT`、`UNTIL`、�
 
 > 以下列出本项目直接使用的上游资料、同类开源项目和中国节假日订阅实现，便于核对数据、比较算法或自行扩展。许可以各仓库为准；链接不构成本项目对其数据适用范围或未来变更的认证。在线版见 [Wiki 关于页](https://heyiWF.github.io/tyme4ts-enhanced/#tab-about)；官方公告、天文台与政府年度表见 [docs/SOURCES.md](./docs/SOURCES.md)。
 
+### 🤝 友情社区
+- [LINUXDO](https://linux.do)
+
 ### 历法与通胜基础
 
 - [6tail/tyme4ts](https://github.com/6tail/tyme4ts) — Tyme 的 TypeScript 实现，支持公历、农历、藏历、回历、节气、干支、生肖、月相与法定假日；本库的历法基础。
