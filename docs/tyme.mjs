@@ -16876,7 +16876,7 @@ class HolidayCalendar {
       case "MY-KTN":
         return new HolidayCalendar(r, HolidayCalendar.malaysiaRules().concat(kelantanExtra()), "\u5409\u5170\u4E39\u5DDE\uFF1A\u8054\u90A6\u5047\u65E5 + \u82CF\u4E39\u8BDE\u8FB0\u4E24\u65E5\uFF1B\u5468\u672B\u4E3A\u5468\u4E94\u5468\u516D\uFF0C\u4E0D\u4F5C\u5468\u65E5\u987A\u5EF6\u3002");
       case "MY-MLK":
-        return new HolidayCalendar(r, HolidayCalendar.malaysiaRules().concat(melakaExtra()), "\u9A6C\u516D\u7532\u5DDE\uFF1A\u8054\u90A6\u5047\u65E5 + \u72EC\u7ACB\u5BA3\u8A00\u65E5\u3001\u4E16\u754C\u9057\u4EA7\u57CE\u65E5\u3001\u5DDE\u5143\u9996\u8BDE\u8FB0\u3002", 2);
+        return new HolidayCalendar(r, HolidayCalendar.malaysiaRules().concat(melakaExtra()), "\u9A6C\u516D\u7532\u5DDE\uFF1A\u8054\u90A6\u5047\u65E5 + \u72EC\u7ACB\u5BA3\u8A00\u65E5\uFF08\u81EA 2024 \u5E74\u8D77\uFF09\u3001\u5DDE\u5143\u9996\u8BDE\u8FB0\u3002", 2);
       case "MY-NSN":
         return new HolidayCalendar(r, HolidayCalendar.malaysiaRules().concat(negeriSembilanExtra()), "\u68EE\u7F8E\u5170\u5DDE\uFF1A\u8054\u90A6\u5047\u65E5 + \u4E25\u7AEF\u8BDE\u8FB0\u3002", 2);
       case "MY-PHG":

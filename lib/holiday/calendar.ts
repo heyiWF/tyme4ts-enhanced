@@ -265,7 +265,7 @@ export class HolidayCalendar {
             case 'MY-KTN':
                 return new HolidayCalendar(r, HolidayCalendar.malaysiaRules().concat(kelantanExtra()), '吉兰丹州：联邦假日 + 苏丹诞辰两日；周末为周五周六，不作周日顺延。');
             case 'MY-MLK':
-                return new HolidayCalendar(r, HolidayCalendar.malaysiaRules().concat(melakaExtra()), '马六甲州：联邦假日 + 独立宣言日、世界遗产城日、州元首诞辰。', 2);
+                return new HolidayCalendar(r, HolidayCalendar.malaysiaRules().concat(melakaExtra()), '马六甲州：联邦假日 + 独立宣言日（自 2024 年起）、州元首诞辰。', 2);
             case 'MY-NSN':
                 return new HolidayCalendar(r, HolidayCalendar.malaysiaRules().concat(negeriSembilanExtra()), '森美兰州：联邦假日 + 严端诞辰。', 2);
             case 'MY-PHG':

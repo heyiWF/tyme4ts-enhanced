@@ -14,9 +14,9 @@
 
 零运行时依赖，提供 CJS、ESM 与 TypeScript 声明，适合日历应用、节日聚合、通胜展示和跨语言移植。
 
-[在线 Wiki](https://heyiWF.github.io/tyme4ts-enhanced/) · [更多与友情链接](https://heyiWF.github.io/tyme4ts-enhanced/#tab-about) · [开发文档与 139 个字段示例](https://heyiWF.github.io/tyme4ts-enhanced/#tab-fields) · [官方资料与接入状态](./docs/SOURCES.md) · [逐项核验报告](./docs/DATA-REVIEW.md) · [历史审查报告](./docs/AUDIT.md) · [移植指南](./docs/PORTING.md) · [变更记录](./CHANGELOG.md)
+[在线 Wiki](https://heyiWF.github.io/tyme4ts-enhanced/) · [更多与友情链接](https://heyiWF.github.io/tyme4ts-enhanced/#tab-about) · [开发文档与 139 个字段用法示例](https://heyiWF.github.io/tyme4ts-enhanced/#tab-fields) · [官方资料与接入状态](./docs/SOURCES.md) · [逐项核验报告](./docs/DATA-REVIEW.md) · [历史审查报告](./docs/AUDIT.md) · [移植指南](./docs/PORTING.md) · [变更记录](./CHANGELOG.md)
 
-当前仓库版本 **1.16.0**：78 个地区代码、164 份数据文件，其中 **143 份已核验年度表、2,317 条日期记录**；另有 21 份待核验文件，不进入官方日历接口和 Wiki 自动导入。已完成原定六项优先接入：日本、台湾机关办公日历、香港天文台对照、美国 OPM、全国科普月、全民阅读活动周。本次未发布 npm 包；注册表版本可能晚于仓库。
+当前仓库版本 **1.16.0**。节假日规则接口支持 78 个地区代码。仓库有 164 份年度或州级数据文件，其中 17 个地区代码有已核验数据，共 **143 份年度表、2,317 条日期记录**。另有 21 份待核验文件，可由调用方手动导入。日本、台湾机关办公日历、香港天文台对照、美国 OPM、全国科普月和全民阅读活动周均已接入。
 
 历法转换、民俗纪念日与法定放假是不同的数据层。算法可推算日期，但临时移日、行业适用范围、观月结果仍以当地公告为准。各项核验范围见资料目录。
 
@@ -73,9 +73,9 @@ Wiki 保留七个栏目。黄历页可切换版本、对照推算、筛选吉日
 | 神煞 | 吉神宜趋、凶神宜忌、建除十二神、二十八宿、黄黑道十二神、六曜、小六壬、彭祖百忌 | 《协纪辨方书》体系 |
 | 择日 | 宜忌、日冲煞、旬空、月破岁破、天赦日、四离四绝、月将、年命禄贵合、贵人时、时辰吉凶 | 协纪辨方书 + 通书 |
 | 通胜栏目 | 诸葛武侯出行、生肖号码、九宫飞星、方位五神、胎神、神诞、吉数推演 | 《玉匣记》及港台通胜 |
-| 节日 | 八类来源统一聚合：法定、传统、民俗、公历纪念日与国际日、佛历、道历、节气、外历；共 **480+ 条名称**，同神异写自动归并 | 6tail/lunar-typescript、维基文库、政府公告 |
+| 节日 | 八类单日节日：法定、传统、民俗、纪念、国际、宗教、节气、外历。同神异写自动归并，多日活动单独查询 | 6tail/lunar-typescript、维基文库、政府公告 |
 | 民俗数据 | 民俗节日、神诞、周公解梦（988 条）、风水常识、出生取名、生肖流月运程 | 通行历书、维基文库公有领域本 |
-| 节假日 | **78 个地区代码**（52 个国家或地区入口、26 个州省子地区）；支持公历、农历、伊斯兰历、希伯来历、波斯历、东正教复活节六类规则、14 种规则类型与三种补假模式 | 政府公告、祝日法与银行假日表 |
+| 节假日 | **78 个地区代码**（52 个国家或地区入口、26 个子地区）；14 种规则类型，包括多历法月日、西方与东正教复活节、节气和逐年表，另有三种自动补假模式 | 政府公告、祝日法与银行假日表 |
 | 互操作 | ICS 订阅解析（年度循环事件转 tyme `Event`）与节假日 ICS 导出 | iCalendar RFC 5545 |
 
 ---
@@ -102,7 +102,7 @@ a.getLifeRelation(1983).toString();    // 癸命劫财，互禄，六合
 
 a.getFestivals().getNames();           // ['寒食节', '眼光娘娘圣诞', '雷斋日']
 a.getFestivals().getByCategory(2);     // 民俗类条目
-a.getFestivalNames(true);              // 含希伯来、印度等外历节日
+DayAlmanac.fromYmd(2025, 9, 23).getFestivalNames(true); // 含「犹太新年第1日」
 ```
 
 原有的 `SolarDay` / `LunarDay` / `SixtyCycleDay` / `EightChar` 等 API 全部保留，`DayAlmanac` 只是通胜场景的聚合入口。
@@ -111,7 +111,7 @@ a.getFestivalNames(true);              // 含希伯来、印度等外历节日
 
 ## 三、API 对应关系
 
-以 2025 年 4 月 3 日（农历三月初六）为例：
+以下为 2025 年 4 月 3 日（农历三月初六）的通胜字段示例。
 
 | 通胜栏目 | API | 本例输出 |
 | --- | --- | --- |
@@ -162,7 +162,7 @@ a.getDayNineStarChart().toString();
 a.getLifeRelation(1983).toString();   // 癸命劫财，互禄，六合
 a.getLifeRelation(1984).toString();   // 甲命偏印，进禄
 
-// 时辰吉凶（黄道为吉，兼贵/禄/合者为吉，黄道为中，黑道为凶）
+// 黄道兼贵、禄或合为吉，其余黄道为中，黑道为凶
 a.getHourFortunes().map((h) => h.toString());
 // 庚子中 辛丑中 壬寅凶 癸卯凶贵 … 辛亥凶禄合
 ```
@@ -176,16 +176,16 @@ a.getHourFortunes().map((h) => h.toString());
 ```ts
 import {HolidayCalendar, SolarDay} from 'tyme4ts-enhanced';
 
-const cn = HolidayCalendar.of('CN');       // 已内置 2001–2027 年公告数据
+const cn = HolidayCalendar.create('CN');   // 已内置 2001–2027 年公告数据
 cn.getHoliday(SolarDay.fromYmd(2025, 10, 6))!.getName();  // 国庆中秋
 cn.getHoliday(SolarDay.fromYmd(2025, 1, 26))!.isWork();   // true（补班）
 
-// 新一年公布后，追加即可
+// 示例数据。可按公告导入节假日及补班
 cn.importJson(JSON.stringify({
   region: 'CN',
   days: [
-    {date: '2027-01-01', name: '元旦'},
-    {date: '2027-01-09', name: '补班', work: true},
+    {date: '2028-01-01', name: '元旦'},
+    {date: '2028-01-08', name: '示例补班', work: true},
   ],
 }));
 ```
@@ -244,7 +244,7 @@ gb.importJson(readFileSync('data/holidays/GB-SCT-2026.json', 'utf8'));
 | `merge`（默认） | 同日公告覆盖规则，其他规则和自动补假继续保留 | 增补节日、调休、州级排除 |
 | `replace` | 清除指定年的旧导入及排除，只使用完整公告；该年不再推算或补假 | GOV.UK 等完整年度表 |
 
-`replace` 必须提供整数 `year`、`days` 数组，日期须属于该年。所有输入先校验再写入，失败不会留下部分数据。`region` 须匹配当前地区；仅增补模式允许母地区导入子地区。日期须为 `YYYY-MM-DD`，`work` 须为布尔值。完整替换后再增补不会重新启用该年的规则。
+`replace` 必须提供 1–9999 的整数 `year` 和 `days` 数组，`days` 与 `exclude` 中的日期须属于该年。所有输入先校验再写入，失败不会留下部分数据。若提供 `region`，替换模式要求与实例地区匹配，增补模式也接受实例的母地区。日期须为 `YYYY-MM-DD`，可选的 `work` 须为布尔值。完整替换后再增补不会重新启用该年的规则。
 
 英国数据保留官方英文节日名、OGL 许可和快照 SHA-256；`NZ` 的 Matariki 日期按法律附表内置到 2052 年。更多来源和离线再生成方法见 [SOURCES.md](./docs/SOURCES.md)。
 
@@ -257,13 +257,13 @@ gb.importJson(readFileSync('data/holidays/GB-SCT-2026.json', 'utf8'));
 - 西亚：`SA` `AE`
 - 子地区：`US-CA` `US-NY` `US-TX` `DE-BY` `GB-SCT` `GB-NIR` `AU-NSW` `CA-ON` `ES-CT`
 - 中国省级：`CN-GX` 广西（三月三，农历推算）、`CN-XJ` 新疆（肉孜节、古尔邦节）、`CN-NX` 宁夏（开斋节、古尔邦节）；后两者 2025、2026 年公告数据已内置
-- 马来西亚州级：`MY-JHR` `MY-KDH` `MY-KTN` `MY-MLK` `MY-NSN` `MY-PHG` `MY-PNG` `MY-PRK` `MY-PLS` `MY-SBH` `MY-SWK` `MY-SGR` `MY-TRG` `MY-KUL`
+- 马来西亚子地区（13 州及 1 个联邦直辖区入口）：`MY-JHR` `MY-KDH` `MY-KTN` `MY-MLK` `MY-NSN` `MY-PHG` `MY-PNG` `MY-PRK` `MY-PLS` `MY-SBH` `MY-SWK` `MY-SGR` `MY-TRG` `MY-KUL`
 
 马来西亚州级日历在联邦假日之上叠加州苏丹或州元首诞辰、州庆、丰收节与达雅节等。这些日期分四类实现：固定月日（如柔佛 3 月 23 日）、某月第几个星期几（如槟城州元首诞辰为七月第二个周六、霹雳苏丹诞辰为十一月第一个周五、彭亨为七月最后一个周五）、以及「某日后的第一个周日」（吉打苏丹诞辰为 6 月 18 日后的第一个周日）。已故苏丹忌日等无固定公式者用 `HolidayRule.table()` 逐年列表，表外年份返回 `null`，不臆造。吉打、吉兰丹、登嘉楼的周末为周五周六，因此不作周日顺延。
 
 伊斯兰节日按算术历推算，观月国家可能相差一日，可用 `importJson` 覆盖；土耳其改用 Diyanet 历（见第六节），沙特、阿联酋改用乌姆库拉历。
 
-规则类型共 14 种：公历月日、农历月日、某月第几个星期几、某月某日后的第一个星期几、复活节偏移、东正教复活节、节气日、「节气后第几个某干日」（春社、秋社）、希伯来历、伊斯兰算术历、乌姆库拉历、Diyanet 历、波斯历、逐年表（`table`）。补假规则分三种：美国周六前移、周日后移；英国、加拿大、澳大利亚、新西兰顺延至下一工作日；日本、南非、新加坡周日顺延。日本另算振替休日与国民の休日。
+规则类型共 14 种：公历月日、农历月日、某月第几个星期几、某月某日后的第一个星期几、复活节偏移、东正教复活节偏移、节气日、「节气后第几个某干日」（春社、秋社）、希伯来历、伊斯兰算术历、乌姆库拉历、Diyanet 历、波斯历、逐年表（`table`）。自动补假分三种：美国周六前移、周日后移；英国、加拿大、澳大利亚、新西兰遇周末顺延至下一个工作日；南非、新加坡等地区遇周日顺延。日本使用独立逻辑计算振替休日与国民の休日。
 
 各地区均带 `getNote()` 说明覆盖范围，例如美国仅列联邦假日、德国仅列全德统一假日，州省与宗教节日可用 `importJson` 追加。
 
@@ -271,6 +271,8 @@ gb.importJson(readFileSync('data/holidays/GB-SCT-2026.json', 'utf8'));
 
 ```ts
 import {readFileSync} from 'node:fs';
+import {HolidayCalendar} from 'tyme4ts-enhanced';
+
 HolidayCalendar.create('SG').importJson(readFileSync('data/holidays/SG-2026.json', 'utf8'));
 ```
 
@@ -349,20 +351,20 @@ PersianDay.isLeapYear(1408);                                        // true
 
 月长固定：前六个月 31 日，七至十一月 30 日，十二月平年 29 日、闰年 30 日。已用伊朗官方公布的 1401–1411 年诺鲁孜日期（2022–2032）逐条核对，11 个年首全部吻合。
 
-伊朗地区 `IR` 的 10 个法定假日全部落在波斯历上（诺鲁孜四日、伊斯兰共和国日、自然日、霍梅尼逝世日、十五日起义纪念日、伊斯兰革命纪念日、石油国有化日），日期精确。阿舒拉、开斋节等宗教节日以伊朗观月公告为准，各年可能差一日，故未纳入规则，可用 `importJson` 按年追加——这与土耳其改用 Diyanet 历的理由相同：宁可少列，不猜。
+伊朗地区 `IR` 内置 10 条波斯历假日规则（诺鲁孜四日、伊斯兰共和国日、自然日、霍梅尼逝世日、十五日起义纪念日、伊斯兰革命纪念日、石油国有化日）。阿舒拉、开斋节等宗教节日可按伊朗逐年公告用 `importJson` 追加。
 
 ---
 
 ## 八、国家历法：南亚、东亚、东南亚与非洲
 
-新增十个按国家官方口径实现的历法类，均为零运行时依赖：
+以下十个历法类采用各地的民事或传统历法，均为零运行时依赖。
 
 | 类 | 国家 / 口径 | 支持范围 | 关键规则 |
 | --- | --- | --- | --- |
 | `SakaDay` | 印度国定 Saka 民事历 | 全公历区间 | 公历年减 78；平年 3 月 22 日、闰年 3 月 21 日岁首；与 `IndianDay` 的印度阴阳历并存 |
 | `BanglaDay` | 孟加拉国修订版 Bangla 历 | 1426 BS 起 | 前六个月 31 日，法尔贡 29/30 日，年首 4 月 14 日；不混用印度西孟加拉邦版本 |
 | `EthiopianDay` | 埃塞俄比亚 Amete Mihret 历 | 全区间 | 13 月制；`year % 4 === 3` 为闰年，Pagume 6 日 |
-| `KoreanLunarDay` | 韩国 KASI/KARI 阴历 | 1900–2050 | 年份数据表，处理闰月与朔日边界；与中国农历可能差一日 |
+| `KoreanLunarDay` | 韩国 KASI 阴历 | 公历 1900-01-01 至 2050-12-31 | 年份数据表，处理闰月与朔日边界；公历起点落在阴历 1899 年 |
 | `MyanmarDay` | 缅甸传统历 | 算法全区间 | Tagu 岁首，watat 闰月、big watat 闰日；行政民事仍用公历 |
 | `BikramSambatDay` | 尼泊尔官方 Panchanga | 1975–2084 BS | 月长逐年查表；2084 暂定；支持 `importJson()` 续年 |
 | `BhutaneseDay` | 不丹 Kālacakra 历 | 1900–2100 | 闰月跟在同名月之后，重复日以闰日标记 |
@@ -394,18 +396,18 @@ BikramSambatDay.importJson(JSON.stringify({
 
 韩国、缅甸、不丹、蒙古、泰国与越南历的算法分别移植自 `korean-lunar-calendar`、`mmcal`、`bhutanese-calendar`、`@hnw/date-tibetan`、`pythaidate` 与 `vn-skills`（均为 MIT）；越南历使用独立实现的 Meeus 公式，不复制带非商业限制的 `amlich` 代码。
 
-斯里兰卡以 `LK` 地区接入，固定假日由规则推算；Poya 与宗教节日按政府公报导入 `data/holidays/LK-2025.json`、`LK-2026.json`、`LK-2027.json`。
+斯里兰卡以 `LK` 地区接入。`HolidayCalendar` 提供规则推算，2027 年公众假日（含 Poya）可用 `OfficialHolidayCalendar.create('LK', 2027)`。2025、2026 年的历史整理文件仍待核验，适用范围见[核验报告](./docs/DATA-REVIEW.md)。
 
 ---
 
-## 九、节日体系：八类来源与统一去重
+## 九、节日体系：八类单日节日与统一去重
 
 ```ts
 import {Festivals, DayAlmanac, HebrewDay, IndianDay, Tithi} from 'tyme4ts-enhanced';
 
 const f = DayAlmanac.fromYmd(2025, 4, 3).getFestivals();
 f.getEntries().map((e) => [Festivals.getCategoryName(e.getCategory()), e.getName(), e.getSource()]);
-// [['民俗','寒食节','folk'], ['宗教','眼光娘娘圣诞','taoist'], ['宗教','雷斋日','foto']]
+// [['民俗','寒食节','folk'], ['宗教','眼光娘娘圣诞','taoist、yuxiaji'], ['宗教','雷斋日','foto']]
 
 // 需要先按地区筛选时，可读取去重前的条目。getRegions() 返回适用地区代码，* 表示国际通用。
 Festivals.getSourceEntries(f.getSolarDay(), true).map(e => [e.getName(), e.getRegions()]);
@@ -416,13 +418,13 @@ Festivals.getStat();
 
 | 来源 | 类 | 规模 | 说明 |
 | --- | --- | --- | --- |
-| 公历纪念日与国际日 | `AnniversaryFestival` | 141 键 / 168 名 | 上游 137 键；补国家宪法日、学生营养日、台湾光复纪念日、全国高血压日等，8 项中国纪念日及 3 项联合国纪念日附起始年与来源 |
+| 公历纪念日与国际日 | `AnniversaryFestival` | 141 个日期键 | 上游表有 137 键，查询另补国家宪法日、全国学生营养日、台湾光复纪念日、全国高血压日等。已核验的计数口径见节日序号表 |
 | 农历民俗 | `FolkFestival` | 29 键 | 含寒食、春社秋社、中国农民丰收节 |
 | 佛历 | `BuddhistFestival` | 219 键 / 358 条 + 30 纪念日 | 因果犯忌带宜忌原文，另有观音斋 22 日、杨公忌 13 日、十斋/六斋/朔望判定 |
 | 道历 | `TaoistFestival` | 96 键 / 119 条 | 诸神圣诞带斋日备注，另有三元、五腊、八节、八会、戊日判定 |
 | 神诞 | `DeityFestival` | 125 键 | 《玉匣记》三元五腊圣诞 |
-| 希伯来 | `HebrewFestival` | 16 条规则 | 含独立日、阵亡将士纪念日、大屠杀纪念日的顺延 |
-| 印度 | `IndianFestival` | 2024–2027 官方日期 | 其余年份不臆造 |
+| 希伯来 | `HebrewFestival` | 14 个节日及纪念日 | 10 个固定月日节日、普珥节，以及独立日、阵亡将士纪念日、大屠杀纪念日 |
+| 印度 | `IndianFestival` | 2024–2027 年逐日表 | 日期取自 timeanddate 的印度节假日表 |
 | 伊斯兰 | `IslamicFestival` | 17 条规则 | 开斋、古尔邦、阿舒拉、塔苏阿、圣纪（逊尼 12 日 / 什叶 17 日）、登霄、白拉特、盖德尔等 |
 | 节气 | `SolarTermDay` | 24 | 与「清明」等传统节日自动去重 |
 
@@ -443,7 +445,7 @@ IndianDay.fromSolarDay(SolarDay.fromYmd(2025, 10, 20)).getMonthName(); // 頞湿
 Tithi.getTithi(SolarDay.fromYmd(2025, 3, 14), 6);                      // 15（Holi）
 ```
 
-印度历的 tithi 以 IST 06:00 判定，湿婆节（夜分）、万寿节（午分）、排灯节（夜分）三项与日出判定相差一分，已在测试中如实记录，节日日期改用官方年份表。
+印度历的 tithi 默认按 IST 06:00 判定。`IndianFestival` 直接查逐年日期表，涵盖湿婆节、万寿节及排灯节等节日。
 
 ---
 
@@ -463,7 +465,9 @@ npm run build && npm run audit:holidays
 
 在 [Wiki 日历导出页](https://heyiWF.github.io/tyme4ts-enhanced/#tab-export) 选择地区和年份，即可勾选当地收录的事件。中国大陆可分别导出法定节假日、调休上班日、二十四节气、农历节日和道历等。多选地区时，共有事件合并并列出适用地区。预览按类型统计，支持翻页查看全部事件，下载与预览使用同一份结果。
 
-选择「中国大陆假期 · 逐日」可查看「春节 假期」第几天和「春节 补班」第几天。选择「中国大陆假期 · 整段」可将春节等连续假期导出为一个全天事件，跨年假期保留完整起止日期。补班逐日列出，默认北京时间 09:00–18:00，可设提前提醒，填 0 表示上班时提醒。
+导出页提供 79 个地区选项，包含 `HolidayCalendar` 的 78 个地区和用于导出希伯来历节日的 `IL`（以色列）。
+
+选择「只导出节日当天」可生成法定节日正日，省去连休和补班。选择「中国大陆假期 · 逐日」可查看「春节 假期」第几天和「春节 补班」第几天。选择「中国大陆假期 · 整段」可将春节等连续假期导出为一个全天事件，跨年假期保留完整起止日期。假期方案的补班逐日列出，默认北京时间 09:00–18:00，可设提前提醒，填 0 表示上班时提醒。
 
 其他大陆方案可叠加每日倒计时、农历干支、建除宜忌与二十四节气。假期天数和倒计时以库内收录的放假安排为据；只有节日规则的年份仍可导出节日日期。「与周末连休」的天数按库内连续放假日计算。下载后的 .ics 可直接导入日历，或放到静态地址作为订阅源。
 
@@ -472,10 +476,10 @@ import {IcsCalendar, EventManager, HolidayCalendar} from 'tyme4ts-enhanced';
 
 const c = IcsCalendar.parse(icsText);
 
-c.getEvents();        // 原始 iCalendar 事件
+c.getEvents();        // 已解析的日期级事件
 c.toTymeEvents();     // 年度循环事件 → tyme Event（可直接注册）
 c.getOneOffDays();    // 单次事件：tyme 的循环事件模型无法表达，单独返回日期
-c.getUnsupported();   // 非年度循环（如 FREQ=MONTHLY）
+c.getUnsupported();  // 所有无法转为 tyme Event 的事件，含单次事件
 
 // 反向：把某年节假日导出为 ICS
 const ics = HolidayCalendar.of('CN').toIcs(2025);
@@ -484,7 +488,7 @@ const ics = HolidayCalendar.of('CN').toIcs(2025);
 c.toTymeEvents().forEach((e) => EventManager.update(e.getName(), e));
 ```
 
-支持映射：`FREQ=YEARLY` + `BYMONTH`/`BYMONTHDAY` → 公历月日事件；`FREQ=YEARLY` + `BYDAY=nTH` → 某月第几个星期几事件；无 RRULE 的 `DTSTART` 作为单次事件返回。
+`FREQ=YEARLY` 可按 `DTSTART` 的月日生成年度事件。显式指定 `BYMONTHDAY` 或带序号的 `BYDAY` 时，须同时给出一个 `BYMONTH`，规则在首年须命中 `DTSTART`。可用的 `INTERVAL` 为 1。没有 RRULE 的事件可用 `getOneOffDays()` 读取起始日。
 
 ---
 
@@ -521,10 +525,10 @@ c.toTymeEvents().forEach((e) => EventManager.update(e.getName(), e));
 
 | 能力 | 范围 |
 | --- | --- |
-| 公历 | 1582 年改历后任意年（含 1582-10-05 至 10-14 缺失处理） |
-| 农历 | 公元前 1 年至 9999 年 |
+| 公历 | 年参数 1–9999。1582-10-04 及以前按儒略历，1582-10-15 起按格里高利历，中间十天无效 |
+| 农历 | `LunarYear` 接受 -1 至 9999，具体日期转换还受公历端范围约束 |
 | 节气 | 精度随年代衰减；1900–2100 年有回归检查，粗算与精算存在已知跨日差异，不能等同逐日官方认证 |
-| 藏历 / 回历 | 1950 年起 / 公元 622 年起 |
+| 藏历 / 回历 | 藏历逐日表从饶迥年 1950 年十二月至 2050 年末。算术回历以 622-07-16（儒略历）为纪元，也可反推纪元前的日期 |
 | Saka / Bangla / 埃塞俄比亚 | 见模块测试 / 1426 BS 起 / 见模块测试 |
 | 韩国 / 不丹 / 蒙古 | 1900–2050 / 1900–2100 / 1900–2100 |
 | 尼泊尔 Bikram Sambat | 1975–2084 BS（可用 `importJson()` 续年） |
@@ -545,7 +549,7 @@ npm run build && npm run gen:conformance   # 重新生成向量
 
 详见 [docs/PORTING.md](./docs/PORTING.md)。
 
-设计上刻意避免语言特性：只用整数、字符串、数组与类；无正则回溯依赖、无浮点累加、无本地化 API。`docs/PORTING.md` 给出：
+移植时应保留历法核心的整数索引与浮点取整规则，以及导入数据、集合去重和文本解析的语义。`docs/PORTING.md` 给出：
 
 - 数据表编码格式（Event 九字符编码、神煞表、宜忌表、解梦表）；
 - 每个算法的分步伪代码（朔望、节气、建除、二十八宿、九宫、武侯、生肖号码、月将、年命）；
@@ -555,7 +559,7 @@ npm run build && npm run gen:conformance   # 重新生成向量
 
 ## 十四、与 tyme4ts 的关系
 
-- 100% 保留上游公开 API，可直接替换 `tyme4ts`；
+- 保留 `SolarDay`、`LunarDay`、`SixtyCycleDay`、`EightChar` 等上游基础 API，并修正部分计算与边界行为；
 - 新增二十余个类：`DayAlmanac`、`WuHouDay`、`Clash`、`LifeRelation`、`HourFortune`、`NineStarChart`、`Palace`、`ZodiacNumbers`、`MonthGeneral`、`DeityFestival`、`DreamOracle`、`FengShuiTip`、`Naming`、`ElementBalance`、`ZodiacFortune`、`HolidayCalendar`、`HolidayRule`、`IcsCalendar`、`Era` 等；
 - 修正庚日阳贵表，补充 `EarthBranch` 三合/刑/破、`HeavenStem` 禄/贵人/福神、`Sound` 纳音五行、`HijriMonth` 拉丁月名、`Zodiac` 越南生肖、`LegalHoliday` 全量读取。
 
@@ -569,7 +573,7 @@ npm run check     # lint、类型检查、全量测试、构建、上游数据�
 npm run gen:official # 从已提交官方资料离线再生成表、核验清单与运行时数据
 npm run audit:holidays
 npm run build     # 生成 CJS / ESM / d.ts
-npm run docs      # 构建并同步 docs/tyme.mjs
+npm run docs      # 同步 Wiki 浏览器包、字段示例和数据清单
 ```
 
 Wiki 的静态文件在 `docs/`，可直接用 HTTP 服务器预览。修改玻璃控件、图标映射或代码高亮后，依次运行 `npm ci --prefix wiki` 和 `npm run build --prefix wiki` 重新生成界面资源。React 和构建工具仅用于 Wiki，历法库保持零运行时依赖。

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tyme Enhanced · 多历法与通胜知识库</title>
-<meta name="description" content="Tyme Enhanced 知识库：多历法对照、八类节日、78 个地区节假日、ICS 日历导出、传统通胜与 API 字段。">
+<meta name="description" content="Tyme Enhanced 知识库，提供多历法对照、节日查询、多地区节假日、ICS 日历导出、传统通胜与 API 字段示例。">
 <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128">
 <link rel="icon" href="./wiki-icon.svg" type="image/svg+xml" sizes="any">
 <link rel="preload" href="./outfit.woff2" as="font" type="font/woff2" crossorigin>
@@ -511,7 +511,7 @@ console.log(JSON.stringify(data, null, 2));</code></pre>
             <tr><td>规则推算、自定义导入</td><td><code>HolidayCalendar.create(region)</code></td><td>独立实例；of(region) 是共享可变实例</td></tr>
             <tr><td>公共活动跨多天或一个月</td><td><code>FestivalPeriods.getYear(year)</code></td><td>起止日期均包含；未公布的阅读周年份不推算</td></tr>
           </tbody></table></div>
-          <p>完整年度导入使用 <code>mode: 'replace'</code>，停用该年度规则及自动补假；增补使用默认 <code>merge</code>。字段必须包括准确的地区、年度与日期。接口不能把另一地区的完整年度表替换进来。</p>
+          <p>完整年度导入使用 <code>mode: 'replace'</code>，停用该年度规则及自动补假，需要提供 <code>year</code> 和 <code>days</code>。日期采用 <code>YYYY-MM-DD</code>。若提供 <code>region</code>，须与实例地区匹配。默认的 <code>merge</code> 也接受实例的母地区。</p>
           <p>例如台湾 2025 年表中的 118 日是机关休息日总数，包含周末；<code>getDays(true)</code> 另含补班。美国表采用 OPM 常规联邦雇员工作安排。需同时读取 <code>getScope()</code> 和 <code>getSource()</code>，不能只保留一个假期名称。</p>
         </section>
         <div class="api-field-heading"><h3>5. 逐项字段参考</h3><p>搜索中文字段名、方法名或返回类型。每个代码块均包含导入和初始化，可独立复制运行。</p></div>
@@ -636,7 +636,7 @@ const ics = c.toIcs(2025);</code></pre>
       <h3>说明</h3>
       <ul>
         <li><strong>文件格式：</strong>iCalendar 2.0（RFC 5545），UTF-8 编码，CRLF 换行，超过 75 字节的行自动折叠。全天事件的 <code>DTEND</code> 是结束后的第一天。启用提醒的补班事件按北京时间换算成 UTC 写入。</li>
-        <li>节日按本目录收录的日期和地区筛选。子地区继承全国适用的节日，法定安排取所选地区自己的日历。国际日可在所有地区选取。</li>
+        <li>节日按本目录收录的日期和地区筛选。子地区继承全国适用的节日，法定安排取所选地区自己的日历。以色列（IL）为希伯来历节日导出选项。国际日可在所有地区选取。</li>
         <li>同日同名、期间一致的事件会合并，调休上班单独列出。各类型分别计数，一个事件可以属于多个类型。</li>
         <li>公告仅适用于公布的年份和范围。伊斯兰历节日表采用算术回历，可能与当地观月公告相差一天。只需当地放假安排时，可单选法定节假日。</li>
         <li><strong>中国大陆：</strong>逐日方案标注「第x天/共x天」，整段方案将每个连续假期合并为一个全天事件。跨年假期与所选年份相交时保留完整区间。补班两种方案都逐日列出。假期天数和倒计时使用已收录的放假安排；只有节日规则的年份仍可导出节日日期。「与周末连休」的天数按库内连续放假日计算。</li>
@@ -740,14 +740,14 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
       <h3 style="margin-top:20px">各历法口径与已知边界</h3>
       <table class="checks spec">
       <tr><th>历法</th><th>判据</th><th>数据/计算范围与核验口径</th><th>已知边界</th></tr>
-      <tr><td>公历</td><td>格里高利历，四年一闰、百年不闰、四百年再闰</td><td>1582 年起</td><td>—</td></tr>
+      <tr><td>公历</td><td>1582-10-04 及以前按儒略历，1582-10-15 起按格里高利历</td><td>1–9999 年</td><td>1582-10-05 至 1582-10-14 无效</td></tr>
       <tr><td>农历</td><td>朔望月定月，无中气之月置闰，节气按太阳黄经</td><td>HKO 12 个完整年份与 9 个边界样本：4,390 个日期、288 个节气</td><td>2057-09-28 至 2057-10-27 有 30 项农历日期差异；并非 1901–2100 全时段核验，详见<a href="https://github.com/heyiWF/tyme4ts-enhanced/blob/main/docs/DATA-REVIEW.md">核验报告</a></td></tr>
       <tr><td>回历（算术）</td><td>30 年 11 闰</td><td>见模块测试与范围说明</td><td>不观月，与观月国家差 1–2 日，仅作近似</td></tr>
       <tr><td>乌姆库拉历</td><td>沙特 KACST 月首表</td><td>1356–1500 AH</td><td>1937–2077 年有效，表外不支持；1364 年原表有一处笔误，如实保留</td></tr>
       <tr><td>Diyanet 历</td><td>合朔后第一个安卡拉日没时月亮高于地平线的傍晚</td><td>26 个官方日期</td><td>2015–2027 年，24 个吻合；2016 年两处差一日</td></tr>
       <tr><td>波斯历</td><td>春分在德黑兰正午之前则当日为岁首</td><td>1401–1411 年</td><td>11 个诺鲁孜全部吻合；33 年 8 闰的算术近似在 1404 年差一日，本库不用</td></tr>
-      <tr><td>希伯来历</td><td>molad 定月首 + 四条 dehiyyot</td><td>见模块测试与范围说明</td><td>只实现 9 个法定节日与 3 个纪念日</td></tr>
-      <tr><td>印度历</td><td>恒星黄道定月，tithi 为日月黄经差 12° 的 1/30</td><td>见模块测试与范围说明</td><td>部分节日按夜分或午分判定，与日出判定差一分</td></tr>
+      <tr><td>希伯来历</td><td>molad 定月首 + 四条 dehiyyot</td><td>见模块测试与范围说明</td><td>节日接口覆盖 14 个节日及纪念日</td></tr>
+      <tr><td>印度历</td><td>恒星黄道定月，日月黄经差每 12° 为一个 tithi</td><td>见模块测试与范围说明</td><td>tithi 默认按印度标准时间 06:00 计算；节日另查 2024–2027 年日期表</td></tr>
       <tr><td>Saka 历</td><td>印度国定民事历，公历年份减 78，年首为 3 月 21/22 日</td><td>见模块测试与范围说明</td><td>与 <code>IndianDay</code> 的印度阴阳历不同</td></tr>
       <tr><td>Bangla 历</td><td>孟加拉国 1426 BS 起的修订规则，年首 4 月 14 日</td><td>1426 BS 起</td><td>不支持历史旧规则，也不用于印度西孟加拉邦</td></tr>
       <tr><td>埃塞俄比亚历</td><td>13 月制，闰年条件 <code>year % 4 === 3</code></td><td>见模块测试与范围说明</td><td>使用 Amete Mihret 纪元</td></tr>
@@ -806,7 +806,7 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
     </details>
     <div id="about-top"></div>
     <div class="page-heading tone-gold">
-      <div><span class="eyebrow">ABOUT &amp; DATA</span><h2>关于本站</h2><p>Tyme Enhanced 是多历法与通胜 TypeScript 引擎，覆盖公历、农历、干支、节气、神煞、择日与 78 个地区的节假日。本页汇总数据来源、核验方式、许可与友情链接；凡无公开算法的栏目，一律标注为「推演」，不与原版数值混同。</p></div>
+      <div><span class="eyebrow">ABOUT &amp; DATA</span><h2>关于本站</h2><p>Tyme Enhanced 是多历法与通胜 TypeScript 引擎，支持公历、农历、干支、节气、神煞、择日和多地区节假日。本页汇总数据来源、核验方式、许可与友情链接。</p></div>
       <span class="page-badge">MIT · 可复核</span>
     </div>
 
@@ -851,6 +851,9 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
     <div class="content-panel">
       <h3>友情链接</h3>
       <p>以下列出本项目直接使用的上游资料、同类开源项目和中国节假日订阅实现，便于核对数据、比较算法或自行扩展。许可以各仓库为准；链接不构成本项目对其数据适用范围或未来变更的认证。官方公告、天文台与政府年度表见上方「官方资料与接入状态」。</p>
+
+      <h3>友情社区</h3>
+      <p><a href="https://linux.do" target="_blank" rel="noopener noreferrer">LINUXDO ↗</a></p>
 
       <h3>历法与通胜基础</h3>
       <div class="source-grid">
@@ -1788,11 +1791,11 @@ function renderAbout() {
   const pending = DATASETS.filter(d => d.verification !== 'official');
   const total = official.reduce((n,d) => n + d.days.length,0);
   const cards = [
-    ['节日来源', '8 类', '法定、传统、民俗、纪念、国际、宗教、节气、外历'],
+    ['单日节日', Festivals.getCategories().length + ' 类', Festivals.getCategories().map(c => Festivals.getCategoryName(c)).join('、')],
     ['佛历 / 道历', (stat.buddhist || 0) + ' / ' + (stat.taoist || 0), '因果犯忌与诸神圣诞的日期键数'],
     ['民俗 / 神诞', (stat.folk || 0) + ' / ' + (stat.deity || 0), '农历月日键数，含《玉匣记》圣诞'],
     ['公历纪念日', String(stat.anniversary || 0), '国际日与中国行业性纪念日'],
-    ['节假日地区', String(regions.length), '含 ' + stateCount + ' 个州省子地区'],
+    ['节假日地区代码', String(regions.length), (regions.length - stateCount) + ' 个国家或地区入口，' + stateCount + ' 个子地区'],
     ['已核验年度表', official.length + ' 份 / ' + total + ' 条', '按各表适用范围核验，含补班与机关休息日'],
     ['待核验数据', pending.length + ' 份', '保留原始来源，未自动导入当前展示'],
     ['自动验证', 'CI', '测试、类型检查、构建、上游表比对；运行状态请查看 GitHub Actions'],

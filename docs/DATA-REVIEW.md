@@ -4,7 +4,7 @@
 
 ## 年度数据清单
 
-仓库共 164 份年度/州级文件：**143 份已核验年度表、2,317 条记录**，另有 **21 份待核验文件、251 条记录**。日期记录包含补班及机关普通周末。逐行日期、名称、工作日标记、状态、来源及范围见 [JSON 清单](../data/quality-review.json)（Wiki 内为 [data-review.json](./data-review.json)）。
+仓库共 164 份年度/州级文件，其中 **17 个地区代码有已核验年度数据，共 143 份年度表、2,317 条记录**。另有 **21 份待核验文件、251 条记录**。日期记录包含补班及机关普通周末。逐行日期、名称、工作日标记、状态、来源及范围见 [JSON 清单](../data/quality-review.json)（Wiki 内为 [data-review.json](./data-review.json)）。
 
 | 地区与范围 | 年份 | 表数 | 核验方法 |
 | --- | --- | ---: | --- |
@@ -60,7 +60,7 @@
 
 ## 复核入口
 
-- [official-review.json](../scripts/fixtures/official-review.json)：15 份公告的独立日期、区间与补班集合，附逐表来源。
+- [official-review.json](../scripts/fixtures/official-review.json) 记录 17 份年度表的独立日期、区间与补班集合，并附逐表来源。
 - [taiwan-office.json](../scripts/fixtures/taiwan-office.json)：机关日历附件来源、放假区间、补班和全年总数；年度输出中的哈希针对规范化转录 JSON，不是 PDF 字节。
 - [opm-holidays.json](../scripts/fixtures/opm-holidays.json)：独立转录行、原文星期和勘误。
 - [hko-calendar.json](../scripts/fixtures/hko-calendar.json)：每年来源、原始日期行哈希、月起点、节气；原始日期行另附 hko-rows.json。
