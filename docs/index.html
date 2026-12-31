@@ -450,7 +450,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink-3);f
           <p>本文针对当前仓库版本 <strong id="api-version"></strong>。多数查询从一个 <code>DayAlmanac</code> 开始；只做历法转换时，也可直接创建 <code>SolarDay</code>。以下字段示例固定使用 <strong>2025-04-03</strong>，不随黄历页日期变化；特殊年度接口在代码中明确写出年份。</p>
           <pre><code><span class="hljs-title">npm</span> <span class="hljs-keyword">install</span> <span class="hljs-string">tyme4ts-enhanced</span></code></pre>
           <p class="note">仓库的新版本尚未发布 npm 时，注册表不包含新增接口。使用仓库源码执行 <code>npm ci</code>、<code>npm run build</code>、<code>npm pack</code>，再在你的项目中安装生成的本地 tgz；不要把包版本不同误判为方法不存在。</p>
-          <div class="api-code-head"><b>TypeScript / ESM</b><button type="button" class="api-copy">复制代码</button></div>
+          <div class="api-code-head"><b>TypeScript / ESM</b><button type="button" class="api-copy"><span class="api-copy-label">复制代码</span></button></div>
           <pre class="api-code"><code>import {DayAlmanac, SolarDay} from 'tyme4ts-enhanced';
 
 const a = DayAlmanac.fromYmd(2025, 4, 3);
@@ -473,7 +473,7 @@ console.log(sameDay.getDuty().getName()); // 闭</code></pre>
             <tr><td>无神诞时的默认显示</td><td><code>a.getDeityFestival()?.getName() ?? '无'</code></td><td>string</td></tr>
           </tbody></table></div>
           <p><code>getName()</code> 通常只返回名称，<code>toString()</code> 返回完整描述；具体以每个字段的输出为准。数组用 <code>map</code> 提取成员属性，布尔值直接用于条件判断。公共接口不保证所有对象都具有相同方法，以下条目已分别给出可用调用链。</p>
-          <div class="api-code-head"><b>组装你的页面数据</b><button type="button" class="api-copy">复制代码</button></div>
+          <div class="api-code-head"><b>组装你的页面数据</b><button type="button" class="api-copy"><span class="api-copy-label">复制代码</span></button></div>
           <pre class="api-code"><code>import {DayAlmanac} from 'tyme4ts-enhanced';
 
 const a = DayAlmanac.fromYmd(2025, 4, 3);
@@ -1706,7 +1706,7 @@ function renderFields() {
   $('fields').innerHTML = order.map((g,i) => {
     const rows = filtered.filter(f => f.group === g);
     if (!rows.length) return '';
-    return '<section class="api-group" id="api-group-' + i + '"><h3>' + esc(g) + '</h3>' + rows.map(f => '<details class="api-entry" id="' + f.id + '"' + (q ? ' open' : '') + '><summary><span>' + esc(f.title) + '</span><code>' + esc(f.expression) + '</code></summary><div class="api-entry-body"><p>' + esc(f.description) + '</p><dl><dt>参数 / 上下文</dt><dd>' + esc(f.parameters) + '</dd><dt>返回类型</dt><dd><code>' + esc(f.returns) + '</code></dd></dl><div class="api-code-head"><b>完整示例</b><div><a href="#' + f.id + '" aria-label="链接到' + esc(f.title) + '">字段链接</a><button type="button" class="api-copy">复制代码</button></div></div><pre class="api-code"><code>' + esc(f.code) + '</code></pre><p class="api-output-label">运行输出</p><pre class="api-output">' + esc(f.output) + '</pre></div></details>').join('') + '</section>';
+    return '<section class="api-group" id="api-group-' + i + '"><h3>' + esc(g) + '</h3>' + rows.map(f => '<details class="api-entry" id="' + f.id + '"' + (q ? ' open' : '') + '><summary><span>' + esc(f.title) + '</span><code>' + esc(f.expression) + '</code></summary><div class="api-entry-body"><p>' + esc(f.description) + '</p><dl><dt>参数 / 上下文</dt><dd>' + esc(f.parameters) + '</dd><dt>返回类型</dt><dd><code>' + esc(f.returns) + '</code></dd></dl><div class="api-code-head"><b>完整示例</b><div><a href="#' + f.id + '" aria-label="链接到' + esc(f.title) + '">字段链接</a><button type="button" class="api-copy"><span class="api-copy-label">复制代码</span></button></div></div><pre class="api-code"><code>' + esc(f.code) + '</code></pre><p class="api-output-label">运行输出</p><pre class="api-output">' + esc(f.output) + '</pre></div></details>').join('') + '</section>';
   }).join('') || '<div class="content-panel">没有匹配的字段。可搜索中文名称、完整方法名或返回类型。</div>';
   $('qcount').textContent = filtered.length + ' / ' + API_FIELDS.length;
 }
@@ -1717,11 +1717,13 @@ $('page-fields').addEventListener('click', async e => {
   const button = e.target.closest('.api-copy');
   if (!button) return;
   const pre = button.closest('.api-code-head').nextElementSibling;
+  // Only the label changes: the button also hosts the liquid-glass canvas.
+  const label = button.querySelector('.api-copy-label') ?? button;
   try {
     await navigator.clipboard.writeText(pre.textContent);
-    button.textContent = '已复制';
+    label.textContent = '已复制';
     $('api-copy-status').textContent = '代码已复制，包含所需导入与初始化。';
-    setTimeout(() => button.textContent = '复制代码', 1500);
+    setTimeout(() => label.textContent = '复制代码', 1500);
   } catch {
     const range = document.createRange(); range.selectNodeContents(pre);
     const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
