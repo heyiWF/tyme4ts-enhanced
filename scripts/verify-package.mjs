@@ -6,8 +6,10 @@ import assert from 'node:assert/strict';
 
 // npm run 提供当前 npm 的入口，Windows 上也无需 shell 字符串或全局 npm 路径。
 assert(process.env.npm_execpath, 'Run with npm run verify:package');
-const report = JSON.parse(execFileSync(process.execPath, [process.env.npm_execpath,
-    'pack', '--dry-run', '--json', '--ignore-scripts'], {encoding: 'utf8'}))[0];
+// npm 11 及以前输出数组，npm 12 输出以包名为键的对象；两种格式都取首个报告。
+const parsed = JSON.parse(execFileSync(process.execPath, [process.env.npm_execpath,
+    'pack', '--dry-run', '--json', '--ignore-scripts'], {encoding: 'utf8'}));
+const report = Array.isArray(parsed) ? parsed[0] : parsed[Object.keys(parsed)[0]];
 const files = new Set(report.files.map((f) => f.path));
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 for (const file of [pkg.main, pkg.module, pkg.types, ...Object.values(pkg.exports['.']),
