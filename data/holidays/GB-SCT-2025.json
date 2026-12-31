@@ -8,8 +8,8 @@
   "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
     {
       "date": "2025-01-01",

@@ -1,0 +1,51 @@
+{
+  "region": "GB-SCT",
+  "year": 2029,
+  "mode": "replace",
+  "verification": "official",
+  "source": "https://www.gov.uk/bank-holidays.json",
+  "division": "scotland",
+  "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
+  "license": "Open Government Licence v3.0",
+  "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
+  "days": [
+    {
+      "date": "2029-01-01",
+      "name": "New Year’s Day"
+    },
+    {
+      "date": "2029-01-02",
+      "name": "2nd January"
+    },
+    {
+      "date": "2029-03-30",
+      "name": "Good Friday"
+    },
+    {
+      "date": "2029-05-07",
+      "name": "Early May bank holiday"
+    },
+    {
+      "date": "2029-05-28",
+      "name": "Spring bank holiday"
+    },
+    {
+      "date": "2029-08-06",
+      "name": "Summer bank holiday"
+    },
+    {
+      "date": "2029-11-30",
+      "name": "St Andrew’s Day"
+    },
+    {
+      "date": "2029-12-25",
+      "name": "Christmas Day"
+    },
+    {
+      "date": "2029-12-26",
+      "name": "Boxing Day"
+    }
+  ]
+}
