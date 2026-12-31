@@ -27,6 +27,12 @@ const notices = ['Liquid Glass UI — https://github.com/bilalgursen/liquid-glas
   await readFile('vendor/liquid-glass/LICENSE', 'utf8')];
 const wave = await readFile('vendor/liquid-glass/glass-wave-model.ts', 'utf8');
 notices.push(wave.split(/\r?\n\r?\n/)[0].replace(/^\/\/ ?/gm, ''));
+// The frosted material is unzoid's Liquid Glass (MIT); its notice is embedded in glass-surface.tsx.
+const surface = (await readFile('vendor/liquid-glass/glass-surface.tsx', 'utf8')).split(/\r?\n/);
+const noticeFrom = surface.findIndex(line => /^\/\/\s+MIT License/.test(line));
+const noticeTo = surface.findIndex((line, i) => i > noticeFrom && line.includes('OUT OF OR IN CONNECTION'));
+if (noticeFrom < 0 || noticeTo < 0) throw Error('Missing frosted glass license notice');
+notices.push(surface.slice(noticeFrom, noticeTo + 1).map(line => line.replace(/^\/\/ ?/, '')).join('\n').trim());
 
 const credit = `${info.name} ${info.version} — ${info.author.name} · ${info.author.url} · ${info.license.spdx}`;
 // Standalone sprites double as labelled previews. One row per season for solar terms.
