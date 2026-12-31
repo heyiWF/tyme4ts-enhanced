@@ -444,8 +444,8 @@ export function initTools({$, esc, todayStr, selected, regionName, renderMonth, 
     lunarOptions(+$('lunar-month').value,+$('lunar-day').value);
     fromLunar();
   };
-  $('lunar-day').onchange = $('to-solar').onclick = fromLunar;
-  $('convert-date').onchange = $('to-lunar').onclick = fromSolar;
+  $('lunar-day').onchange = fromLunar;
+  convert.onchange = fromSolar;
   $('use-day').onclick = () => {
     const day = solar(selected());
     if (selected() < convert.min || selected() > convert.max) {

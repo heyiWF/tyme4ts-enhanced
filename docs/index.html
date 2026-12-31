@@ -713,11 +713,10 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
     <section class="card tone-gold toolbox" id="converter">
       <h3>公农历换算与农历生日</h3>
       <div class="tool-row"><label>公历<input type="date" id="convert-date" required></label>
-        <button id="to-lunar">转农历 →</button>
         <label>农历年<input id="lunar-year" type="number" min="1899" max="2100" required></label>
         <div class="glass-choice"><label for="lunar-month">月</label><select id="lunar-month"></select></div>
         <div class="glass-choice"><label for="lunar-day">日</label><select id="lunar-day"></select></div>
-        <button id="to-solar">转公历</button><button id="use-day">使用黄历所选日</button></div>
+        <button id="use-day">使用黄历所选日</button></div>
       <div id="converted" class="response" role="status"></div>
       <button id="birth-tai" class="text-link">用这个生日查太岁 →</button>
       <div class="tool-row">
