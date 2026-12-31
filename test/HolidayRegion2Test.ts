@@ -36,6 +36,16 @@ class HolidayRegion2Test {
     }
 
     @test
+    nigeriaBoxingDaySubstitute(): void {
+        // 尼日利亚联邦政府宣布 2026-12-28（周一）为节礼日公共假日，12-26 为周六
+        const ng: HolidayCalendar = HolidayCalendar.of('NG');
+        equal(ng.getHoliday(SolarDay.fromYmd(2026, 12, 28))!.getName(), '节礼日补假');
+        equal(ng.getHoliday(SolarDay.fromYmd(2026, 12, 26))!.getName(), '节礼日');
+        equal(ng.getHoliday(SolarDay.fromYmd(2025, 12, 28)), null);
+        equal(ng.getHoliday(SolarDay.fromYmd(2027, 12, 28)), null);
+    }
+
+    @test
     test1(): void {
         // 希腊：净周一、复活节、圣灵降临节按东正教历
         const gr: HolidayCalendar = HolidayCalendar.of('GR');

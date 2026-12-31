@@ -104,6 +104,7 @@ export function nigeriaRules(): HolidayRule[] {
         HolidayRule.solar(10, 1, '独立日'),
         HolidayRule.solar(12, 25, '圣诞节'),
         HolidayRule.solar(12, 26, '节礼日'),
+        HolidayRule.table('节礼日补假', {2026: '12-28'}),
         HolidayRule.hijri(10, 1, '开斋节'),
         HolidayRule.hijri(10, 2, '开斋节次日'),
         HolidayRule.hijri(12, 10, '古尔邦节'),
