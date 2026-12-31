@@ -16,7 +16,7 @@
 
 [在线 Wiki](https://heyiWF.github.io/tyme4ts-enhanced/) · [更多与友情链接](https://heyiWF.github.io/tyme4ts-enhanced/#tab-about) · [开发文档与 139 个字段用法示例](https://heyiWF.github.io/tyme4ts-enhanced/#tab-fields) · [官方资料与接入状态](./docs/SOURCES.md) · [逐项核验报告](./docs/DATA-REVIEW.md) · [历史审查报告](./docs/AUDIT.md) · [移植指南](./docs/PORTING.md) · [变更记录](./CHANGELOG.md)
 
-当前仓库版本 **1.16.0**。节假日规则接口支持 78 个地区代码。仓库有 164 份年度或州级数据文件，其中 17 个地区代码有已核验数据，共 **143 份年度表、2,317 条日期记录**。另有 21 份待核验文件，可由调用方手动导入。日本、台湾机关办公日历、香港天文台对照、美国 OPM、全国科普月和全民阅读活动周均已接入。
+当前仓库版本 **1.16.0**。节假日规则接口支持 78 个地区代码。仓库有 170 份年度或州级数据文件，其中 18 个地区代码有已核验数据，共 **151 份年度表、2,495 条日期记录**。另有 19 份待核验文件，可由调用方手动导入。日本、台湾机关办公日历、香港天文台对照、美国 OPM、全国科普月和全民阅读活动周均已接入。
 
 历法转换、民俗纪念日与法定放假是不同的数据层。算法可推算日期，但临时移日、行业适用范围、观月结果仍以当地公告为准。各项核验范围见资料目录。
 
@@ -256,7 +256,7 @@ gb.importJson(readFileSync('data/holidays/GB-SCT-2026.json', 'utf8'));
 - 大洋洲与非洲：`AU` `NZ` `ZA` `EG` `NG` `KE`
 - 西亚：`SA` `AE`
 - 子地区：`US-CA` `US-NY` `US-TX` `DE-BY` `GB-SCT` `GB-NIR` `AU-NSW` `CA-ON` `ES-CT`
-- 中国省级：`CN-GX` 广西（三月三，农历推算）、`CN-XJ` 新疆（肉孜节、古尔邦节）、`CN-NX` 宁夏（开斋节、古尔邦节）；后两者 2025、2026 年公告数据已内置
+- 中国省级：`CN-GX` 广西（三月三，农历推算）、`CN-XJ` 新疆（肉孜节、古尔邦节）、`CN-NX` 宁夏（开斋节、古尔邦节）；后两者 2025–2027 年公告数据已内置
 - 马来西亚子地区（13 州及 1 个联邦直辖区入口）：`MY-JHR` `MY-KDH` `MY-KTN` `MY-MLK` `MY-NSN` `MY-PHG` `MY-PNG` `MY-PRK` `MY-PLS` `MY-SBH` `MY-SWK` `MY-SGR` `MY-TRG` `MY-KUL`
 
 马来西亚州级日历在联邦假日之上叠加州苏丹或州元首诞辰、州庆、丰收节与达雅节等。这些日期分四类实现：固定月日（如柔佛 3 月 23 日）、某月第几个星期几（如槟城州元首诞辰为七月第二个周六、霹雳苏丹诞辰为十一月第一个周五、彭亨为七月最后一个周五）、以及「某日后的第一个周日」（吉打苏丹诞辰为 6 月 18 日后的第一个周日）。已故苏丹忌日等无固定公式者用 `HolidayRule.table()` 逐年列表，表外年份返回 `null`，不臆造。吉打、吉兰丹、登嘉楼的周末为周五周六，因此不作周日顺延。
@@ -267,7 +267,7 @@ gb.importJson(readFileSync('data/holidays/GB-SCT-2026.json', 'utf8'));
 
 各地区均带 `getNote()` 说明覆盖范围，例如美国仅列联邦假日、德国仅列全德统一假日，州省与宗教节日可用 `importJson` 追加。
 
-年度 JSON 位于 [`data/holidays/`](./data/holidays/)。每份表包含 `verification`、`scope` 和来源；143 份已核验表使用完整替换。马来西亚、泰国、斯里兰卡的 21 份旧文件仍待核验，不能作为已认证的完整放假安排。逐日清单可查 [`data/quality-review.json`](./data/quality-review.json)。
+年度 JSON 位于 [`data/holidays/`](./data/holidays/)。每份表包含 `verification`、`scope` 和来源；151 份已核验表使用完整替换。马来西亚、泰国的 19 份旧文件仍待核验，不能作为已认证的完整放假安排。逐日清单可查 [`data/quality-review.json`](./data/quality-review.json)。
 
 ```ts
 import {readFileSync} from 'node:fs';
@@ -396,7 +396,7 @@ BikramSambatDay.importJson(JSON.stringify({
 
 韩国、缅甸、不丹、蒙古、泰国与越南历的算法分别移植自 `korean-lunar-calendar`、`mmcal`、`bhutanese-calendar`、`@hnw/date-tibetan`、`pythaidate` 与 `vn-skills`（均为 MIT）；越南历使用独立实现的 Meeus 公式，不复制带非商业限制的 `amlich` 代码。
 
-斯里兰卡以 `LK` 地区接入。`HolidayCalendar` 提供规则推算，2027 年公众假日（含 Poya）可用 `OfficialHolidayCalendar.create('LK', 2027)`。2025、2026 年的历史整理文件仍待核验，适用范围见[核验报告](./docs/DATA-REVIEW.md)。
+斯里兰卡以 `LK` 地区接入。`HolidayCalendar` 提供规则推算，2025–2027 年公众假日（含 Poya）均已核验，可用 `OfficialHolidayCalendar.create('LK', year)` 读取年度表。适用范围见[核验报告](./docs/DATA-REVIEW.md)。
 
 ---
 
@@ -533,7 +533,7 @@ c.toTymeEvents().forEach((e) => EventManager.update(e.getName(), e));
 | 韩国 / 不丹 / 蒙古 | 1900–2050 / 1900–2100 / 1900–2100 |
 | 尼泊尔 Bikram Sambat | 1975–2084 BS（可用 `importJson()` 续年） |
 | 泰国阴历 / 越南农历 / 缅甸历 | 1250–1470 CS / 1800–2199 / 见模块测试 |
-| 节假日 | 已核验年度表：日本 1955–2027、台湾机关 2025–2027、美国 OPM 2011–2030、英国 2019–2028 等；完整范围及待核验文件见 DATA-REVIEW.md |
+| 节假日 | 已核验年度表：日本 1955–2027、台湾机关 2025–2027、美国 OPM 2011–2030、英国 2019–2029 等；完整范围及待核验文件见 DATA-REVIEW.md |
 
 ---
 

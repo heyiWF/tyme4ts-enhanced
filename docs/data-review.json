@@ -1,12 +1,12 @@
 {
-  "checkedOn": "2026-12-13",
+  "checkedOn": "2026-12-31",
   "meaning": "official 表示与所列官方年度表逐项匹配，仅适用于 scope，不承诺未来不修订；pending 不进入 OfficialHolidayCalendar 或 Wiki 自动导入。",
   "summary": {
-    "files": 164,
-    "officialFiles": 143,
-    "pendingFiles": 21,
-    "officialRows": 2317,
-    "pendingRows": 251
+    "files": 170,
+    "officialFiles": 151,
+    "pendingFiles": 19,
+    "officialRows": 2495,
+    "pendingRows": 201
   },
   "datasets": [
     {
@@ -715,6 +715,247 @@
       "amendments": []
     },
     {
+      "file": "CN-NX-2027.json",
+      "region": "CN-NX",
+      "year": 2027,
+      "status": "official",
+      "source": "https://www.nx.gov.cn/zwgk/qzfwj/202612/t20261217_5438597.html",
+      "scope": "宁夏年度放假调休通知，含开斋节、古尔邦节",
+      "checkedOn": "2026-12-31",
+      "rows": [
+        {
+          "date": "2027-01-01",
+          "name": "元旦",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-01-02",
+          "name": "元旦",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-01-03",
+          "name": "元旦",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-01-31",
+          "name": "调休上班",
+          "work": true,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-05",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-06",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-07",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-08",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-09",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-10",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-11",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-12",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-13",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-14",
+          "name": "调休上班",
+          "work": true,
+          "status": "official"
+        },
+        {
+          "date": "2027-03-10",
+          "name": "开斋节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-03-11",
+          "name": "开斋节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-04-03",
+          "name": "清明节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-04-04",
+          "name": "清明节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-04-05",
+          "name": "清明节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-01",
+          "name": "劳动节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-02",
+          "name": "劳动节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-03",
+          "name": "劳动节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-04",
+          "name": "劳动节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-05",
+          "name": "劳动节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-08",
+          "name": "调休上班",
+          "work": true,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-17",
+          "name": "古尔邦节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-18",
+          "name": "古尔邦节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-06-09",
+          "name": "端午节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-09-15",
+          "name": "中秋节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-09-26",
+          "name": "调休上班",
+          "work": true,
+          "status": "official"
+        },
+        {
+          "date": "2027-10-01",
+          "name": "国庆节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-10-02",
+          "name": "国庆节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-10-03",
+          "name": "国庆节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-10-04",
+          "name": "国庆节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-10-05",
+          "name": "国庆节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-10-06",
+          "name": "国庆节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-10-07",
+          "name": "国庆节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-10-09",
+          "name": "调休上班",
+          "work": true,
+          "status": "official"
+        }
+      ],
+      "exclusions": [],
+      "amendments": []
+    },
+    {
       "file": "CN-XJ-2025.json",
       "region": "CN-XJ",
       "year": 2025,
@@ -1269,6 +1510,259 @@
       "amendments": []
     },
     {
+      "file": "CN-XJ-2027.json",
+      "region": "CN-XJ",
+      "year": 2027,
+      "status": "official",
+      "source": "https://www.xinjiang.gov.cn/xinjiang/tzgg/202612/ac630f570b974082a46a2e8c6e5c83fd.shtml",
+      "scope": "新疆年度放假调休通知，含肉孜节、古尔邦节",
+      "checkedOn": "2026-12-31",
+      "rows": [
+        {
+          "date": "2027-01-01",
+          "name": "元旦",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-01-02",
+          "name": "元旦",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-01-03",
+          "name": "元旦",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-01-31",
+          "name": "调休上班",
+          "work": true,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-05",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-06",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-07",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-08",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-09",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-10",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-11",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-12",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-13",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-14",
+          "name": "调休上班",
+          "work": true,
+          "status": "official"
+        },
+        {
+          "date": "2027-03-10",
+          "name": "肉孜节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-04-03",
+          "name": "清明节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-04-04",
+          "name": "清明节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-04-05",
+          "name": "清明节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-01",
+          "name": "劳动节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-02",
+          "name": "劳动节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-03",
+          "name": "劳动节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-04",
+          "name": "劳动节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-05",
+          "name": "劳动节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-08",
+          "name": "调休上班",
+          "work": true,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-15",
+          "name": "古尔邦节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-16",
+          "name": "古尔邦节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-17",
+          "name": "古尔邦节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-18",
+          "name": "古尔邦节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-19",
+          "name": "古尔邦节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-06-09",
+          "name": "端午节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-09-15",
+          "name": "中秋节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-09-26",
+          "name": "调休上班",
+          "work": true,
+          "status": "official"
+        },
+        {
+          "date": "2027-10-01",
+          "name": "国庆节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-10-02",
+          "name": "国庆节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-10-03",
+          "name": "国庆节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-10-04",
+          "name": "国庆节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-10-05",
+          "name": "国庆节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-10-06",
+          "name": "国庆节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-10-07",
+          "name": "国庆节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-10-09",
+          "name": "调休上班",
+          "work": true,
+          "status": "official"
+        }
+      ],
+      "exclusions": [],
+      "amendments": []
+    },
+    {
       "file": "EG-2026.json",
       "region": "EG",
       "year": 2026,
@@ -1544,7 +2038,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2021-01-01",
@@ -1605,7 +2099,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2022-01-03",
@@ -1678,7 +2172,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2023-01-02",
@@ -1745,7 +2239,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2024-01-01",
@@ -1806,7 +2300,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2025-01-01",
@@ -1867,7 +2361,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2026-01-01",
@@ -1928,7 +2422,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2027-01-01",
@@ -1989,7 +2483,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2028-01-03",
@@ -2035,6 +2529,67 @@
         },
         {
           "date": "2028-12-26",
+          "name": "Boxing Day",
+          "work": false,
+          "status": "official"
+        }
+      ],
+      "exclusions": [],
+      "amendments": []
+    },
+    {
+      "file": "GB-2029.json",
+      "region": "GB",
+      "year": 2029,
+      "status": "official",
+      "source": "https://www.gov.uk/bank-holidays.json",
+      "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
+      "checkedOn": "2026-12-31",
+      "rows": [
+        {
+          "date": "2029-01-01",
+          "name": "New Year’s Day",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-03-30",
+          "name": "Good Friday",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-04-02",
+          "name": "Easter Monday",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-05-07",
+          "name": "Early May bank holiday",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-05-28",
+          "name": "Spring bank holiday",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-08-27",
+          "name": "Summer bank holiday",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-12-25",
+          "name": "Christmas Day",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-12-26",
           "name": "Boxing Day",
           "work": false,
           "status": "official"
@@ -2196,7 +2751,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2021-01-01",
@@ -2269,7 +2824,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2022-01-03",
@@ -2354,7 +2909,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2023-01-02",
@@ -2433,7 +2988,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2024-01-01",
@@ -2506,7 +3061,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2025-01-01",
@@ -2579,7 +3134,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2026-01-01",
@@ -2652,7 +3207,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2027-01-01",
@@ -2725,7 +3280,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2028-01-03",
@@ -2783,6 +3338,79 @@
         },
         {
           "date": "2028-12-26",
+          "name": "Boxing Day",
+          "work": false,
+          "status": "official"
+        }
+      ],
+      "exclusions": [],
+      "amendments": []
+    },
+    {
+      "file": "GB-NIR-2029.json",
+      "region": "GB-NIR",
+      "year": 2029,
+      "status": "official",
+      "source": "https://www.gov.uk/bank-holidays.json",
+      "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
+      "checkedOn": "2026-12-31",
+      "rows": [
+        {
+          "date": "2029-01-01",
+          "name": "New Year’s Day",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-03-19",
+          "name": "St Patrick’s Day",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-03-30",
+          "name": "Good Friday",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-04-02",
+          "name": "Easter Monday",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-05-07",
+          "name": "Early May bank holiday",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-05-28",
+          "name": "Spring bank holiday",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-07-12",
+          "name": "Battle of the Boyne (Orangemen’s Day)",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-08-27",
+          "name": "Summer bank holiday",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-12-25",
+          "name": "Christmas Day",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-12-26",
           "name": "Boxing Day",
           "work": false,
           "status": "official"
@@ -2932,7 +3560,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2021-01-01",
@@ -2999,7 +3627,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2022-01-03",
@@ -3078,7 +3706,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2023-01-02",
@@ -3151,7 +3779,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2024-01-01",
@@ -3218,7 +3846,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2025-01-01",
@@ -3285,7 +3913,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2026-01-01",
@@ -3358,7 +3986,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2027-01-01",
@@ -3425,7 +4053,7 @@
       "status": "official",
       "source": "https://www.gov.uk/bank-holidays.json",
       "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
-      "checkedOn": "2026-11-01",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2028-01-03",
@@ -3477,6 +4105,73 @@
         },
         {
           "date": "2028-12-26",
+          "name": "Boxing Day",
+          "work": false,
+          "status": "official"
+        }
+      ],
+      "exclusions": [],
+      "amendments": []
+    },
+    {
+      "file": "GB-SCT-2029.json",
+      "region": "GB-SCT",
+      "year": 2029,
+      "status": "official",
+      "source": "https://www.gov.uk/bank-holidays.json",
+      "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
+      "checkedOn": "2026-12-31",
+      "rows": [
+        {
+          "date": "2029-01-01",
+          "name": "New Year’s Day",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-01-02",
+          "name": "2nd January",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-03-30",
+          "name": "Good Friday",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-05-07",
+          "name": "Early May bank holiday",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-05-28",
+          "name": "Spring bank holiday",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-08-06",
+          "name": "Summer bank holiday",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-11-30",
+          "name": "St Andrew’s Day",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-12-25",
+          "name": "Christmas Day",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2029-12-26",
           "name": "Boxing Day",
           "work": false,
           "status": "official"
@@ -11191,161 +11886,160 @@
       "file": "LK-2025.json",
       "region": "LK",
       "year": 2025,
-      "status": "pending",
-      "source": "Sri Lankan government gazette / Central Bank; dataset by Dilshan H., MIT (https://github.com/Dilshan-H/srilanka-holidays)",
-      "reviewSource": "https://moha.gov.lk/web/images/latest_document/government_holidays/2026/2026_E.pdf",
-      "scope": "2026 年基础官方日历可核对，2025/2027 央行页面访问受限；尚需核查后续公报（包括 2026 卫塞节调整），不将第三方汇编认证为完整现行公告。",
-      "checkedOn": "2026-11-02",
+      "status": "official",
+      "source": "https://www.moha.gov.lk/web/images/latest_document/government_holidays/2025/2025_Holidays_En.pdf",
+      "scope": "斯里兰卡 2025 年公众假日（公报 2395/33，Holidays Act 第 04 条令）；不含仅适用银行的 2025-04-15 特别银行假日与普通周末",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2025-01-13",
           "name": "杜鲁图月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-01-14",
           "name": "泰米尔庞格尔节",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-02-04",
           "name": "独立日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-02-12",
           "name": "纳瓦姆月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-02-26",
           "name": "湿婆节",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-03-13",
           "name": "梅丁月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-03-31",
           "name": "开斋节",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-04-12",
           "name": "巴克月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-04-13",
           "name": "僧伽罗和泰米尔新年前夕",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-04-14",
           "name": "僧伽罗和泰米尔新年",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-04-18",
           "name": "耶稣受难日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-05-01",
           "name": "劳动节",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-05-12",
           "name": "卫塞月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-05-13",
           "name": "卫塞节次日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-06-07",
           "name": "古尔邦节",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-06-10",
           "name": "波松月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-07-10",
           "name": "埃萨拉月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-08-08",
           "name": "尼基尼月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-09-05",
           "name": "圣纪",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-09-07",
           "name": "比纳拉月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-10-06",
           "name": "瓦普月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-10-20",
           "name": "排灯节",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-11-05",
           "name": "伊尔月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-12-04",
           "name": "温杜瓦普月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2025-12-25",
           "name": "圣诞节",
           "work": false,
-          "status": "pending"
+          "status": "official"
         }
       ],
       "exclusions": [],
@@ -11355,161 +12049,160 @@
       "file": "LK-2026.json",
       "region": "LK",
       "year": 2026,
-      "status": "pending",
-      "source": "Central Bank of Sri Lanka / gazetted holidays; dataset by Hirantha Sandaruwan, CC BY 4.0 (https://github.com/HiranthaSandaruwan/sri-lanka-public-holidays)",
-      "reviewSource": "https://moha.gov.lk/web/images/latest_document/government_holidays/2026/2026_E.pdf",
-      "scope": "2026 年基础官方日历可核对，2025/2027 央行页面访问受限；尚需核查后续公报（包括 2026 卫塞节调整），不将第三方汇编认证为完整现行公告。",
-      "checkedOn": "2026-11-02",
+      "status": "official",
+      "source": "https://www.moha.gov.lk/web/images/latest_document/government_holidays/2026/2026_E.pdf",
+      "scope": "斯里兰卡 2026 年公众假日（内政部 2026 年办公日历），含公报 2485/14 修订：卫塞节次日由 05-02 移至 05-31；不含普通周末",
+      "checkedOn": "2026-12-31",
       "rows": [
         {
           "date": "2026-01-03",
           "name": "杜鲁图月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-01-15",
           "name": "泰米尔庞格尔节",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-02-01",
           "name": "纳瓦姆月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-02-04",
           "name": "独立日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-02-15",
           "name": "湿婆节",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-03-02",
           "name": "梅丁月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-03-21",
           "name": "开斋节",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-04-01",
           "name": "巴克月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-04-03",
           "name": "耶稣受难日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-04-13",
           "name": "僧伽罗和泰米尔新年前夕",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-04-14",
           "name": "僧伽罗和泰米尔新年",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-05-01",
           "name": "卫塞月圆日、劳动节",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-05-28",
           "name": "古尔邦节",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-05-30",
           "name": "阿迪波松月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-05-31",
           "name": "卫塞节次日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-06-29",
           "name": "波松月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-07-29",
           "name": "埃萨拉月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-08-26",
           "name": "圣纪",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-08-27",
           "name": "尼基尼月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-09-26",
           "name": "比纳拉月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-10-25",
           "name": "瓦普月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-11-08",
           "name": "排灯节",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-11-24",
           "name": "伊尔月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-12-23",
           "name": "温杜瓦普月圆日",
           "work": false,
-          "status": "pending"
+          "status": "official"
         },
         {
           "date": "2026-12-25",
           "name": "圣诞节",
           "work": false,
-          "status": "pending"
+          "status": "official"
         }
       ],
       "exclusions": [],
@@ -11520,7 +12213,7 @@
           "publishedOn": "2026-04-21",
           "removed": "2026-05-02",
           "added": "2026-05-31",
-          "note": "卫塞节次日公众假期移日；全年及其他月圆日名称仍待核验。"
+          "note": "卫塞节次日公众假期由 5 月 2 日移至 5 月 31 日。"
         }
       ]
     },
@@ -17504,6 +18197,157 @@
         {
           "date": "2030-12-25",
           "name": "Christmas Day",
+          "work": false,
+          "status": "official"
+        }
+      ],
+      "exclusions": [],
+      "amendments": []
+    },
+    {
+      "file": "VN-2027.json",
+      "region": "VN",
+      "year": 2027,
+      "status": "official",
+      "source": "https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nghi-le-2027-119261115134738791.htm",
+      "scope": "越南 2027 年公职人员休假安排（Thông báo 11483/TB-BNV，2026-10-09 及政府年度总表）：6 期连休含相邻周休日，另含 07-27 荣军烈士日与 11-24 越南文化日；企业春节、国庆可另选方案。",
+      "checkedOn": "2026-12-31",
+      "rows": [
+        {
+          "date": "2027-01-01",
+          "name": "元旦",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-01-02",
+          "name": "元旦",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-01-03",
+          "name": "元旦",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-04",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-05",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-06",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-07",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-08",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-09",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-02-10",
+          "name": "春节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-04-16",
+          "name": "雄王忌日",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-04-17",
+          "name": "雄王忌日",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-04-18",
+          "name": "雄王忌日",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-04-30",
+          "name": "南方解放日",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-01",
+          "name": "劳动节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-02",
+          "name": "劳动节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-05-03",
+          "name": "劳动节",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-07-27",
+          "name": "荣军烈士日",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-09-02",
+          "name": "国庆日",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-09-03",
+          "name": "国庆日",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-09-04",
+          "name": "国庆日",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-09-05",
+          "name": "国庆日",
+          "work": false,
+          "status": "official"
+        },
+        {
+          "date": "2027-11-24",
+          "name": "越南文化日",
           "work": false,
           "status": "official"
         }

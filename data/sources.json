@@ -1,5 +1,5 @@
 {
-  "verifiedOn": "2026-12-13",
+  "verifiedOn": "2026-12-31",
   "sources": [
     {
       "title": "澳门 · 公众假期",
@@ -38,8 +38,8 @@
       "status": "已接入",
       "format": "JSON API · OGL v3.0",
       "url": "https://www.gov.uk/bank-holidays.json",
-      "scope": "GB、GB-SCT、GB-NIR；2019–2028 年原始快照与 30 份完整年度公告。",
-      "boundary": "实际银行放假日；替代日取代周末原日期。滚动 API 更新后需审核年度差异。"
+      "scope": "GB、GB-SCT、GB-NIR；2019–2029 年原始快照与 33 份完整年度公告，2029 年为 2026-12-31 快照新增。",
+      "boundary": "实际银行放假日；替代日取代周末原日期。滚动 API 更新后需审核年度差异；2019–2020 年表保留但不随 2021 年起的快照再生成。"
     },
     {
       "title": "新西兰 · Matariki 法案附表",
@@ -111,7 +111,47 @@
       "format": "国务院办公厅年度通知",
       "url": "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
       "scope": "29 个放假日、5 个补班日；保留远端最新编码并增加独立年度表。",
-      "boundary": "仅为全国年度安排，不包含尚未公布的省区少数民族节日增补。"
+      "boundary": "仅为全国年度安排；新疆、宁夏 2027 年少数民族节日增补已另行发布并接入，其他省区以各自公告为准。"
+    },
+    {
+      "title": "新疆 · 2027 年部分节假日安排",
+      "status": "已接入",
+      "format": "自治区人民政府办公厅年度通知",
+      "url": "https://www.xinjiang.gov.cn/xinjiang/tzgg/202612/ac630f570b974082a46a2e8c6e5c83fd.shtml",
+      "scope": "国家法定节假日 + 肉孜节 3 月 10 日、古尔邦节 5 月 15–19 日，35 个放假日、5 个补班日。",
+      "boundary": "自治区年度通知；不把通知外的周末扩大为假日。"
+    },
+    {
+      "title": "宁夏 · 2027 年部分节假日安排",
+      "status": "已接入",
+      "format": "自治区人民政府办公厅年度通知（宁政办发〔2026〕34号）",
+      "url": "https://www.nx.gov.cn/zwgk/qzfwj/202612/t20261217_5438597.html",
+      "scope": "国家法定节假日 + 开斋节 3 月 10–11 日、古尔邦节 5 月 17–18 日，33 个放假日、5 个补班日。",
+      "boundary": "自治区年度通知；不把通知外的周末扩大为假日。"
+    },
+    {
+      "title": "越南 · 2027 年公职人员休假安排",
+      "status": "已接入",
+      "format": "内务部通知 Thông báo 11483/TB-BNV 与政府年度总表",
+      "url": "https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nghi-le-2027-119261115134738791.htm",
+      "scope": "公务员 6 期连休 22 日（含相邻周休日）及 7 月 27 日荣军烈士日，共 23 日。",
+      "boundary": "公职人员方案；企业春节、国庆可另选方案。规则日历 HolidayCalendar.of('VN') 不随之改变。"
+    },
+    {
+      "title": "斯里兰卡 · 内政部年度公众假日",
+      "status": "已接入",
+      "format": "年度公报与办公日历 PDF",
+      "url": "https://www.moha.gov.lk/web/images/latest_document/government_holidays/2026/2026_E.pdf",
+      "scope": "2025–2027 年各 25 日；2026 年含公报 2485/14 卫塞节次日移日修订。",
+      "boundary": "不含普通周末与仅适用银行的 2025-04-15 特别银行假日；中文译名沿用原第三方整理数据并保留署名。"
+    },
+    {
+      "title": "尼日利亚 · 2026 年节礼日补假",
+      "status": "已接入（规则一次性表项）",
+      "format": "联邦新闻与信息部公告",
+      "url": "https://fmino.gov.ng/fg-declares-december-25th-28th-2026-and-1st-january-2027-for-christmas-boxing-day-and-new-year-celebrations/",
+      "scope": "2026 年 12 月 28 日（周一）为节礼日补假；12 月 26 日仍为节礼日。",
+      "boundary": "仅此一天；2027 年全年安排未宣布，其他年份不受影响。"
     }
   ]
 }

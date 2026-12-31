@@ -2,7 +2,7 @@
  * 逐年节假日公告数据（自动生成，请勿手工编辑）
  *
  * 由 scripts/build-docs-data.mjs 从 data/holidays/*.json 生成。
- * 覆盖 CN-2027、CN-NX-2025、CN-NX-2026、CN-XJ-2025、CN-XJ-2026、EG-2026、GB-2019、GB-2020、GB-2021、GB-2022、GB-2023、GB-2024、GB-2025、GB-2026、GB-2027、GB-2028、GB-NIR-2019、GB-NIR-2020、GB-NIR-2021、GB-NIR-2022、GB-NIR-2023、GB-NIR-2024、GB-NIR-2025、GB-NIR-2026、GB-NIR-2027、GB-NIR-2028、GB-SCT-2019、GB-SCT-2020、GB-SCT-2021、GB-SCT-2022、GB-SCT-2023、GB-SCT-2024、GB-SCT-2025、GB-SCT-2026、GB-SCT-2027、GB-SCT-2028、HK-2027、ID-2026、ID-2027、JP-1955、JP-1956、JP-1957、JP-1958、JP-1959、JP-1960、JP-1961、JP-1962、JP-1963、JP-1964、JP-1965、JP-1966、JP-1967、JP-1968、JP-1969、JP-1970、JP-1971、JP-1972、JP-1973、JP-1974、JP-1975、JP-1976、JP-1977、JP-1978、JP-1979、JP-1980、JP-1981、JP-1982、JP-1983、JP-1984、JP-1985、JP-1986、JP-1987、JP-1988、JP-1989、JP-1990、JP-1991、JP-1992、JP-1993、JP-1994、JP-1995、JP-1996、JP-1997、JP-1998、JP-1999、JP-2000、JP-2001、JP-2002、JP-2003、JP-2004、JP-2005、JP-2006、JP-2007、JP-2008、JP-2009、JP-2010、JP-2011、JP-2012、JP-2013、JP-2014、JP-2015、JP-2016、JP-2017、JP-2018、JP-2019、JP-2020、JP-2021、JP-2022、JP-2023、JP-2024、JP-2025、JP-2026、JP-2027、LK-2025、LK-2026、LK-2027、MO-2027、MY-2025、MY-2026、MY-2027、PH-2027、SG-2025、SG-2026、SG-2027、TH-2025、TH-2026、TH-2027、TW-2025、TW-2026、TW-2027、US-2011、US-2012、US-2013、US-2014、US-2015、US-2016、US-2017、US-2018、US-2019、US-2020、US-2021、US-2022、US-2023、US-2024、US-2025、US-2026、US-2027、US-2028、US-2029、US-2030、ZA-2026、ZA-2027，另有马来西亚 13 个州级增补文件。
+ * 覆盖 CN-2027、CN-NX-2025、CN-NX-2026、CN-NX-2027、CN-XJ-2025、CN-XJ-2026、CN-XJ-2027、EG-2026、GB-2019、GB-2020、GB-2021、GB-2022、GB-2023、GB-2024、GB-2025、GB-2026、GB-2027、GB-2028、GB-2029、GB-NIR-2019、GB-NIR-2020、GB-NIR-2021、GB-NIR-2022、GB-NIR-2023、GB-NIR-2024、GB-NIR-2025、GB-NIR-2026、GB-NIR-2027、GB-NIR-2028、GB-NIR-2029、GB-SCT-2019、GB-SCT-2020、GB-SCT-2021、GB-SCT-2022、GB-SCT-2023、GB-SCT-2024、GB-SCT-2025、GB-SCT-2026、GB-SCT-2027、GB-SCT-2028、GB-SCT-2029、HK-2027、ID-2026、ID-2027、JP-1955、JP-1956、JP-1957、JP-1958、JP-1959、JP-1960、JP-1961、JP-1962、JP-1963、JP-1964、JP-1965、JP-1966、JP-1967、JP-1968、JP-1969、JP-1970、JP-1971、JP-1972、JP-1973、JP-1974、JP-1975、JP-1976、JP-1977、JP-1978、JP-1979、JP-1980、JP-1981、JP-1982、JP-1983、JP-1984、JP-1985、JP-1986、JP-1987、JP-1988、JP-1989、JP-1990、JP-1991、JP-1992、JP-1993、JP-1994、JP-1995、JP-1996、JP-1997、JP-1998、JP-1999、JP-2000、JP-2001、JP-2002、JP-2003、JP-2004、JP-2005、JP-2006、JP-2007、JP-2008、JP-2009、JP-2010、JP-2011、JP-2012、JP-2013、JP-2014、JP-2015、JP-2016、JP-2017、JP-2018、JP-2019、JP-2020、JP-2021、JP-2022、JP-2023、JP-2024、JP-2025、JP-2026、JP-2027、LK-2025、LK-2026、LK-2027、MO-2027、MY-2025、MY-2026、MY-2027、PH-2027、SG-2025、SG-2026、SG-2027、TH-2025、TH-2026、TH-2027、TW-2025、TW-2026、TW-2027、US-2011、US-2012、US-2013、US-2014、US-2015、US-2016、US-2017、US-2018、US-2019、US-2020、US-2021、US-2022、US-2023、US-2024、US-2025、US-2026、US-2027、US-2028、US-2029、US-2030、VN-2027、ZA-2026、ZA-2027，另有马来西亚 13 个州级增补文件。
  */
 export const VERSION = "1.16.0";
 
@@ -501,6 +501,174 @@ export const DATASETS = [
   "verifiedOn": "2026-11-02"
  },
  {
+  "region": "CN-NX",
+  "year": 2027,
+  "source": "https://www.nx.gov.cn/zwgk/qzfwj/202612/t20261217_5438597.html",
+  "days": [
+   {
+    "date": "2027-01-01",
+    "name": "元旦"
+   },
+   {
+    "date": "2027-01-02",
+    "name": "元旦"
+   },
+   {
+    "date": "2027-01-03",
+    "name": "元旦"
+   },
+   {
+    "date": "2027-01-31",
+    "name": "调休上班",
+    "work": true
+   },
+   {
+    "date": "2027-02-05",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-06",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-07",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-08",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-09",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-10",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-11",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-12",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-13",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-14",
+    "name": "调休上班",
+    "work": true
+   },
+   {
+    "date": "2027-03-10",
+    "name": "开斋节"
+   },
+   {
+    "date": "2027-03-11",
+    "name": "开斋节"
+   },
+   {
+    "date": "2027-04-03",
+    "name": "清明节"
+   },
+   {
+    "date": "2027-04-04",
+    "name": "清明节"
+   },
+   {
+    "date": "2027-04-05",
+    "name": "清明节"
+   },
+   {
+    "date": "2027-05-01",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-05-02",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-05-03",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-05-04",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-05-05",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-05-08",
+    "name": "调休上班",
+    "work": true
+   },
+   {
+    "date": "2027-05-17",
+    "name": "古尔邦节"
+   },
+   {
+    "date": "2027-05-18",
+    "name": "古尔邦节"
+   },
+   {
+    "date": "2027-06-09",
+    "name": "端午节"
+   },
+   {
+    "date": "2027-09-15",
+    "name": "中秋节"
+   },
+   {
+    "date": "2027-09-26",
+    "name": "调休上班",
+    "work": true
+   },
+   {
+    "date": "2027-10-01",
+    "name": "国庆节"
+   },
+   {
+    "date": "2027-10-02",
+    "name": "国庆节"
+   },
+   {
+    "date": "2027-10-03",
+    "name": "国庆节"
+   },
+   {
+    "date": "2027-10-04",
+    "name": "国庆节"
+   },
+   {
+    "date": "2027-10-05",
+    "name": "国庆节"
+   },
+   {
+    "date": "2027-10-06",
+    "name": "国庆节"
+   },
+   {
+    "date": "2027-10-07",
+    "name": "国庆节"
+   },
+   {
+    "date": "2027-10-09",
+    "name": "调休上班",
+    "work": true
+   }
+  ],
+  "mode": "replace",
+  "scope": "宁夏年度放假调休通知，含开斋节、古尔邦节",
+  "verification": "official",
+  "verifiedOn": "2026-12-31"
+ },
+ {
   "region": "CN-XJ",
   "year": 2025,
   "source": "https://www.xinjiang.gov.cn/xinjiang/tzgg/202412/01242215d31b4ede946837906c473b7c.shtml",
@@ -886,6 +1054,182 @@ export const DATASETS = [
   "verifiedOn": "2026-11-02"
  },
  {
+  "region": "CN-XJ",
+  "year": 2027,
+  "source": "https://www.xinjiang.gov.cn/xinjiang/tzgg/202612/ac630f570b974082a46a2e8c6e5c83fd.shtml",
+  "days": [
+   {
+    "date": "2027-01-01",
+    "name": "元旦"
+   },
+   {
+    "date": "2027-01-02",
+    "name": "元旦"
+   },
+   {
+    "date": "2027-01-03",
+    "name": "元旦"
+   },
+   {
+    "date": "2027-01-31",
+    "name": "调休上班",
+    "work": true
+   },
+   {
+    "date": "2027-02-05",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-06",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-07",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-08",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-09",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-10",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-11",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-12",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-13",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-14",
+    "name": "调休上班",
+    "work": true
+   },
+   {
+    "date": "2027-03-10",
+    "name": "肉孜节"
+   },
+   {
+    "date": "2027-04-03",
+    "name": "清明节"
+   },
+   {
+    "date": "2027-04-04",
+    "name": "清明节"
+   },
+   {
+    "date": "2027-04-05",
+    "name": "清明节"
+   },
+   {
+    "date": "2027-05-01",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-05-02",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-05-03",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-05-04",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-05-05",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-05-08",
+    "name": "调休上班",
+    "work": true
+   },
+   {
+    "date": "2027-05-15",
+    "name": "古尔邦节"
+   },
+   {
+    "date": "2027-05-16",
+    "name": "古尔邦节"
+   },
+   {
+    "date": "2027-05-17",
+    "name": "古尔邦节"
+   },
+   {
+    "date": "2027-05-18",
+    "name": "古尔邦节"
+   },
+   {
+    "date": "2027-05-19",
+    "name": "古尔邦节"
+   },
+   {
+    "date": "2027-06-09",
+    "name": "端午节"
+   },
+   {
+    "date": "2027-09-15",
+    "name": "中秋节"
+   },
+   {
+    "date": "2027-09-26",
+    "name": "调休上班",
+    "work": true
+   },
+   {
+    "date": "2027-10-01",
+    "name": "国庆节"
+   },
+   {
+    "date": "2027-10-02",
+    "name": "国庆节"
+   },
+   {
+    "date": "2027-10-03",
+    "name": "国庆节"
+   },
+   {
+    "date": "2027-10-04",
+    "name": "国庆节"
+   },
+   {
+    "date": "2027-10-05",
+    "name": "国庆节"
+   },
+   {
+    "date": "2027-10-06",
+    "name": "国庆节"
+   },
+   {
+    "date": "2027-10-07",
+    "name": "国庆节"
+   },
+   {
+    "date": "2027-10-09",
+    "name": "调休上班",
+    "work": true
+   }
+  ],
+  "mode": "replace",
+  "scope": "新疆年度放假调休通知，含肉孜节、古尔邦节",
+  "verification": "official",
+  "verifiedOn": "2026-12-31"
+ },
+ {
   "region": "EG",
   "year": 2026,
   "source": "https://www.presidency.eg/en/مصر/العطلات-الرسمية/",
@@ -1094,8 +1438,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2021-01-01",
@@ -1143,8 +1487,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2022-01-03",
@@ -1200,8 +1544,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2023-01-02",
@@ -1252,8 +1596,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2024-01-01",
@@ -1299,8 +1643,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2025-01-01",
@@ -1346,8 +1690,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2026-01-01",
@@ -1394,8 +1738,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2027-01-01",
@@ -1443,8 +1787,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2028-01-03",
@@ -1477,6 +1821,53 @@ export const DATASETS = [
    },
    {
     "date": "2028-12-26",
+    "name": "Boxing Day"
+   }
+  ]
+ },
+ {
+  "region": "GB",
+  "year": 2029,
+  "mode": "replace",
+  "verification": "official",
+  "source": "https://www.gov.uk/bank-holidays.json",
+  "division": "england-and-wales",
+  "scope": "GOV.UK bank holiday dates for england-and-wales; excludes ordinary weekends.",
+  "license": "Open Government Licence v3.0",
+  "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
+  "days": [
+   {
+    "date": "2029-01-01",
+    "name": "New Year’s Day"
+   },
+   {
+    "date": "2029-03-30",
+    "name": "Good Friday"
+   },
+   {
+    "date": "2029-04-02",
+    "name": "Easter Monday"
+   },
+   {
+    "date": "2029-05-07",
+    "name": "Early May bank holiday"
+   },
+   {
+    "date": "2029-05-28",
+    "name": "Spring bank holiday"
+   },
+   {
+    "date": "2029-08-27",
+    "name": "Summer bank holiday"
+   },
+   {
+    "date": "2029-12-25",
+    "name": "Christmas Day"
+   },
+   {
+    "date": "2029-12-26",
     "name": "Boxing Day"
    }
   ]
@@ -1604,8 +1995,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2021-01-01",
@@ -1661,8 +2052,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2022-01-03",
@@ -1726,8 +2117,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2023-01-02",
@@ -1786,8 +2177,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2024-01-01",
@@ -1842,8 +2233,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2025-01-01",
@@ -1898,8 +2289,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2026-01-01",
@@ -1955,8 +2346,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2027-01-01",
@@ -2012,8 +2403,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2028-01-03",
@@ -2054,6 +2445,62 @@ export const DATASETS = [
    },
    {
     "date": "2028-12-26",
+    "name": "Boxing Day"
+   }
+  ]
+ },
+ {
+  "region": "GB-NIR",
+  "year": 2029,
+  "mode": "replace",
+  "verification": "official",
+  "source": "https://www.gov.uk/bank-holidays.json",
+  "division": "northern-ireland",
+  "scope": "GOV.UK bank holiday dates for northern-ireland; excludes ordinary weekends.",
+  "license": "Open Government Licence v3.0",
+  "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
+  "days": [
+   {
+    "date": "2029-01-01",
+    "name": "New Year’s Day"
+   },
+   {
+    "date": "2029-03-19",
+    "name": "St Patrick’s Day",
+    "note": "Substitute day"
+   },
+   {
+    "date": "2029-03-30",
+    "name": "Good Friday"
+   },
+   {
+    "date": "2029-04-02",
+    "name": "Easter Monday"
+   },
+   {
+    "date": "2029-05-07",
+    "name": "Early May bank holiday"
+   },
+   {
+    "date": "2029-05-28",
+    "name": "Spring bank holiday"
+   },
+   {
+    "date": "2029-07-12",
+    "name": "Battle of the Boyne (Orangemen’s Day)"
+   },
+   {
+    "date": "2029-08-27",
+    "name": "Summer bank holiday"
+   },
+   {
+    "date": "2029-12-25",
+    "name": "Christmas Day"
+   },
+   {
+    "date": "2029-12-26",
     "name": "Boxing Day"
    }
   ]
@@ -2172,8 +2619,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2021-01-01",
@@ -2226,8 +2673,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2022-01-03",
@@ -2288,8 +2735,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2023-01-02",
@@ -2345,8 +2792,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2024-01-01",
@@ -2397,8 +2844,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2025-01-01",
@@ -2449,8 +2896,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2026-01-01",
@@ -2505,8 +2952,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2027-01-01",
@@ -2559,8 +3006,8 @@ export const DATASETS = [
   "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
   "license": "Open Government Licence v3.0",
   "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "verifiedOn": "2026-11-01",
-  "snapshotSha256": "538b3482c28b85ecd2db606a0d5ae6ad17248900b6498700ce0a48d26a3ecde6",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
   "days": [
    {
     "date": "2028-01-03",
@@ -2598,6 +3045,57 @@ export const DATASETS = [
    },
    {
     "date": "2028-12-26",
+    "name": "Boxing Day"
+   }
+  ]
+ },
+ {
+  "region": "GB-SCT",
+  "year": 2029,
+  "mode": "replace",
+  "verification": "official",
+  "source": "https://www.gov.uk/bank-holidays.json",
+  "division": "scotland",
+  "scope": "GOV.UK bank holiday dates for scotland; excludes ordinary weekends.",
+  "license": "Open Government Licence v3.0",
+  "licenseUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "verifiedOn": "2026-12-31",
+  "snapshotSha256": "d699abfad684b428392302cd9f3fd32f3550ff11ede9e6870954e5ea9046dd2c",
+  "days": [
+   {
+    "date": "2029-01-01",
+    "name": "New Year’s Day"
+   },
+   {
+    "date": "2029-01-02",
+    "name": "2nd January"
+   },
+   {
+    "date": "2029-03-30",
+    "name": "Good Friday"
+   },
+   {
+    "date": "2029-05-07",
+    "name": "Early May bank holiday"
+   },
+   {
+    "date": "2029-05-28",
+    "name": "Spring bank holiday"
+   },
+   {
+    "date": "2029-08-06",
+    "name": "Summer bank holiday"
+   },
+   {
+    "date": "2029-11-30",
+    "name": "St Andrew’s Day"
+   },
+   {
+    "date": "2029-12-25",
+    "name": "Christmas Day"
+   },
+   {
+    "date": "2029-12-26",
     "name": "Boxing Day"
    }
   ]
@@ -8136,7 +8634,7 @@ export const DATASETS = [
  {
   "region": "LK",
   "year": 2025,
-  "source": "Sri Lankan government gazette / Central Bank; dataset by Dilshan H., MIT (https://github.com/Dilshan-H/srilanka-holidays)",
+  "source": "https://www.moha.gov.lk/web/images/latest_document/government_holidays/2025/2025_Holidays_En.pdf",
   "days": [
    {
     "date": "2025-01-13",
@@ -8239,15 +8737,15 @@ export const DATASETS = [
     "name": "圣诞节"
    }
   ],
-  "verification": "pending",
-  "scope": "2026 年基础官方日历可核对，2025/2027 央行页面访问受限；尚需核查后续公报（包括 2026 卫塞节调整），不将第三方汇编认证为完整现行公告。",
-  "reviewSource": "https://moha.gov.lk/web/images/latest_document/government_holidays/2026/2026_E.pdf",
-  "reviewedOn": "2026-11-02"
+  "verification": "official",
+  "scope": "斯里兰卡 2025 年公众假日（公报 2395/33，Holidays Act 第 04 条令）；不含仅适用银行的 2025-04-15 特别银行假日与普通周末",
+  "mode": "replace",
+  "verifiedOn": "2026-12-31"
  },
  {
   "region": "LK",
   "year": 2026,
-  "source": "Central Bank of Sri Lanka / gazetted holidays; dataset by Hirantha Sandaruwan, CC BY 4.0 (https://github.com/HiranthaSandaruwan/sri-lanka-public-holidays)",
+  "source": "https://www.moha.gov.lk/web/images/latest_document/government_holidays/2026/2026_E.pdf",
   "days": [
    {
     "date": "2026-01-03",
@@ -8350,10 +8848,10 @@ export const DATASETS = [
     "name": "圣诞节"
    }
   ],
-  "verification": "pending",
-  "scope": "2026 年基础官方日历可核对，2025/2027 央行页面访问受限；尚需核查后续公报（包括 2026 卫塞节调整），不将第三方汇编认证为完整现行公告。",
-  "reviewSource": "https://moha.gov.lk/web/images/latest_document/government_holidays/2026/2026_E.pdf",
-  "reviewedOn": "2026-11-02",
+  "verification": "official",
+  "scope": "斯里兰卡 2026 年公众假日（内政部 2026 年办公日历），含公报 2485/14 修订：卫塞节次日由 05-02 移至 05-31；不含普通周末",
+  "mode": "replace",
+  "verifiedOn": "2026-12-31",
   "amendments": [
    {
     "source": "https://documents.gov.lk/view/egz/2026/4/2485-14_E.pdf",
@@ -8361,7 +8859,7 @@ export const DATASETS = [
     "publishedOn": "2026-04-21",
     "removed": "2026-05-02",
     "added": "2026-05-31",
-    "note": "卫塞节次日公众假期移日；全年及其他月圆日名称仍待核验。"
+    "note": "卫塞节次日公众假期由 5 月 2 日移至 5 月 31 日。"
    }
   ]
  },
@@ -12547,6 +13045,109 @@ export const DATASETS = [
   ]
  },
  {
+  "region": "VN",
+  "year": 2027,
+  "source": "https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nghi-le-2027-119261115134738791.htm",
+  "days": [
+   {
+    "date": "2027-01-01",
+    "name": "元旦"
+   },
+   {
+    "date": "2027-01-02",
+    "name": "元旦"
+   },
+   {
+    "date": "2027-01-03",
+    "name": "元旦"
+   },
+   {
+    "date": "2027-02-04",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-05",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-06",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-07",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-08",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-09",
+    "name": "春节"
+   },
+   {
+    "date": "2027-02-10",
+    "name": "春节"
+   },
+   {
+    "date": "2027-04-16",
+    "name": "雄王忌日"
+   },
+   {
+    "date": "2027-04-17",
+    "name": "雄王忌日"
+   },
+   {
+    "date": "2027-04-18",
+    "name": "雄王忌日"
+   },
+   {
+    "date": "2027-04-30",
+    "name": "南方解放日"
+   },
+   {
+    "date": "2027-05-01",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-05-02",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-05-03",
+    "name": "劳动节"
+   },
+   {
+    "date": "2027-07-27",
+    "name": "荣军烈士日"
+   },
+   {
+    "date": "2027-09-02",
+    "name": "国庆日"
+   },
+   {
+    "date": "2027-09-03",
+    "name": "国庆日"
+   },
+   {
+    "date": "2027-09-04",
+    "name": "国庆日"
+   },
+   {
+    "date": "2027-09-05",
+    "name": "国庆日"
+   },
+   {
+    "date": "2027-11-24",
+    "name": "越南文化日"
+   }
+  ],
+  "mode": "replace",
+  "scope": "越南 2027 年公职人员休假安排（Thông báo 11483/TB-BNV，2026-10-09 及政府年度总表）：6 期连休含相邻周休日，另含 07-27 荣军烈士日与 11-24 越南文化日；企业春节、国庆可另选方案。",
+  "verification": "official",
+  "verifiedOn": "2026-12-31"
+ },
+ {
   "region": "ZA",
   "year": 2026,
   "mode": "replace",
@@ -12697,7 +13298,7 @@ export const DATASETS = [
 ];
 
 export const SOURCES = {
- "verifiedOn": "2026-12-13",
+ "verifiedOn": "2026-12-31",
  "sources": [
   {
    "title": "澳门 · 公众假期",
@@ -12736,8 +13337,8 @@ export const SOURCES = {
    "status": "已接入",
    "format": "JSON API · OGL v3.0",
    "url": "https://www.gov.uk/bank-holidays.json",
-   "scope": "GB、GB-SCT、GB-NIR；2019–2028 年原始快照与 30 份完整年度公告。",
-   "boundary": "实际银行放假日；替代日取代周末原日期。滚动 API 更新后需审核年度差异。"
+   "scope": "GB、GB-SCT、GB-NIR；2019–2029 年原始快照与 33 份完整年度公告，2029 年为 2026-12-31 快照新增。",
+   "boundary": "实际银行放假日；替代日取代周末原日期。滚动 API 更新后需审核年度差异；2019–2020 年表保留但不随 2021 年起的快照再生成。"
   },
   {
    "title": "新西兰 · Matariki 法案附表",
@@ -12809,7 +13410,47 @@ export const SOURCES = {
    "format": "国务院办公厅年度通知",
    "url": "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
    "scope": "29 个放假日、5 个补班日；保留远端最新编码并增加独立年度表。",
-   "boundary": "仅为全国年度安排，不包含尚未公布的省区少数民族节日增补。"
+   "boundary": "仅为全国年度安排；新疆、宁夏 2027 年少数民族节日增补已另行发布并接入，其他省区以各自公告为准。"
+  },
+  {
+   "title": "新疆 · 2027 年部分节假日安排",
+   "status": "已接入",
+   "format": "自治区人民政府办公厅年度通知",
+   "url": "https://www.xinjiang.gov.cn/xinjiang/tzgg/202612/ac630f570b974082a46a2e8c6e5c83fd.shtml",
+   "scope": "国家法定节假日 + 肉孜节 3 月 10 日、古尔邦节 5 月 15–19 日，35 个放假日、5 个补班日。",
+   "boundary": "自治区年度通知；不把通知外的周末扩大为假日。"
+  },
+  {
+   "title": "宁夏 · 2027 年部分节假日安排",
+   "status": "已接入",
+   "format": "自治区人民政府办公厅年度通知（宁政办发〔2026〕34号）",
+   "url": "https://www.nx.gov.cn/zwgk/qzfwj/202612/t20261217_5438597.html",
+   "scope": "国家法定节假日 + 开斋节 3 月 10–11 日、古尔邦节 5 月 17–18 日，33 个放假日、5 个补班日。",
+   "boundary": "自治区年度通知；不把通知外的周末扩大为假日。"
+  },
+  {
+   "title": "越南 · 2027 年公职人员休假安排",
+   "status": "已接入",
+   "format": "内务部通知 Thông báo 11483/TB-BNV 与政府年度总表",
+   "url": "https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nghi-le-2027-119261115134738791.htm",
+   "scope": "公务员 6 期连休 22 日（含相邻周休日）及 7 月 27 日荣军烈士日，共 23 日。",
+   "boundary": "公职人员方案；企业春节、国庆可另选方案。规则日历 HolidayCalendar.of('VN') 不随之改变。"
+  },
+  {
+   "title": "斯里兰卡 · 内政部年度公众假日",
+   "status": "已接入",
+   "format": "年度公报与办公日历 PDF",
+   "url": "https://www.moha.gov.lk/web/images/latest_document/government_holidays/2026/2026_E.pdf",
+   "scope": "2025–2027 年各 25 日；2026 年含公报 2485/14 卫塞节次日移日修订。",
+   "boundary": "不含普通周末与仅适用银行的 2025-04-15 特别银行假日；中文译名沿用原第三方整理数据并保留署名。"
+  },
+  {
+   "title": "尼日利亚 · 2026 年节礼日补假",
+   "status": "已接入（规则一次性表项）",
+   "format": "联邦新闻与信息部公告",
+   "url": "https://fmino.gov.ng/fg-declares-december-25th-28th-2026-and-1st-january-2027-for-christmas-boxing-day-and-new-year-celebrations/",
+   "scope": "2026 年 12 月 28 日（周一）为节礼日补假；12 月 26 日仍为节礼日。",
+   "boundary": "仅此一天；2027 年全年安排未宣布，其他年份不受影响。"
   }
  ]
 };
