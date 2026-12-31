@@ -58,6 +58,40 @@ class OfficialCalendarTest {
     }
 
     @test
+    newlyVerifiedDatasets(): void {
+        // 新疆、宁夏 2027 年度公告与越南 2027 公职人员休假安排
+        const xj = OfficialHolidayCalendar.create('CN-XJ', 2027);
+        equal(xj.getDays().length, 35);
+        equal(xj.getDays(true).filter(h => h.isWork()).length, 5);
+        equal(xj.getHoliday(SolarDay.fromYmd(2027, 3, 10))!.getName(), '肉孜节');
+        equal(xj.getHoliday(SolarDay.fromYmd(2027, 10, 9))!.isWork(), true);
+        const nx = OfficialHolidayCalendar.create('CN-NX', 2027);
+        equal(nx.getDays().length, 33);
+        equal(nx.getHoliday(SolarDay.fromYmd(2027, 3, 11))!.getName(), '开斋节');
+        equal(nx.getHoliday(SolarDay.fromYmd(2027, 5, 18))!.getName(), '古尔邦节');
+        const vn = OfficialHolidayCalendar.create('VN', 2027);
+        equal(vn.getDays().length, 23);
+        equal(vn.getDays(true).some(h => h.isWork()), false);
+        equal(vn.getHoliday(SolarDay.fromYmd(2027, 1, 3))!.getName(), '元旦');
+        equal(vn.getHoliday(SolarDay.fromYmd(2027, 2, 4))!.getName(), '春节');
+        equal(vn.getHoliday(SolarDay.fromYmd(2027, 2, 10))!.getName(), '春节');
+        equal(vn.getHoliday(SolarDay.fromYmd(2027, 4, 16))!.getName(), '雄王忌日');
+        equal(vn.getHoliday(SolarDay.fromYmd(2027, 5, 3))!.getName(), '劳动节');
+        equal(vn.getHoliday(SolarDay.fromYmd(2027, 7, 27))!.getName(), '荣军烈士日');
+        equal(vn.getHoliday(SolarDay.fromYmd(2027, 9, 5))!.getName(), '国庆日');
+        equal(vn.getHoliday(SolarDay.fromYmd(2027, 11, 24))!.getName(), '越南文化日');
+        equal(vn.getHoliday(SolarDay.fromYmd(2027, 5, 4)), null);
+        // 越南规则日历仍按规则推算，不被年度表改变
+        equal(HolidayCalendar.of('VN').getHoliday(SolarDay.fromYmd(2027, 1, 2)), null);
+        // 斯里兰卡 2025、2026 升格为已核验年度表
+        equal(OfficialHolidayCalendar.create('LK', 2025).getDays().length, 25);
+        const lk = OfficialHolidayCalendar.create('LK', 2026);
+        equal(lk.getDays().length, 25);
+        equal(lk.getHoliday(SolarDay.fromYmd(2026, 5, 2)), null);
+        equal(lk.getHoliday(SolarDay.fromYmd(2026, 5, 31))!.getName(), '卫塞节次日');
+    }
+
+    @test
     opmActualCalendarYearAndScope(): void {
         for (const year of [2021, 2027]) {
             const c = OfficialHolidayCalendar.create('US', year);

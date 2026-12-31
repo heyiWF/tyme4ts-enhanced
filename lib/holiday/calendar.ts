@@ -120,9 +120,9 @@ export class HolidayCalendar {
             case 'CN':
                 return HolidayCalendar.china();
             case 'CN-XJ':
-                return HolidayCalendar.china('CN-XJ', [], '新疆维吾尔自治区：国家法定节假日 + 肉孜节、古尔邦节，按自治区人民政府逐年公告；2025、2026 年已内置。');
+                return HolidayCalendar.china('CN-XJ', [], '新疆维吾尔自治区：国家法定节假日 + 肉孜节、古尔邦节，按自治区人民政府逐年公告；2025–2027 年已内置。');
             case 'CN-NX':
-                return HolidayCalendar.china('CN-NX', [], '宁夏回族自治区：国家法定节假日 + 开斋节、古尔邦节，按自治区人民政府逐年公告；2025、2026 年已内置。');
+                return HolidayCalendar.china('CN-NX', [], '宁夏回族自治区：国家法定节假日 + 开斋节、古尔邦节，按自治区人民政府逐年公告；2025–2027 年已内置。');
             case 'CN-GX':
                 // 《广西壮族自治区少数民族习惯节日放假办法》：农历三月初三、初四放假两天
                 return HolidayCalendar.china('CN-GX', [
@@ -140,7 +140,7 @@ export class HolidayCalendar {
             case 'KR':
                 return new HolidayCalendar(r, HolidayCalendar.koreaRules(), '法定公休日核心；替代公休日与临时公休日以政府公告为准。');
             case 'VN':
-                return new HolidayCalendar(r, HolidayCalendar.vietnamRules(), '法定节日；春节连休以当年公告为准。');
+                return new HolidayCalendar(r, HolidayCalendar.vietnamRules(), '法定节日；春节连休以当年公告为准，2027 年另有已核验年度表。');
             case 'SG':
                 return new HolidayCalendar(r, HolidayCalendar.singaporeRules(), '法定假日核心，含耶稣受难日；开斋节、哈芝节、屠妖节依观月与印度历公布。', 2);
             case 'MY':

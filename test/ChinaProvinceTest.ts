@@ -9,7 +9,7 @@ import {equal, ok} from 'assert';
  *
  * 广西三月三由规则推算；新疆、宁夏的回历节日只能按自治区人民政府逐年公告，
  * 数据在 data/holidays/CN-XJ-<年>.json 与 CN-NX-<年>.json。
- * 本测试逐条核对 2025、2026 年官方通知的放假安排。
+ * 本测试逐条核对 2025–2027 年官方通知的放假安排。
  */
 @suite
 class ChinaProvinceTest {
@@ -82,6 +82,43 @@ class ChinaProvinceTest {
         ok(ChinaProvinceTest.has(c, 2026, 5, 28, '古尔邦节'));
         equal(ChinaProvinceTest.isFree(c, 2026, 5, 29), false);
         equal(ChinaProvinceTest.isFree(c, 2026, 3, 21), false);
+    }
+
+    @test
+    test6(): void {
+        // 新疆 2027：春节 2/5-2/13 九天，肉孜节 3/10，古尔邦节 5/15-5/19，五个补班日
+        const c: HolidayCalendar = ChinaProvinceTest.load('CN-XJ', 2027);
+        equal(c.getDays(2027).length, 35);
+        ok(ChinaProvinceTest.has(c, 2027, 1, 1, '元旦'));
+        ok(ChinaProvinceTest.has(c, 2027, 2, 5, '春节'));
+        ok(ChinaProvinceTest.has(c, 2027, 2, 13, '春节'));
+        ok(ChinaProvinceTest.has(c, 2027, 3, 10, '肉孜节'));
+        ok(ChinaProvinceTest.has(c, 2027, 5, 15, '古尔邦节'));
+        ok(ChinaProvinceTest.has(c, 2027, 5, 19, '古尔邦节'));
+        ok(ChinaProvinceTest.has(c, 2027, 6, 9, '端午节'));
+        ok(ChinaProvinceTest.has(c, 2027, 9, 15, '中秋节'));
+        ok(ChinaProvinceTest.has(c, 2027, 10, 7, '国庆节'));
+        for (const [m, d] of [[1, 31], [2, 14], [5, 8], [9, 26], [10, 9]]) {
+            equal(ChinaProvinceTest.isFree(c, 2027, m, d), false, `CN-XJ 2027 ${m}-${d}`);
+        }
+    }
+
+    @test
+    test7(): void {
+        // 宁夏 2027：开斋节 3/10-3/11，古尔邦节 5/17-5/18，五个补班日
+        const c: HolidayCalendar = ChinaProvinceTest.load('CN-NX', 2027);
+        equal(c.getDays(2027).length, 33);
+        ok(ChinaProvinceTest.has(c, 2027, 2, 5, '春节'));
+        ok(ChinaProvinceTest.has(c, 2027, 3, 10, '开斋节'));
+        ok(ChinaProvinceTest.has(c, 2027, 3, 11, '开斋节'));
+        ok(ChinaProvinceTest.has(c, 2027, 5, 17, '古尔邦节'));
+        ok(ChinaProvinceTest.has(c, 2027, 5, 18, '古尔邦节'));
+        ok(ChinaProvinceTest.has(c, 2027, 6, 9, '端午节'));
+        ok(ChinaProvinceTest.has(c, 2027, 9, 15, '中秋节'));
+        ok(ChinaProvinceTest.has(c, 2027, 10, 1, '国庆节'));
+        for (const [m, d] of [[1, 31], [2, 14], [5, 8], [9, 26], [10, 9]]) {
+            equal(ChinaProvinceTest.isFree(c, 2027, m, d), false, `CN-NX 2027 ${m}-${d}`);
+        }
     }
 
     @test

@@ -1,7 +1,7 @@
 {
   "region": "LK",
   "year": 2026,
-  "source": "Central Bank of Sri Lanka / gazetted holidays; dataset by Hirantha Sandaruwan, CC BY 4.0 (https://github.com/HiranthaSandaruwan/sri-lanka-public-holidays)",
+  "source": "https://www.moha.gov.lk/web/images/latest_document/government_holidays/2026/2026_E.pdf",
   "days": [
     {
       "date": "2026-01-03",
@@ -104,10 +104,10 @@
       "name": "圣诞节"
     }
   ],
-  "verification": "pending",
-  "scope": "2026 年基础官方日历可核对，2025/2027 央行页面访问受限；尚需核查后续公报（包括 2026 卫塞节调整），不将第三方汇编认证为完整现行公告。",
-  "reviewSource": "https://moha.gov.lk/web/images/latest_document/government_holidays/2026/2026_E.pdf",
-  "reviewedOn": "2026-11-02",
+  "verification": "official",
+  "scope": "斯里兰卡 2026 年公众假日（内政部 2026 年办公日历），含公报 2485/14 修订：卫塞节次日由 05-02 移至 05-31；不含普通周末",
+  "mode": "replace",
+  "verifiedOn": "2026-12-31",
   "amendments": [
     {
       "source": "https://documents.gov.lk/view/egz/2026/4/2485-14_E.pdf",
@@ -115,7 +115,7 @@
       "publishedOn": "2026-04-21",
       "removed": "2026-05-02",
       "added": "2026-05-31",
-      "note": "卫塞节次日公众假期移日；全年及其他月圆日名称仍待核验。"
+      "note": "卫塞节次日公众假期由 5 月 2 日移至 5 月 31 日。"
     }
   ]
 }
