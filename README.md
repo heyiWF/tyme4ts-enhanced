@@ -515,7 +515,7 @@ c.toTymeEvents().forEach((e) => EventManager.update(e.getName(), e));
 **已知边界**：
 
 1. 回历为算术历，与观月历可能相差一日；
-2. `SolarTerm.getSolarDay()` 沿用 6tail 各语言版本的粗算值，以保证 Kotlin、Java、Python、JavaScript 各移植版结果逐字一致。1900–2100 年间它与精算值只有 5 处跨日，全部落在 1912–1928（1912 小雪、1913 秋分、1917 大雪、1927 白露、1928 夏至），现代日期无影响。需要精算日或交节时刻时用 `getJulianDay()`，清单见 `test/SolarTermPrecisionTest.ts`；
+2. `SolarTerm.getSolarDay()` 沿用 6tail 各语言版本的粗算日期。1900–2100 年间它与精算日期只有 5 处跨日（1912 小雪、1913 秋分、1917 大雪、1927 白露、1928 夏至），清单见 `test/SolarTermPrecisionTest.ts`。用 `SolarTerm.getJulianDay().getSolarTime()` 获取交节时刻，`SolarTime.getTerm()` 从交节当秒起返回新节气，即使粗算日期与精算日期不同；
 3. 宜忌、神煞各流派互有出入，本库采用《协纪辨方书》体系；
 4. 「今日吉数」「时辰吉凶三级」「生肖运程判词」无公开算法，本库给出**可复算的推演值**并在文档中标明，不与原版数值混同。
 

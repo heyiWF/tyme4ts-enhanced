@@ -71,6 +71,8 @@ SolarTerm(year, index):                       // index 0=冬至, 1=小寒 … 23
 
 `index = 0` 的冬至属于**上一公历年**的 12 月。粗算与精算均以 J2000 为基准，转换为绝对儒略日时加 `2451545`。`SolarTerm.getSolarDay()` 使用粗算值，`getJulianDay()` 使用精算值。1900–2100 年间二者有 5 处跨日，详见 `test/SolarTermPrecisionTest.ts`。
 
+`SolarTime.getTerm()` 先取 `SolarDay.getTerm()` 的结果。若查询时间早于该节气的精算交节时刻，返回上一节气。若距该节气已满 14 天，再检查下一节气是否已提前跨日交节。两次比较都以 `getJulianDay().getSolarTime()` 返回的整秒为界，交节当秒归入新节气。
+
 ### 3.4 朔与农历月
 
 ```

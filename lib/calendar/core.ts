@@ -1567,9 +1567,17 @@ export class SolarTime extends SecondUnit {
     }
 
     getTerm(): SolarTerm {
-        let term: SolarTerm = this.getSolarDay().getTerm();
-        if (this.isBefore(term.getJulianDay().getSolarTime())) {
-            term = term.next(-1);
+        const term: SolarTerm = this.getSolarDay().getTerm();
+        const precise: JulianDay = term.getJulianDay();
+        if (this.isBefore(precise.getSolarTime())) {
+            return term.next(-1);
+        }
+        // 粗算日期可能比实际交节晚一天。相邻节气至少相隔 14 天，临近交节时才需精算下一节气。
+        if (this.getJulianDay().getDay() >= precise.getDay() + 14) {
+            const next: SolarTerm = term.next(1);
+            if (!this.isBefore(next.getJulianDay().getSolarTime())) {
+                return next;
+            }
         }
         return term;
     }

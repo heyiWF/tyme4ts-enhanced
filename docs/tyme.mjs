@@ -6849,9 +6849,16 @@ class SolarTime extends SecondUnit {
     return this.getCompareIndex() > target.getCompareIndex();
   }
   getTerm() {
-    let term = this.getSolarDay().getTerm();
-    if (this.isBefore(term.getJulianDay().getSolarTime())) {
-      term = term.next(-1);
+    const term = this.getSolarDay().getTerm();
+    const precise = term.getJulianDay();
+    if (this.isBefore(precise.getSolarTime())) {
+      return term.next(-1);
+    }
+    if (this.getJulianDay().getDay() >= precise.getDay() + 14) {
+      const next = term.next(1);
+      if (!this.isBefore(next.getJulianDay().getSolarTime())) {
+        return next;
+      }
     }
     return term;
   }

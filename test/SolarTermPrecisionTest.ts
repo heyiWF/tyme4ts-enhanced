@@ -1,5 +1,5 @@
 import {suite, test} from '@testdeck/mocha';
-import {SolarDay, SolarTerm} from '../lib';
+import {SolarDay, SolarTerm, SolarTime} from '../lib';
 import {equal, ok} from 'assert';
 
 /**
@@ -28,6 +28,10 @@ class SolarTermPrecisionTest {
             const t: SolarTerm = SolarTerm.fromName(parseInt(c[0], 10), c[1]);
             equal(t.getSolarDay().toString(), c[2], c[0] + c[1] + ' 粗算');
             equal(t.getJulianDay().getSolarDay().toString(), c[3], c[0] + c[1] + ' 精算');
+            const at: SolarTime = t.getJulianDay().getSolarTime();
+            equal(at.next(-1).getTerm().getName(), t.next(-1).getName(), c[0] + c[1] + ' 交节前一秒');
+            equal(at.getTerm().getName(), t.getName(), c[0] + c[1] + ' 交节时刻');
+            equal(at.next(1).getTerm().getName(), t.getName(), c[0] + c[1] + ' 交节后一秒');
         }
     }
 
