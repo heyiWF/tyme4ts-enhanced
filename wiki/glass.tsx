@@ -22,9 +22,11 @@ function WorkTime({ title, value, cancel, commit }: TimeProps) {
     if (e.key === 'Enter' && e.target instanceof HTMLInputElement) { e.preventDefault(); save(); }
   }}>
     <h3>{title}</h3>
-    <GlassDateReel mode="time" aria-label={title} locale="zh-CN" hourCycle={24} minuteStep={1}
-      className="time-reel" defaultValue={value} readTime={readTime}
-      intro={!matchMedia('(prefers-reduced-motion: reduce)').matches}/>
+    <div className="reel-frame">
+      <GlassDateReel mode="time" aria-label={title} locale="zh-CN" hourCycle={24} minuteStep={1}
+        className="time-reel" defaultValue={value} readTime={readTime}
+        intro={!matchMedia('(prefers-reduced-motion: reduce)').matches}/>
+    </div>
     <div className="pick-actions">
       <button type="button" data-glass-host="" onClick={cancel}>取消<GlassLayer /></button>
       <button type="button" data-glass-host="" className="solid" onClick={save}>确定<GlassLayer material="tinted" /></button>
@@ -99,7 +101,7 @@ function Choice({ field }: { field: HTMLSelectElement }) {
       label?.removeEventListener('click', focus);
     };
   }, [field, label]);
-  return <GlassSelect className="wiki-select" label={label?.textContent ?? field.getAttribute('aria-label')}
+  return <GlassSelect className="wiki-select" tempo="quick" label={label?.textContent ?? field.getAttribute('aria-label')}
     value={field.value} disabled={field.disabled}
     options={Array.from(field.options, o => ({value: o.value, label: o.text, disabled: o.disabled}))}
     onValueChange={value => {
@@ -110,6 +112,14 @@ function Choice({ field }: { field: HTMLSelectElement }) {
     }}/>;
 }
 
+function renderMonthChoice(field: HTMLSelectElement) {
+  const host = field.parentElement!.appendChild(document.createElement('div'));
+  const root = createRoot(host);
+  const update = () => root.render(<Choice field={field}/>);
+  update();
+  return { update, dispose() { root.unmount(); host.remove(); } };
+}
+
 // Every action button gets a layer of its own: persistent ones and the ones the page
 // rebuilds (the picker dialog, browse results, the 太岁 rows, the date/time field
 // buttons, the field reference's copy buttons). Calendar cells, month-grid buttons and
@@ -118,6 +128,7 @@ const ACTIONS = [
   '#theme',
   'main :is(.bar,.tool-row,.searchbar,.ics-pager) > button:not(.text-link,.open-picker)',
   '#browse-detail > button.solid',
+  '.year-reel',
   '.picker .pick-head > button',
   '.picker .pick-actions > button',
   '.open-picker',
@@ -134,7 +145,9 @@ export function mountGlass(enter: Change) {
   const nav = document.querySelector<HTMLElement>('nav.tabs')!;
   const themeButton = document.getElementById('theme')!;
   const root = createRoot(document.getElementById('explore')!);
-  const choices = [...document.querySelectorAll<HTMLSelectElement>('.glass-choice select')];
+  const choices = [...document.querySelectorAll<HTMLSelectElement>('main .glass-choice select')];
+  // Only the three summary cards need a refracting surface. Repeated rows use CSS frost.
+  const summaries = [...document.querySelectorAll<HTMLElement>('.hero-main, .hero-side .side-card')];
   const layerHost = document.body.appendChild(document.createElement('div'));
   layerHost.hidden = true;
   const layerRoot = createRoot(layerHost);
@@ -142,8 +155,12 @@ export function mountGlass(enter: Change) {
   let serial = 0;
   function drawLayers() {
     layerRoot.render(<>
-      {[...layers].map(([button, key]) => createPortal(<GlassLayer
-        material={button.matches('.solid, .shortcuts button:first-child') ? 'tinted' : 'clear'} />, button, key))}
+      {[...layers].map(([host, key]) => createPortal(
+        host.matches('.year-reel')
+          ? <GlassLayer surface="frosted" swell={false} />
+          : <GlassLayer material={host.matches('.solid, .shortcuts button:first-child') ? 'tinted' : 'clear'} />,
+        host, key
+      ))}
     </>);
   }
   function scan() {
@@ -165,6 +182,7 @@ export function mountGlass(enter: Change) {
     if (pending) return;
     for (const record of records) {
       const target = record.target instanceof Element ? record.target : record.target.parentElement;
+      if (target?.closest('.year-drum')) continue;
       if (target?.closest('main, .picker')) { pending = requestAnimationFrame(() => { pending = 0; scan(); }); return; }
     }
   }
@@ -175,6 +193,11 @@ export function mountGlass(enter: Change) {
     root.render(<>
       {document.documentElement.classList.contains('home') && <Explore enter={enter}/>}
       {createPortal(<GlassLens value={page}/>, nav, 'tabs')}
+      {summaries.map((card, index) => createPortal(
+        <span className="card-pane" data-glass-host="" aria-hidden="true">
+          <GlassLayer surface="frosted" look={{amount: .45}} swell={false} except=".hero-main, .side-card"/>
+        </span>, card, 'summary-' + index
+      ))}
       {choices.map(field => createPortal(<Choice field={field}/>, field.parentElement!, field.id))}
     </>);
   }
@@ -193,7 +216,7 @@ export function mountGlass(enter: Change) {
   document.addEventListener('change', syncChoices);
   document.addEventListener('click', syncChoices);
   return {
-    update, syncChoices, renderTime,
+    update, syncChoices, renderTime, renderMonthChoice,
     theme(change: Change) {
       const start = sweepFrom(themeButton, 'center');
       if (!sweepPage({...start, work: Promise.resolve(), change, under: null,

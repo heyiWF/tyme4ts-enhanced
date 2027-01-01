@@ -1,4 +1,4 @@
-import {Clash, DayAlmanac, DeityFestival, LunarDay, LunarYear, SolarDay, SolarTerm} from './tyme.mjs';
+import {Clash, DayAlmanac, DeityFestival, DiyanetDay, Era, HolidayType, LunarDay, LunarYear, SolarDay, SolarTerm, UmmAlQuraDay} from './tyme.mjs';
 
 export const versions = {
   tyme: 'Tyme 周期表', cnlunar: '协纪 · cnlunar', folk: '民间建除', weighted: '港式加权（近似）', mastersung: '宋韶光 · 官网实录'
@@ -8,6 +8,40 @@ export const pad = n => String(n).padStart(2, '0');
 export const iso = day => [day.getYear(), pad(day.getMonth()), pad(day.getDay())].join('-');
 export const week = day => '星期' + '日一二三四五六'[day.getWeek().getIndex()];
 export const lunarLabel = lunar => lunar.getLunarMonth().getName() + lunar.getName();
+export function coverDate(day) {
+  const lunar = day.getLunarDay().toString().replace('农历', '');
+  const term = day.getTermDay().getDayIndex() === 0 ? '　·　' + day.getTerm().getName() : '';
+  return `${iso(day)}　${week(day)}　·　${lunar}${term}`;
+}
+
+// Use the same calendar as the region's holiday rules, including its month boundaries.
+function regionalDate(day, calendar) {
+  if (calendar.getRegion() === 'JP') {
+    const era = Era.of(day);
+    return era && `${era.getName()}${era.getYearName(day)}年`;
+  }
+  const rules = new Set(calendar.getRules().map(rule => rule.getType()));
+  if (rules.has(HolidayType.HIJRI)) return '回历 ' + day.getHijriDay();
+  if (rules.has(HolidayType.UMM_AL_QURA) && UmmAlQuraDay.inRange(day)) return '回历 ' + UmmAlQuraDay.fromSolarDay(day);
+  // Distant years require the dedicated calendar view's background worker.
+  if (rules.has(HolidayType.DIYANET) && Math.abs(day.getYear() - 2018) <= 100) return '回历 ' + DiyanetDay.fromSolarDay(day);
+}
+
+export function almanacTags(almanac, calendar) {
+  const day = almanac.getSolarDay(), tags = new Map();
+  const local = regionalDate(day, calendar);
+  if (local) tags.set(local, 'calendar');
+  for (const name of almanac.getFestivalNames()) tags.set(name, 'festival');
+  const deity = almanac.getDeityFestival()?.getName();
+  if (deity && !tags.has(deity)) tags.set(deity, 'deity');
+  // A holiday or workday can share its name with a festival. Keep the local status.
+  const holiday = calendar.getHoliday(day);
+  if (holiday) {
+    for (const name of holiday.getName().split('、')) tags.set(name, holiday.isWork() ? 'work' : 'holiday');
+  }
+  return tags;
+}
+
 export function solar(date) {
   if (!/^\d{4}-\d\d-\d\d$/.test(date)) throw new RangeError('请填写完整日期');
   const [y,m,d] = date.split('-').map(Number);

@@ -210,16 +210,20 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink-3);f
   .hero-main,.side-card{margin-bottom:10px}
 }
 </style>
-<link rel="stylesheet" href="./wiki.css">
+<link rel="stylesheet" href="./wiki.css?v=calendar-nav">
 <link rel="stylesheet" href="./tung-shing.css">
 <link rel="stylesheet" href="./glass-controls.css">
-<link rel="stylesheet" href="./glass.css">
+<link rel="stylesheet" href="./glass.css?v=year-reel">
 <script>
   document.documentElement.classList.toggle('home', !location.hash);
   try { document.documentElement.dataset.theme = localStorage.getItem('tyme.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
 </script>
 </head>
 <body>
+<div class="sky" aria-hidden="true">
+  <i class="sun-track"><span></span></i>
+  <i class="moon-track"><span></span></i>
+</div>
 <div class="solar-strip" aria-hidden="true"><div id="solar-track"></div></div>
 <header class="site" data-sweep-above>
   <div class="wrap site-inner">
@@ -262,9 +266,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink-3);f
   <div id="tip"></div>
   <section id="page-almanac">
     <div class="bar">
-      <button id="prev" aria-label="前一日"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+      <button id="prev" class="step-arrow" aria-label="前一日"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
       <input type="date" id="date" min="1000-01-01" max="9998-12-31" aria-label="黄历日期">
-      <button id="next" aria-label="后一日"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      <button id="next" class="step-arrow" aria-label="后一日"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
       <button id="today" class="solid">今天</button>
       <span class="sp"></span>
       <div class="bar-settings">
@@ -281,7 +285,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink-3);f
     </div>
     <div class="hero">
       <div class="hero-main">
-        <span class="hero-kicker">每日历书 · DAILY ALMANAC</span>
+        <h4 class="hero-kicker">每日历书</h4>
         <div class="date-leaf"><div class="daynum" id="daynum"></div><span id="date-month"></span></div>
         <div class="daymeta">
           <div id="animal"></div>
@@ -446,7 +450,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink-3);f
       </aside>
       <div class="api-main">
         <section class="api-guide content-panel" id="api-start">
-          <span class="eyebrow">GETTING STARTED</span><h3>1. 安装与初始化</h3>
+          <h3>1. 安装与初始化</h3>
           <p>本文针对当前仓库版本 <strong id="api-version"></strong>。多数查询从一个 <code>DayAlmanac</code> 开始；只做历法转换时，也可直接创建 <code>SolarDay</code>。以下字段示例固定使用 <strong>2025-04-03</strong>，不随黄历页日期变化；特殊年度接口在代码中明确写出年份。</p>
           <pre><code><span class="hljs-title">npm</span> <span class="hljs-keyword">install</span> <span class="hljs-string">tyme4ts-enhanced</span></code></pre>
           <p class="note">仓库的新版本尚未发布 npm 时，注册表不包含新增接口。使用仓库源码执行 <code>npm ci</code>、<code>npm run build</code>、<code>npm pack</code>，再在你的项目中安装生成的本地 tgz；不要把包版本不同误判为方法不存在。</p>
@@ -528,7 +532,7 @@ console.log(JSON.stringify(data, null, 2));</code></pre>
     </div>
     <div class="searchbar region-tools">
       <div><label for="region-query">搜索地区</label><input id="region-query" type="search" placeholder="名称或代码，例如 GB"></div>
-      <div><label for="region-year">年份</label><input id="region-year" type="number" min="1900" max="2100" step="1"></div>
+      <div><label for="region-year">年份</label><input id="region-year" data-year type="number" min="1900" max="2100" step="1"></div>
     </div>
     <div class="regions" id="region-cards"></div>
     <div class="content-panel">
@@ -575,9 +579,9 @@ const ics = c.toIcs(2025);</code></pre>
         <div>
           <div class="ics-label">年份<span class="note">起止均包含，一次最多连续 5 年</span></div>
           <div class="ics-years">
-            <input id="ics-from" type="number" min="1900" max="2100" step="1" aria-label="起始年份">
+            <input id="ics-from" data-year type="number" min="1900" max="2100" step="1" aria-label="起始年份">
             <span>至</span>
-            <input id="ics-to" type="number" min="1900" max="2100" step="1" aria-label="结束年份">
+            <input id="ics-to" data-year type="number" min="1900" max="2100" step="1" aria-label="结束年份">
           </div>
           <div class="ics-label" id="ics-type-label">事件类型</div>
           <div class="cats" id="ics-cats" role="group" aria-labelledby="ics-type-label"></div>
@@ -656,14 +660,14 @@ const ics = c.toIcs(2025);</code></pre>
       <span class="page-badge">8 类来源</span>
     </div>
     <div class="searchbar">
-      <input id="fy" type="number" min="1900" max="2100" step="1" aria-label="节日年份" style="width:90px">
+      <input id="fy" data-year type="number" min="1900" max="2100" step="1" aria-label="节日年份">
       <input id="fq" type="search" aria-label="搜索节日" placeholder="搜索节日名或备注">
       <span class="count" id="fcount"></span>
       <button id="fexport" class="solid" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg><span>导出 JSON</span></button>
     </div>
     <details class="card tone-gold toolbox" id="worship">
       <summary>神诞与初一十五 <small>按农历年查询和导出</small></summary>
-      <div class="tool-row"><label>农历年<input id="worship-year" type="number" min="1900" max="2100"></label>
+      <div class="tool-row"><label>农历年<input id="worship-year" data-year type="number" min="1900" max="2100"></label>
         <label><input id="worship-leap" type="checkbox" checked> 包含闰月</label>
         <div class="glass-choice"><label for="worship-type">导出内容</label><select id="worship-type"><option value="both">神诞与初一十五</option><option value="deity">只含神诞</option><option value="worship">只含初一十五</option></select></div>
         <button id="save-worship" class="solid">导出 ICS</button></div>
@@ -701,10 +705,12 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
   <section id="page-calendars" class="doc hide">
     <section class="card tone-jade toolbox" id="perpetual">
       <h3>万年历 <em id="browse-region"></em></h3>
-      <div class="tool-row"><button id="month-prev" aria-label="上个月">‹</button>
-        <input id="browse-year" type="number" aria-label="万年历年份" min="1000" max="9998">
-        <div class="glass-choice"><select id="browse-month" aria-label="万年历月份"></select></div><button id="month-next" aria-label="下个月">›</button>
-        <input type="date" id="jump-date" required aria-label="跳转公历日期" min="1000-01-01" max="9998-12-31"><button id="jump">跳转</button><button id="browse-today">今天</button>
+      <div class="tool-row">
+        <button id="month-prev" class="step-arrow" aria-label="上个月"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+        <input id="browse-year" data-year type="number" aria-label="万年历年份" min="1000" max="9998">
+        <div class="glass-choice"><select id="browse-month" aria-label="万年历月份"></select></div>
+        <button id="month-next" class="step-arrow" aria-label="下个月"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+        <button id="browse-today">今天</button>
         <button id="show-year"><span>全年总览</span></button></div>
       <div class="year-grid" id="year-grid" hidden></div>
       <div class="browse-grid"><table class="month" id="browse-table"></table>
@@ -713,14 +719,14 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
     <section class="card tone-gold toolbox" id="converter">
       <h3>公农历换算与农历生日</h3>
       <div class="tool-row"><label>公历<input type="date" id="convert-date" required></label>
-        <label>农历年<input id="lunar-year" type="number" min="1899" max="2100" required></label>
+        <label>农历年<input id="lunar-year" data-year type="number" min="1899" max="2100" required></label>
         <div class="glass-choice"><label for="lunar-month">月</label><select id="lunar-month"></select></div>
         <div class="glass-choice"><label for="lunar-day">日</label><select id="lunar-day"></select></div>
         <button id="use-day">使用黄历所选日</button></div>
       <div id="converted" class="response" role="status"></div>
       <button id="birth-tai" class="text-link">用这个生日查太岁 →</button>
       <div class="tool-row">
-        <label>生日起始年<input type="number" id="birthday-year" min="1900" max="2100"></label>
+        <label>生日起始年<input type="number" id="birthday-year" data-year min="1900" max="2100"></label>
         <div class="glass-choice"><label for="birthday-count">年数</label><select id="birthday-count"><option>5</option><option>10</option><option>20</option></select></div>
         <div class="glass-choice"><label for="leap-choice">闰月出生，当年也有该闰月</label><select id="leap-choice"><option value="both">两次都列</option><option value="regular">只过普通月</option><option value="leap">只过闰月</option></select></div>
         <div class="glass-choice"><label for="short-choice">三十遇小月</label><select id="short-choice"><option value="both">两天都列</option><option value="last">提前至廿九</option><option value="next">顺延至初一</option></select></div>
@@ -765,7 +771,7 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
     <div class="tool-row shortcuts"><button data-tool="taisui">太岁查询</button><button data-tool="more-folk">民俗与取名</button><button data-tool="about-top">本站与数据来源</button></div>
         <section class="card tone-red toolbox" id="taisui">
       <h3>犯太岁、摄太岁与还太岁</h3>
-      <div class="tool-row"><label>太岁年<input type="number" id="tai-year" min="1900" max="2100"></label>
+      <div class="tool-row"><label>太岁年<input type="number" id="tai-year" data-year min="1900" max="2100"></label>
         <div class="glass-choice"><label for="tai-sign">我的生肖</label><select id="tai-sign"></select></div><button data-tool="converter">按生日查生肖</button>
         <span id="tai-result" role="status"></span></div>
       <p class="note">出生生肖以农历正月初一为界。知道出生日期时，可在农历换算中选择生日，再点“用这个生日查太岁”。</p>
@@ -959,14 +965,15 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
 <footer><div class="wrap"><span id="ver"></span> · MIT License · 历法基础来自 6tail/tyme4ts · 全部计算在浏览器本地完成 · <a href="./glass-licenses.txt">界面开源许可</a></div></footer>
 
 <script type="module">
-import {initTools} from './tung-shing.mjs';
+import {initTools} from './tung-shing.mjs?v=year-reel';
+import {almanacTags, coverDate} from './almanac-tools.mjs?v=quick-glass-2';
 import {zodiacIcon} from './almanac-art.mjs';
-import {setField} from './pickers.mjs';
+import {setField} from './pickers.mjs?v=year-reel';
 import {eventTypes, sourceLabels, exportRegions, importDataset, regionalYear, selectEvents, chinaExtras, chinaTypes, chinaPresetLabels, chinaWorkTiming} from './ics-events.mjs';
 import {DATASETS, VERSION, SOURCES} from './holidays-data.js';
 import {API_FIELDS} from './api-reference.js';
 if (location.hash.startsWith('#api-')) history.scrollRestoration = 'manual';
-import {DayAlmanac, SolarDay, HolidayCalendar, FestivalPeriods, FestivalOrdinals, Era, Naming, Gender, FolkFestival, Festivals, HebrewDay, HebrewFestival, IndianDay, IndianFestival, Tithi, UmmAlQuraDay, DiyanetDay, PersianDay, SakaDay, BanglaDay, EthiopianDay, KoreanLunarDay, MyanmarDay, BikramSambatDay, BhutaneseDay, MongolianDay, ThaiLunarDay, VietnameseLunarDay} from './tyme.mjs';
+import {DayAlmanac, SolarDay, HolidayCalendar, FestivalPeriods, FestivalOrdinals, Naming, Gender, FolkFestival, Festivals, HebrewDay, HebrewFestival, IndianDay, IndianFestival, Tithi, UmmAlQuraDay, DiyanetDay, PersianDay, SakaDay, BanglaDay, EthiopianDay, KoreanLunarDay, MyanmarDay, BikramSambatDay, BhutaneseDay, MongolianDay, ThaiLunarDay, VietnameseLunarDay} from './tyme.mjs';
 
 const $ = (id) => document.getElementById(id);
 const pad = (n) => (n < 10 ? '0' : '') + n;
@@ -1077,26 +1084,19 @@ function renderHero(a) {
   $('date-month').textContent = day.getYear() + ' 年 ' + day.getMonth() + ' 月';
   $('lunar').textContent = lunar.toString().replace('农历', '');
   const week = WEEK[day.getWeek().getIndex()];
-  const hijri = day.getHijriDay();
-  const era = Era.of(day);
+  const calendar = HolidayCalendar.of(region);
   $('meta').textContent = `星期${week} · ${sc.getYear().getName()}年 ${sc.getMonth().getName()}月 ${sc.getSixtyCycle().getName()}日 · 农历${a.getLunarMonthSize()}月`;
 
-  const tags = [];
-  tags.push(`<span class="tag">${hijri.getYear()} ${hijri.getHijriMonth().getEnglishName()} ${hijri.getDay()}</span>`);
-  if (era) tags.push(`<span class="tag">${era.getName()}${era.getYearName(day)}年</span>`);
-  const festivals = new Set(a.getFestivalNames());
-  for (const n of festivals) tags.push(`<span class="tag r">${esc(n)}</span>`);
-  const df = a.getDeityFestival();
-  if (df && !festivals.has(df.getName())) tags.push(`<span class="tag">${esc(df.getName())}</span>`);
-  const hol = HolidayCalendar.of(region).getHoliday(day);
-  if (hol) tags.push(`<span class="tag ${hol.isWork() ? '' : 'g'}">${esc(hol.getName())}${hol.isWork() ? '（班）' : ''}</span>`);
-  $('tags').innerHTML = tags.join('');
+  $('tags').innerHTML = Array.from(almanacTags(a, calendar), ([name, kind]) => {
+    const tone = kind === 'festival' ? ' r' : kind === 'holiday' ? ' g' : '';
+    return `<span class="tag${tone}">${esc(name)}${kind === 'work' ? '（班）' : ''}</span>`;
+  }).join('');
 
   $('bazi').textContent = [sc.getYear(), sc.getMonth(), sc.getSixtyCycle(), sc.getHours()[0].getSixtyCycle()].map((x) => x.getName()).join(' ');
   $('bazi-note').textContent = `年柱以立春为界 · 时柱取子时 · 纳音 ${sc.getSixtyCycle().getSound().getName()}`;
 
   const term = day.getTerm();
-  $('cover-date').textContent = `${ymd(day)}　星期${week}　·　${lunar.toString().replace('农历', '')}　·　${term.getName()}`;
+  $('cover-date').textContent = coverDate(day);
   if ($('solar-track').dataset.term !== term.getName()) {
     const terms = Array.from({length: 24}, (_, i) => {
       const name = term.next(i - 4).getName();
@@ -1117,7 +1117,7 @@ function renderHero(a) {
     ['物候', day.getPhenology().getName()],
   ].map(([k, v]) => `<div class="row"><b>${k}</b><span>${esc(v)}</span></div>`).join('');
 
-  $('region-note').textContent = HolidayCalendar.of(region).getNote();
+  $('region-note').textContent = calendar.getNote();
 }
 
 function daysInMonth(y, m) {
@@ -2465,6 +2465,7 @@ window.addEventListener('hashchange', () => {
 const tools = initTools({$, esc, todayStr, renderMonth, selectDay, renderCalendars, render,
   transitionTheme: change => glass ? glass.theme(change) : change(),
   renderTime: (dialog, props) => glass?.renderTime(dialog, props),
+  renderMonthChoice: field => glass?.renderMonthChoice(field),
   regionName: () => CN[region] || region, selected: () => $('date').value,
   refreshExport: () => { if ($('ics-regions').childElementCount) refreshIcsTypes(); },
   serialize: (title, rows) => {
@@ -2490,7 +2491,7 @@ tools.start();
 revealApiAnchor();
 
 // Keep the Wiki usable with just the native controls if the enhancement cannot load.
-import('./wiki-glass.mjs').then(({mountGlass}) => {
+import('./wiki-glass.mjs?v=year-reel').then(({mountGlass}) => {
   glass = mountGlass(() => {
     if (location.hash) return;
     history.pushState(null, '', '#tab-almanac');

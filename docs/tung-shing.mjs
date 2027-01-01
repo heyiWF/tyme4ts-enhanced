@@ -1,8 +1,8 @@
 import {DayAlmanac, LunarYear, LunarDay, MasterSungCalendar, HolidayCalendar} from './tyme.mjs';
 import {versions, animals, pad, iso, solar, week, activities, matchActivity, goodDays, hourDetails,
-  birthdays, taiSui, worshipYear, lunarLabel} from './almanac-tools.mjs';
+  birthdays, taiSui, worshipYear, lunarLabel} from './almanac-tools.mjs?v=quick-glass-2';
 import {mansionIcon, radar, termIcon, zodiacIcon} from './almanac-art.mjs';
-import {initPickers, setField} from './pickers.mjs';
+import {initPickers, setField} from './pickers.mjs?v=year-reel';
 
 const options = entries => entries.map(([value,name]) => `<option value="${value}">${name}</option>`).join('');
 const table = (head, rows) => `<table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>
@@ -12,7 +12,7 @@ const tag = (label, tone='jade') => `<span class="tag tone-${tone}">${label}</sp
 const store = (key,val) => { try { localStorage.setItem('tyme.' + key,val); } catch {} };
 const restore = key => { try { return localStorage.getItem('tyme.' + key); } catch { return null; } };
 
-export function initTools({$, esc, todayStr, selected, regionName, renderMonth, renderCalendars, selectDay, render, serialize, refreshExport, transitionTheme, renderTime}) {
+export function initTools({$, esc, todayStr, selected, regionName, renderMonth, renderCalendars, selectDay, render, serialize, refreshExport, transitionTheme, renderTime, renderMonthChoice}) {
   const year = +todayStr().slice(0,4);
   let sung = MasterSungCalendar.getBuiltin(), reading;
   const mode = () => $('edition').value;
@@ -342,9 +342,10 @@ export function initTools({$, esc, todayStr, selected, regionName, renderMonth, 
     }
     cursor = solar(date);
     const y = cursor.getYear(), m = cursor.getMonth();
-    setField($('jump-date'), date);
     $('browse-year').value = y;
     $('browse-month').value = m;
+    $('month-prev').disabled = y === 1000 && m === 1;
+    $('month-next').disabled = y === 9998 && m === 12;
     $('browse-region').textContent = regionName() + ' · ' + y + ' 年 ' + m + ' 月';
     const a = DayAlmanac.fromSolarDay(cursor), term = cursor.getTermDay();
     const holiday = HolidayCalendar.of($('region').value).getHoliday(cursor);
@@ -394,7 +395,6 @@ export function initTools({$, esc, todayStr, selected, regionName, renderMonth, 
     if (!$('browse-year').value || !$('browse-year').reportValidity()) return;
     monthAt(+$('browse-year').value,+$('browse-month').value);
   };
-  $('jump').onclick = () => { if ($('jump-date').reportValidity()) browse($('jump-date').value); };
   $('cdate').onchange = e => {
     if (e.target.validity.valid) browse(e.target.value);
     else setField(e.target,iso(cursor));
@@ -542,7 +542,7 @@ export function initTools({$, esc, todayStr, selected, regionName, renderMonth, 
   };
 
   function start() {
-    initPickers(todayStr, renderTime);
+    initPickers(todayStr, {renderTime, renderMonthChoice});
     period(false);
     showTai();
     browse(selected());

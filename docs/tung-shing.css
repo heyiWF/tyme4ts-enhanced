@@ -177,7 +177,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .pick-head,.pick-time,.pick-actions{display:flex;gap:7px;align-items:center;justify-content:space-between}
 .pick-head input[type=number]{width:90px}
 .pick-head select{flex:1}
-.pick-head button{font-size:22px}
 .pick-head,.pick-time{padding-bottom:14px;border-bottom:1px solid var(--line)}
 .pick-time{justify-content:center;padding:24px 0}
 .pick-time select{font-size:20px}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import {DayAlmanac, LunarDay, MasterSungCalendar, SolarTerm} from '../docs/tyme.mjs';
-import {animals, birthdays, goodDays, hourDetails, iso, solar, taiSui, worshipYear} from '../docs/almanac-tools.mjs';
+import {DayAlmanac, HolidayCalendar, LunarDay, MasterSungCalendar, SolarTerm} from '../docs/tyme.mjs';
+import {almanacTags, animals, birthdays, coverDate, goodDays, hourDetails, iso, solar, taiSui, worshipYear} from '../docs/almanac-tools.mjs';
 import {regionalYear, chinaExtras} from '../docs/ics-events.mjs';
 import {readFileSync} from 'node:fs';
 import {parseSung, renderSnapshot} from '../scripts/mastersung.mjs';
@@ -8,6 +8,24 @@ import {inspectSung} from '../scripts/verify-mastersung.mjs';
 import {solarTermSigns, termIcon, zodiacIcon, zodiacSigns} from '../docs/almanac-art.mjs';
 
 describe('Wiki 通胜与民俗', () => {
+  it('uses the selected regional calendar and merges same-name festival and holiday tags', () => {
+    const yearStart = DayAlmanac.fromYmd(2027, 1, 1);
+    const tags = region => almanacTags(yearStart, HolidayCalendar.of(region));
+    assert.deepEqual([...tags('CN')], [['元旦', 'holiday']]);
+    assert.equal(tags('JP').get('令和9年'), 'calendar');
+    assert.equal(tags('EG').get('回历 ' + yearStart.getSolarDay().getHijriDay()), 'calendar');
+    assert.ok(!tags('US').has('令和9年'));
+    const work = almanacTags(DayAlmanac.fromYmd(2026, 2, 14), HolidayCalendar.of('CN'));
+    assert.equal(work.get('春节'), 'work');
+  });
+
+  it('includes the solar term on the cover only on its first civil day', () => {
+    const term = solar('2027-01-05');
+    assert.equal(coverDate(solar('2027-01-01')), '2027-01-01　星期五　·　丙午年十一月廿四');
+    assert.ok(coverDate(term).endsWith('　·　小寒'));
+    assert.doesNotMatch(coverDate(term.next(1)), /小寒|·\s*$/);
+  });
+
   it('matches every zodiac name to a distinct local IconPark symbol', () => {
     const svg = readFileSync(new URL('../docs/zodiac.svg', import.meta.url), 'utf8');
     const ids = [...svg.matchAll(/<symbol id="([^"]+)"/g)].map(match => match[1]);

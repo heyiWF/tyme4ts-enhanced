@@ -1,4 +1,5 @@
-import {iso, pad, solar, lunarLabel} from './almanac-tools.mjs';
+import {iso, pad, solar, lunarLabel} from './almanac-tools.mjs?v=quick-glass-2';
+import {mountYearReel} from './year-reel.mjs';
 
 function showValue(input) {
   const wrapper = input.closest('.pick-wrap');
@@ -11,13 +12,18 @@ export function setField(input, value) {
 }
 
 // Keep the input editable by keyboard and expose its native value and validity to forms.
-export function initPickers(today, renderTime) {
+export function initPickers(today, {renderTime, renderMonthChoice} = {}) {
+  document.querySelectorAll('input[data-year]').forEach(mountYearReel);
   if (!window.HTMLDialogElement?.prototype.showModal) return;
   const dialog = document.createElement('dialog');
   dialog.className = 'picker';
   dialog.setAttribute('aria-label','日期与时间选择');
   document.body.append(dialog);
-  let input;
+  let input, disposePicker;
+  const clearPicker = () => {
+    disposePicker?.();
+    disposePicker = undefined;
+  };
   const icon = d => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
   const close = () => dialog.close();
   const commit = value => {
@@ -28,14 +34,19 @@ export function initPickers(today, renderTime) {
     for (const name of ['input','change']) input.dispatchEvent(new Event(name,{bubbles:true}));
   };
   dialog.addEventListener('click', e => { if (e.target === dialog) close(); });
+  dialog.addEventListener('close', async () => {
+    // Keep the rendered month or time controls in place through the exit transition.
+    if (dialog.open) return;
+    const dispose = disposePicker;
+    const animations = dialog.getAnimations?.() ?? [];
+    await Promise.allSettled(animations.map(animation => animation.finished));
+    if (!dialog.open && dispose === disposePicker) clearPicker();
+  });
   function timePicker() {
     const title = (input.id.endsWith('start') ? '上班时间' : '下班时间') + ' · 北京时间';
     const value = input.value || '00:00';
     const dispose = renderTime?.(dialog, {title, value, cancel: close, commit});
-    if (dispose) {
-      dialog.addEventListener('close', dispose, {once:true});
-      return;
-    }
+    if (dispose) return dispose;
     const [h,m] = value.split(':');
     const list = (n,val) => Array.from({length:n},(_,i)=>`<option ${pad(i)===val?'selected':''}>${pad(i)}</option>`).join('');
     dialog.innerHTML = `<div><h3>${title}</h3><div class="pick-time">
@@ -49,16 +60,18 @@ export function initPickers(today, renderTime) {
     const min = input.min || '1000-01-01', max = input.max || '9998-12-31';
     const start = input.value && input.value >= min && input.value <= max ? input.value : today();
     let [year,month] = start.split('-').map(Number);
-    dialog.innerHTML = `<div><div class="pick-head"><button aria-label="上个月">‹</button>
+    dialog.innerHTML = `<div><div class="pick-head"><button class="step-arrow" aria-label="上个月">${icon('m15 6-6 6 6 6')}</button>
       <input type="number" aria-label="选择年份" min="${min.slice(0,4)}" max="${max.slice(0,4)}">
-      <select aria-label="选择月份">${Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1} 月</option>`).join('')}</select>
-      <button aria-label="下个月">›</button></div><div class="picker-grid"></div>
+      <div class="glass-choice picker-month"><select aria-label="选择月份">${Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1} 月</option>`).join('')}</select></div>
+      <button class="step-arrow" aria-label="下个月">${icon('m9 6 6 6-6 6')}</button></div><div class="picker-grid"></div>
       <div class="pick-actions"><button>取消</button><button class="solid">今天</button></div></div>`;
     const [prev,next,cancel,now] = dialog.querySelectorAll('button');
     const y = dialog.querySelector('input'), m = dialog.querySelector('select'), grid = dialog.querySelector('.picker-grid');
+    let monthChoice;
     function draw() {
       y.value = year;
       m.value = month;
+      monthChoice?.update();
       const prefix = year + '-' + pad(month);
       prev.disabled = prefix <= min.slice(0,7);
       next.disabled = prefix >= max.slice(0,7);
@@ -89,6 +102,9 @@ export function initPickers(today, renderTime) {
       if (date) commit(date);
     };
     draw();
+    mountYearReel(y);
+    monthChoice = renderMonthChoice?.(m);
+    return monthChoice?.dispose;
   }
 
   for (const field of document.querySelectorAll('input[type=date],input[type=time]')) {
@@ -112,9 +128,11 @@ export function initPickers(today, renderTime) {
     });
     button.onclick = e => {
       e.preventDefault();
-      if (field.disabled) return;
+      if (field.disabled || dialog.open) return;
+      clearPicker();
       input = field;
-      if (date) datePicker(); else timePicker();
+      dialog.classList.toggle('picker-date', date);
+      disposePicker = date ? datePicker() : timePicker();
       dialog.showModal();
       dialog.querySelector('[aria-current=date]')?.focus();
     };
