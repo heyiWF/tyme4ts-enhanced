@@ -35,8 +35,18 @@ class DeityFestivalTest {
     }
 
     @test
+    regionalBirthday(): void {
+        equal(DayAlmanac.fromYmd(2027, 1, 4).getDeityFestival()?.getName(), '普庵祖师诞');
+        equal(DayAlmanac.fromYmd(2027, 12, 24).getDeityFestival()?.getName(), '普庵祖师诞');
+        equal(DeityFestival.fromLunarMonthDay(7, 21)?.getName(), '普庵祖师等圣诞');
+        equal(DeityFestival.fromLunarMonthDay(11, 27)?.getSource(), 'regional-deity');
+        equal(DeityFestival.fromLunarMonthDay(7, 21)?.getSource(), 'yuxiaji');
+    }
+
+    @test
     test3(): void {
-        // 闰月不过节
+        // 闰月按同名月查询，六月初一无条目，初四有。
+        equal(DeityFestival.fromLunarDay(LunarDay.fromYmd(2025, -6, 4))?.getName(), '南瞻部洲转大法轮（法会日）');
         equal(DeityFestival.fromLunarDay(LunarDay.fromYmd(2025, -6, 1)), null);
         equal((DeityFestival.fromLunarMonthDay(6, 4) as DeityFestival).getName(), '南瞻部洲转大法轮（法会日）');
     }

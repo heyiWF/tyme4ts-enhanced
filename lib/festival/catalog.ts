@@ -100,7 +100,7 @@ export class Festivals extends AbstractCulture {
                 for (let j: number = 0; j < parts.length; j++) {
                     if (parts[j]) {
                         const canon: string = Festivals.ALIAS[parts[j]] || parts[j];
-                        raw.push(new FestivalEntry(canon, FestivalCategory.RELIGIOUS, 'yuxiaji'));
+                        raw.push(new FestivalEntry(canon, FestivalCategory.RELIGIOUS, deity.getSource()));
                     }
                 }
             }

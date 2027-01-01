@@ -3,6 +3,7 @@ import {LunarDay, MonthGeneral, SixtyCycleDay, SixtyCycleHour, SolarDay, SolarTe
 import {DeityFestival, FolkFestival} from '../festival/lunar';
 import {Festivals} from '../festival/catalog';
 import {Clash, DailyNumbers, DutyAdvice, HourFortune, LifeRelation, NineStarChart, WuHouDay, ZodiacFortune, ZodiacNumbers} from './extra';
+import {AlmanacHourFortune, HourBoundary, HourFortuneMethod} from './hour-fortune';
 import {DreamOracle, FengShuiTip} from '../text/folk';
 import {MasterSungCalendar, readTungShing, TungShingReading, TungShingSource} from './tung-shing';
 
@@ -254,16 +255,13 @@ export class DayAlmanac {
         return this.getLunarDay().getLunarMonth().getDayCount() === 30 ? '大' : '小';
     }
 
-    /**
-     * 十二时辰吉凶
-     */
-    getHourFortunes(): HourFortune[] {
-        const hours: SixtyCycleHour[] = this.getHours();
-        const l: HourFortune[] = [];
-        for (let i: number = 0; i < hours.length; i++) {
-            l.push(HourFortune.fromSixtyCycleHour(hours[i]));
-        }
-        return l;
+    /** 默认黄黑道法。另可按《风生水起》或宋韶光实录归纳的候选表推演，不改动实录。 */
+    getHourFortunes(method?: 'tyme'): HourFortune[];
+    getHourFortunes(method: Exclude<HourFortuneMethod, 'tyme'>, boundary?: HourBoundary): AlmanacHourFortune[];
+    getHourFortunes(method: HourFortuneMethod): HourFortune[];
+    getHourFortunes(method: HourFortuneMethod = 'tyme', boundary?: HourBoundary): HourFortune[] {
+        return method === 'tyme' ? this.getHours().map(h => HourFortune.fromSixtyCycleHour(h))
+            : AlmanacHourFortune.fromDay(this.getSixtyCycleDay(), method, boundary);
     }
 
     /**

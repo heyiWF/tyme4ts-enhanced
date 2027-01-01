@@ -33,7 +33,7 @@ export function festivalRegions(name: string, source: string, note: string): str
         if (note.includes('什叶派')) return ['IR'];
         return note.includes('逊尼派') ? islamicCalendar.filter(r => r !== 'IR') : islamicCalendar.slice();
     }
-    if (source === 'foto' || source === 'taoist' || source === 'yuxiaji') {
+    if (source === 'foto' || source === 'taoist' || source === 'yuxiaji' || source === 'regional-deity') {
         return chineseCalendar.slice();
     }
     // The remaining built-in sources are the Chinese almanac and mainland

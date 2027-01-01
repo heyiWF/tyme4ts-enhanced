@@ -14,7 +14,7 @@
 
 零运行时依赖，提供 CJS、ESM 与 TypeScript 声明，适合日历应用、节日聚合、通胜展示和跨语言移植。
 
-[在线 Wiki](https://heyiWF.github.io/tyme4ts-enhanced/) · [更多与友情链接](https://heyiWF.github.io/tyme4ts-enhanced/#tab-about) · [开发文档与 139 个字段用法示例](https://heyiWF.github.io/tyme4ts-enhanced/#tab-fields) · [官方资料与接入状态](./docs/SOURCES.md) · [逐项核验报告](./docs/DATA-REVIEW.md) · [历史审查报告](./docs/AUDIT.md) · [移植指南](./docs/PORTING.md) · [变更记录](./CHANGELOG.md)
+[在线 Wiki](https://heyiWF.github.io/tyme4ts-enhanced/) · [更多与友情链接](https://heyiWF.github.io/tyme4ts-enhanced/#tab-about) · [开发文档与 141 个字段用法示例](https://heyiWF.github.io/tyme4ts-enhanced/#tab-fields) · [官方资料与接入状态](./docs/SOURCES.md) · [逐项核验报告](./docs/DATA-REVIEW.md) · [历史审查报告](./docs/AUDIT.md) · [移植指南](./docs/PORTING.md) · [变更记录](./CHANGELOG.md)
 
 当前仓库版本 **1.16.0**。节假日规则接口支持 78 个地区代码。仓库有 170 份年度或州级数据文件，其中 18 个地区代码有已核验数据，共 **151 份年度表、2,495 条日期记录**。另有 19 份待核验文件，可由调用方手动导入。日本、台湾机关办公日历、香港天文台对照、美国 OPM、全国科普月和全民阅读活动周均已接入。
 
@@ -128,6 +128,8 @@ DayAlmanac.fromYmd(2025, 9, 23).getFestivalNames(true); // 含「犹太新年第
 | 吉星（吉神宜趋） | `getGods()` | 王日、五富、普护、五合… |
 | 今日八字 | `getHours()[0].getEightChar()` | 乙巳 己卯 壬寅 庚子 |
 | 时辰吉凶 | `getHourFortunes()` | 十二时辰 + 黄道黑道 + 贵/禄/合 |
+| 纸历推演 | `getHourFortunes('fengshui')` | 用正午的年、月柱，返回吉 / 中 / 凶和 `getConflicts()` |
+| 吉时推演 | `getHourFortunes('mastersung-estimate')` | 按宋韶光实录归纳，交节日兼查首时和当日年、月柱 |
 | 日禄、择日须知 | `getLifeRelation(出生年)` | 癸命劫财，互禄，六合 |
 | 胎神 | `getFetusDay()` | 仓库炉 房内南 |
 | 吉祥方位 | `getJoyDirection()`、`getWealthDirection()`、`getFortuneDirection()`、`getYangDirection()`、`getYinDirection()` | 喜神正南 · 财神正南 · 福神东南 |
@@ -142,6 +144,23 @@ DayAlmanac.fromYmd(2025, 9, 23).getFestivalNames(true); // 含「犹太新年第
 | 生肖运程 | `getZodiacFortunes()` | 十二生肖流月判词 |
 | 九宫飞星 | `getDayNineStarChart()` | 3×3 洛书盘 |
 | 潮汐 | — | 需测站调和常数，不在本库范围 |
+
+### 十二时辰的独立推演
+
+```ts
+import {DayAlmanac} from 'tyme4ts-enhanced';
+
+const d = DayAlmanac.fromYmd(2027, 1, 5);
+const hours = d.getHourFortunes('fengshui');
+hours.map(h => h.getName()).join(''); // 凶吉凶中吉吉凶吉吉吉中中
+hours[6].getConflicts(); // ['月破']
+d.getHourFortunes('mastersung-estimate').filter(h => h.getGrade() === 0);
+d.getTungShing('mastersung')?.luckyHours; // 仍按逐日实录
+```
+
+时辰从前一日 23 时起。两种推演都依六十日候选表，遇岁破、月破、日破或五不遇时判凶，余时按是否入选判吉或中。`getLuck()` 仍表示黄黑道。第二参数可选 `noon`（正午）、`start-hour`（首时）、`solar-day`（当日）或 `both-months`（首时兼当日）。默认的 `getHourFortunes()` 及通胜各版本不变。
+
+《风生水起》2027 年正月初一未印时辰表，余下 364 张表的 4,368 格中有 4,359 格与推演一致。7 月 29 日、8 月 21 日和 10 月 19 日有差异。宋韶光实录只列吉时，推演中的中、凶为本库分类。两种推演均可跨年使用，其他年份的纸历未逐页核验。详见[移植指南](docs/PORTING.md#通胜时辰推演)。
 
 ---
 
@@ -413,7 +432,7 @@ f.getEntries().map((e) => [Festivals.getCategoryName(e.getCategory()), e.getName
 Festivals.getSourceEntries(f.getSolarDay(), true).map(e => [e.getName(), e.getRegions()]);
 
 Festivals.getStat();
-// {anniversary:141, folk:29, buddhist:219, buddhistOther:30, guanyin:22, yangGong:13, taoist:96, deity:125}
+// {anniversary:141, folk:29, buddhist:219, buddhistOther:30, guanyin:22, yangGong:13, taoist:96, deity:126}
 ```
 
 | 来源 | 类 | 规模 | 说明 |
@@ -422,7 +441,7 @@ Festivals.getStat();
 | 农历民俗 | `FolkFestival` | 29 键 | 含寒食、春社秋社、中国农民丰收节 |
 | 佛历 | `BuddhistFestival` | 219 键 / 358 条 + 30 纪念日 | 因果犯忌带宜忌原文，另有观音斋 22 日、杨公忌 13 日、十斋/六斋/朔望判定 |
 | 道历 | `TaoistFestival` | 96 键 / 119 条 | 诸神圣诞带斋日备注，另有三元、五腊、八节、八会、戊日判定 |
-| 神诞 | `DeityFestival` | 125 键 | 《玉匣记》三元五腊圣诞 |
+| 神诞 | `DeityFestival` | 126 键 | 《玉匣记》125 键，另收[地方神诞表](https://www.newrank.org/?p=18426)十一月廿七普庵祖师诞。七月廿一条保留，可用 `getSource()` 区分来源 |
 | 希伯来 | `HebrewFestival` | 14 个节日及纪念日 | 10 个固定月日节日、普珥节，以及独立日、阵亡将士纪念日、大屠杀纪念日 |
 | 印度 | `IndianFestival` | 2024–2027 年逐日表 | 日期取自 timeanddate 的印度节假日表 |
 | 伊斯兰 | `IslamicFestival` | 17 条规则 | 开斋、古尔邦、阿舒拉、塔苏阿、圣纪（逊尼 12 日 / 什叶 17 日）、登霄、白拉特、盖德尔等 |

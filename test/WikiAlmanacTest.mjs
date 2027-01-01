@@ -102,6 +102,18 @@ describe('Wiki 通胜与民俗', () => {
     assert.ok(rows.every(r=>r.regions.join()==='HK' && iso(solar(r.date).next(1))===r.end));
     assert.ok(rows.some(r=>r.date==='2025-07-25'));
   });
+  it('allows independent estimates outside the selected edition and tracks regional birthdays', () => {
+    const a = DayAlmanac.fromYmd(2027,1,5);
+    const rows = hourDetails(a,null,'fengshui');
+    assert.equal(rows.map(h=>h.grade).join(''),'凶吉凶中吉吉凶吉吉吉中中');
+    assert.ok(rows[6].marks.includes('月破'));
+    assert.ok(!rows[7].marks.includes('月破'));
+    assert.ok(hourDetails(a,null,'mastersung-estimate')[7].marks.includes('月破'));
+    assert.ok(hourDetails(a,null).every(h=>h.grade==='—'));
+    assert.ok(worshipYear(2027).festivals.some(f=>f.date==='2027-12-24' && f.source==='regional-deity'));
+    assert.ok(regionalYear(['HK'],2027).some(r=>r.date==='2027-01-04' && r.types.includes('deity')
+      && r.name==='普庵祖师诞'));
+  });
   it('ties the hourly list and daily export to the selected engine', () => {
     const a = DayAlmanac.fromYmd(2026,12,12);
     for(const method of ['tyme','cnlunar','folk','weighted']) {

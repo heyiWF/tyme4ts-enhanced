@@ -448,6 +448,22 @@
     "parameters": "使用示例中构造的日期对象；本查询无需额外输入。"
   },
   {
+    "id": "api-140",
+    "group": "择日",
+    "title": "风生水起时辰",
+    "expression": "a.getHourFortunes('fengshui').map(h => [h.getHour().getSixtyCycle().getName(), h.getName(), h.getConflicts()])",
+    "description": "按纸历归纳三级吉凶，列出岁破、月破、日破及五不遇时。个别印本结果会有差异。",
+    "parameters": "第二参数可选 noon（默认）、start-hour、solar-day 或 both-months，用于指定交节口径。"
+  },
+  {
+    "id": "api-141",
+    "group": "择日",
+    "title": "宋韶光吉时推演",
+    "expression": "a.getHourFortunes('mastersung-estimate').filter(h => h.getGrade() === 0).map(h => h.getHour().getSixtyCycle().getEarthBranch().getName())",
+    "description": "只推演吉时集合。查实录请使用 a.getTungShing('mastersung')?.luckyHours。",
+    "parameters": "第二参数为交节口径，默认 both-months，首时与当日的年、月冲均排除。"
+  },
+  {
     "id": "api-057",
     "group": "择日",
     "title": "九星",

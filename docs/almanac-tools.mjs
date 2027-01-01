@@ -91,21 +91,24 @@ export function goodDays({from, to, actions, excluded = [], weekends = false}, s
   return {rows, missing, counts};
 }
 
-export function hourDetails(a, reading) {
+export function hourDetails(a, reading, policy = 'edition') {
   const sc = a.getSixtyCycleDay(), cycle = sc.getSixtyCycle(), branch = cycle.getEarthBranch();
-  return a.getHourFortunes().map((h,i) => {
+  const estimated = policy !== 'edition';
+  const hours = estimated ? a.getHourFortunes(policy) : a.getHourFortunes();
+  return hours.map((h,i) => {
     const hour = h.getHour().getSixtyCycle(), stem = hour.getHeavenStem(), b = hour.getEarthBranch();
     const clash = Clash.fromSixtyCycle(hour), name = b.getName();
     const marks = [
       h.isNoble() && '天乙贵人', h.isProsperity() && '日禄', h.isCombine() && '六合',
-      b.equals(branch) && '日建', b.equals(branch.getOpposite()) && '日破',
+      b.equals(branch) && '日建', !estimated && b.equals(branch.getOpposite()) && '日破',
       b.equals(branch.getHarm()) && '日害', branch.getPunishments().some(p => p.equals(b)) && '日刑',
-      b.equals(sc.getMonth().getEarthBranch().getOpposite()) && '月破',
-      b.equals(sc.getYear().getEarthBranch().getOpposite()) && '岁破',
+      ...(estimated ? h.getConflicts() : []),
+      !estimated && b.equals(sc.getMonth().getEarthBranch().getOpposite()) && '月破',
+      !estimated && b.equals(sc.getYear().getEarthBranch().getOpposite()) && '岁破',
       a.getVoidBranches().some(p => p.equals(b)) && '旬空'
     ].filter(Boolean);
     const lucky = reading?.luckyHours.includes(name);
-    const grade = !reading ? '—' : lucky ? '吉' : reading.method === 'mastersung' ? '未列'
+    const grade = estimated ? h.getName() : !reading ? '—' : lucky ? '吉' : reading.method === 'mastersung' ? '未列'
       : reading.method === 'cnlunar' ? '凶' : h.getName();
     return {name, time:pad((i * 2 + 23) % 24) + ':00–' + pad(i * 2) + ':59', cycle:hour.getName(),
       sound:hour.getSound().getName(), clash:clash.getName() + '煞' + clash.getDirection().getName(),
@@ -155,7 +158,7 @@ export function worshipYear(year, includeLeap = true) {
     for (const lunar of days) {
       const deity = DeityFestival.fromLunarDay(lunar);
       if (deity) for (const name of deity.getNames()) {
-        festivals.push({date:iso(lunar.getSolarDay()), lunar:lunarLabel(lunar), name});
+        festivals.push({date:iso(lunar.getSolarDay()), lunar:lunarLabel(lunar), name, source:deity.getSource()});
       }
     }
   }

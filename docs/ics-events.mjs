@@ -10,7 +10,7 @@ export const eventTypes = {
 };
 export const sourceLabels = {
   notice: '公告数据', rule: '地区规则', tyme: 'tyme 节日表', folk: '民俗节日表', '6tail': '6tail 纪念日表',
-  official: '官方纪念日与活动', foto: '佛历表', taoist: '道历表', yuxiaji: '玉匣记', foreign: '外历节日表',
+  official: '官方纪念日与活动', foto: '佛历表', taoist: '道历表', yuxiaji: '玉匣记', 'regional-deity': '地方神诞表', foreign: '外历节日表',
   cn: '中国日历',
 };
 export const exportRegions = [...HolidayCalendar.getRegions(), 'IL'];
@@ -21,7 +21,7 @@ export function importDataset(code, dataset) {
   if (code === 'CN') chinaPeriodCache.clear();
   for (const day of dataset.days || []) importedNotices.set(code + '|' + day.date, {dataset, day});
 }
-const calendarSources = {foto: 'foto', taoist: 'taoist', yuxiaji: 'deity', islamic: 'islamic', hebrew: 'hebrew', timeanddate: 'indian'};
+const calendarSources = {foto: 'foto', taoist: 'taoist', yuxiaji: 'deity', 'regional-deity': 'deity', islamic: 'islamic', hebrew: 'hebrew', timeanddate: 'indian'};
 const iso = day => [day.getYear(), day.getMonth(), day.getDay()].map(n => String(n).padStart(2, '0')).join('-');
 const WEEK = ['日', '一', '二', '三', '四', '五', '六'];
 

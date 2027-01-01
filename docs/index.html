@@ -398,6 +398,14 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--ink-3);f
         <div class="stack c7">
           <div class="card tone-indigo">
             <h3>十二时辰吉凶 <em id="hours-method"></em></h3>
+            <div class="tool-row"><div class="glass-choice">
+              <label for="hour-policy">时辰算法</label>
+              <select id="hour-policy">
+                <option value="edition">跟随通胜版本</option>
+                <option value="fengshui">风生水起 · 三级推演</option>
+                <option value="mastersung-estimate">宋韶光 · 吉时推演</option>
+              </select>
+            </div></div>
             <div class="hours" id="hours"></div>
             <div class="note" id="hours-note"></div>
           </div>
@@ -671,7 +679,7 @@ const ics = c.toIcs(2025);</code></pre>
         <label><input id="worship-leap" type="checkbox" checked> 包含闰月</label>
         <div class="glass-choice"><label for="worship-type">导出内容</label><select id="worship-type"><option value="both">神诞与初一十五</option><option value="deity">只含神诞</option><option value="worship">只含初一十五</option></select></div>
         <button id="save-worship" class="solid">导出 ICS</button></div>
-      <p class="note">神诞沿用项目《玉匣记》条目，闰月按同名月。初二、十六为民间做牙日，仅供查阅。全年按农历正月至岁末排列，可能跨公历年。按公历年导出可用“导出”页。</p>
+      <p class="note">神诞包含《玉匣记》条目及地方异日（十一月廿七普庵祖师诞），闰月按同名月。初二、十六为民间做牙日，仅供查阅。全年按农历正月至岁末排列，可能跨公历年。按公历年导出可用“导出”页。</p>
       <div id="worship-table" class="scroll-table"></div>
       <div class="tool-row"><label>查找神诞<input id="deity-query" type="search" placeholder="如 观音"></label><span id="deity-count" role="status"></span></div>
       <div id="deity-table" class="scroll-table"></div>
@@ -844,7 +852,7 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
       <tr><td>宜忌与神煞</td><td>Tyme 周期表、<a href="https://github.com/zither/cnlunar-js">cnlunar-js 0.2.0</a> 协纪规则</td><td><a href="./LICENSE.txt">MIT 许可与署名</a></td></tr>
       <tr><td>民间建除、港式加权</td><td>本站根据传统通书规则独立实现，分值和阈值见黄历说明</td><td>项目推算</td></tr>
       <tr><td>宋韶光逐日通胜</td><td><a href="https://www.mastersung.com/almanac/">宋韶光官网</a>，按日收录，<a href="./mastersung.json" download>下载内置 JSON</a></td><td>原始资料权利归来源方</td></tr>
-      <tr><td>神明诞辰</td><td>《玉匣记》三元五腊圣诞；维基文库本，经 nihaixia-app 整理</td><td>公有领域 / Apache-2.0</td></tr>
+      <tr><td>神明诞辰</td><td>《玉匣记》三元五腊圣诞（nihaixia-app 整理）及<a href="https://www.newrank.org/?p=18426">地方神诞表</a>所记普庵祖师诞</td><td>公有领域 / Apache-2.0</td></tr>
       <tr><td>周公解梦</td><td>维基文库《周公解夢》</td><td>公有领域</td></tr>
       <tr><td>民俗节日、小众节令</td><td>通行历书；条目对照 6tail/lunar-typescript 整理</td><td>MIT / 传统文本</td></tr>
       <tr><td>诸葛武侯择日</td><td>《玉匣记》「选择逐年出行图」，与港台通胜一致</td><td>传统文本</td></tr>
@@ -965,11 +973,11 @@ console.log(FestivalOrdinals.get('世界防治结核病日', SolarDay.fromYmd(20
 <footer><div class="wrap"><span id="ver"></span> · MIT License · 历法基础来自 6tail/tyme4ts · 全部计算在浏览器本地完成 · <a href="./glass-licenses.txt">界面开源许可</a></div></footer>
 
 <script type="module">
-import {initTools} from './tung-shing.mjs?v=year-reel';
-import {almanacTags, coverDate} from './almanac-tools.mjs?v=quick-glass-2';
+import {initTools} from './tung-shing.mjs?v=hour-policy';
+import {almanacTags, coverDate} from './almanac-tools.mjs?v=hour-policy';
 import {zodiacIcon} from './almanac-art.mjs';
 import {setField} from './pickers.mjs?v=year-reel';
-import {eventTypes, sourceLabels, exportRegions, importDataset, regionalYear, selectEvents, chinaExtras, chinaTypes, chinaPresetLabels, chinaWorkTiming} from './ics-events.mjs';
+import {eventTypes, sourceLabels, exportRegions, importDataset, regionalYear, selectEvents, chinaExtras, chinaTypes, chinaPresetLabels, chinaWorkTiming} from './ics-events.mjs?v=regional-deity';
 import {DATASETS, VERSION, SOURCES} from './holidays-data.js';
 import {API_FIELDS} from './api-reference.js';
 if (location.hash.startsWith('#api-')) history.scrollRestoration = 'manual';
@@ -1325,7 +1333,7 @@ const HELP = {
   '九星': ['日家九星', '洛书九星按日飞布，一白至九紫。', '紫白飞星'],
   '九宫飞星': ['九宫飞星', '九星入中宫后按洛书顺逆飞布八宫。', '紫白飞星'],
   '方位五神': ['五神方位', '喜神、财神、福神、阳贵、阴贵五个方位。', '通行通书方位表'],
-  '神明诞辰': ['神明诞辰', '《玉匣记》所载三元五腊与十殿阎君圣诞。', '《玉匣记》'],
+  '神明诞辰': ['神明诞辰', '含三元五腊、十殿阎君圣诞和地方异日。', '《玉匣记》、地方神诞表'],
   '民俗节日': ['民俗节日', '接神日、人日、天穿节、寒食、春社秋社等。', '通行历书'],
   '节日合集': ['节日聚合', '法定、传统、民俗、纪念、国际、宗教、节气、外历八类合并去重。', '本项目 Festivals'],
   '诸葛武侯': ['诸葛武侯择日', '按孟仲季月与日序循环，青龙头上吉、白虎头上凶。', '传统通书「武侯出行图」'],

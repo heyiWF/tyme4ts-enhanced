@@ -1,6 +1,6 @@
 import {DayAlmanac, LunarYear, LunarDay, MasterSungCalendar, HolidayCalendar} from './tyme.mjs';
 import {versions, animals, pad, iso, solar, week, activities, matchActivity, goodDays, hourDetails,
-  birthdays, taiSui, worshipYear, lunarLabel} from './almanac-tools.mjs?v=quick-glass-2';
+  birthdays, taiSui, worshipYear, lunarLabel} from './almanac-tools.mjs?v=hour-policy';
 import {mansionIcon, radar, termIcon, zodiacIcon} from './almanac-art.mjs';
 import {initPickers, setField} from './pickers.mjs?v=year-reel';
 
@@ -63,6 +63,13 @@ export function initTools({$, esc, todayStr, selected, regionName, renderMonth, 
     if (Object.hasOwn(versions, saved)) select.value = saved;
     select.onchange = () => chooseVersion(select.value);
   }
+  const hourPolicy = $('hour-policy');
+  const savedHours = restore('hour-policy');
+  if ([...hourPolicy.options].some(o => o.value === savedHours)) hourPolicy.value = savedHours;
+  hourPolicy.onchange = () => {
+    store('hour-policy', hourPolicy.value);
+    render();
+  };
   function chooseVersion(value) {
     $('edition').value = $('ics-edition').value = value;
     store('edition',value);
@@ -137,8 +144,9 @@ export function initTools({$, esc, todayStr, selected, regionName, renderMonth, 
     const labels = {wealth:'财神', joy:'喜神', fortune:'福神', noble:'贵神', yang:'阳贵', yin:'阴贵'};
     $('pos').innerHTML = dirs ? Object.entries(labels).filter(([key]) => key in dirs).map(([key,name]) =>
       `<div><span>${name}</span><b>${esc(dirs[key] || '未列')}</b></div>`).join('') : '无记录';
-    $('hours-method').textContent = edition === 'mastersung' ? '官网吉时' : edition === 'cnlunar' ? '协纪时表' : '黄道兼吉神';
-    const rows = hourDetails(a,reading);
+    const policy = hourPolicy.value, estimated = policy !== 'edition';
+    $('hours-method').textContent = estimated ? '独立推演' : edition === 'mastersung' ? '官网吉时' : edition === 'cnlunar' ? '协纪时表' : '黄道兼吉神';
+    const rows = hourDetails(a,reading,policy);
     $('hours').innerHTML = rows.map(h => `<div class="hour ${h.grade === '吉' ? 'j' : h.grade === '凶' ? 'x' : ''}">
       <div class="n">${h.name}</div><div class="g">${h.grade}</div><div class="m">${h.time.slice(0,2)}时</div></div>`).join('');
     const stretches = [];
@@ -149,8 +157,10 @@ export function initTools({$, esc, todayStr, selected, regionName, renderMonth, 
       if (last && parseInt(last.until) + 1 === parseInt(from)) last.until = until;
       else stretches.push({from,until});
     }
-    $('hours-note').textContent = reading ? '吉时段　' + (stretches.map(t => (t.from==='23:00'?'前日 ':'') + t.from+'–'+t.until).join('　') || '未列')
-      + (edition==='mastersung' ? '。未列时辰不判凶。' : edition==='cnlunar' ? '。按日干支查时辰表。' : '。黄道兼贵、禄、合为吉，其余黄道为中，黑道为凶。') : '当日未收录';
+    const estimateNote = policy === 'fengshui' ? '按正午定年月柱。2027 年纸历有三天与推演不同。'
+      : '交节日兼查首时和当日年月柱，吉时由实录归纳，中、凶为推演分类。';
+    $('hours-note').textContent = reading || estimated ? '吉时段　' + (stretches.map(t => (t.from==='23:00'?'前日 ':'') + t.from+'–'+t.until).join('　') || '未列')
+      + (estimated ? '。' + estimateNote + '只影响此处与逐时明细。' : edition==='mastersung' ? '。未列时辰不判凶。' : edition==='cnlunar' ? '。按日干支查时辰表。' : '。黄道兼贵、禄、合为吉，其余黄道为中，黑道为凶。') : '当日未收录';
     $('hour-detail').innerHTML = table(['时辰','北京时间','干支','纳音','冲煞','值神','神煞','吉凶','喜神','福神','财神'],
       rows.map(h => [h.name+'时',h.time,h.cycle,h.sound,h.clash,h.god,h.marks.join(' · ')||'—',tag(h.grade,h.grade==='吉'?'jade':h.grade==='凶'?'red':'gold'),h.joy,h.fortune,h.wealth]));
     renderCheck();
@@ -534,7 +544,7 @@ export function initTools({$, esc, todayStr, selected, regionName, renderMonth, 
   $('worship-year').onchange = $('worship-leap').onchange = showWorship;
   $('deity-query').oninput = $('worship-type').onchange = filterDeities;
   $('save-worship').onclick = () => {
-    const type = $('worship-type').value, rows = type === 'worship' ? [] : filtered.map(r=>({...r,note:'农历'+r.lunar+' · 玉匣记'}));
+    const type = $('worship-type').value, rows = type === 'worship' ? [] : filtered.map(r=>({...r,note:'农历'+r.lunar+' · '+(r.source==='regional-deity'?'地方神诞表':'玉匣记')}));
     if (type !== 'deity') for (const m of worship.months) {
       rows.push({date:m.dates[0],name:'农历'+m.name+'初一'},{date:m.dates[2],name:'农历'+m.name+'十五'});
     }

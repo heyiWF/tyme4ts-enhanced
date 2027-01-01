@@ -168,22 +168,29 @@ export class FolkFestival extends AbstractCulture {
  * 神明诞辰
  *
  * 数据为《玉匣记》所载「三元五腊圣诞」与「十殿阎君圣诞」中固定于农历月日的条目，
- * 转录自 nihaixia-app（Apache-2.0）整理的维基文库本，闰月不过节。
+ * 转录自 nihaixia-app（Apache-2.0）整理的维基文库本，另收有注明来源的地方异日。闰月按同名月查询。
  */
 export class DeityFestival extends AbstractCulture {
     protected month: number;
     protected day: number;
     protected names: string[];
 
-    protected constructor(month: number, day: number, names: string[]) {
+    protected constructor(month: number, day: number, names: string[],
+                          private readonly source: 'yuxiaji' | 'regional-deity' = 'yuxiaji') {
         super();
         this.month = month;
         this.day = day;
         this.names = names;
     }
 
+    getSource(): 'yuxiaji' | 'regional-deity' {
+        return this.source;
+    }
+
     static fromLunarMonthDay(month: number, day: number): DeityFestival | null {
         const key: string = (month < 10 ? '0' : '') + month + (day < 10 ? '0' : '') + day;
+        const regional = DeityFestival.REGIONAL[key];
+        if (regional) return new DeityFestival(month, day, regional, 'regional-deity');
         const names: string[] | undefined = DeityFestival.DATA[key];
         return names ? new DeityFestival(month, day, names) : null;
     }
@@ -216,8 +223,13 @@ export class DeityFestival extends AbstractCulture {
      * 月日键数，用于完整性校验
      */
     static getSize(): number {
-        return Object.keys(DeityFestival.DATA).length;
+        return Object.keys(DeityFestival.DATA).length + Object.keys(DeityFestival.REGIONAL).length;
     }
+
+    // 只收《玉匣记》未载的月日。2027 年《风生水起》1 月 4 日、12 月 24 日及 https://www.newrank.org/?p=18426
+    private static readonly REGIONAL: Record<string, string[]> = {
+        '1127': ['普庵祖师诞'],
+    };
 
     protected static DATA: { [key: string]: string[] } = {
         '0101': ['天腊之辰·弥勒佛圣诞'],

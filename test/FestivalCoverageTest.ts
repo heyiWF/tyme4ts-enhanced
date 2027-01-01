@@ -41,7 +41,7 @@ class FestivalCoverageTest {
         equal(Object.keys(TAOIST).length, 96);
         equal(GUANYIN.length, 22);
         equal(YANG_GONG.length, 13);
-        equal(DeityFestival.getSize(), 125);
+        equal(DeityFestival.getSize(), 126);
     }
 
     @test
@@ -56,7 +56,7 @@ class FestivalCoverageTest {
         equal(TaoistFestival.getSize(), 96);
         const stat: { [key: string]: number } = Festivals.getStat();
         equal(stat['anniversary'], 141);
-        equal(stat['deity'], 125);
+        equal(stat['deity'], 126);
     }
 
     @test

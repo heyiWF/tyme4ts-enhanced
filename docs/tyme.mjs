@@ -17875,7 +17875,7 @@ function festivalRegions(name, source, note) {
     if (note.includes("\u4EC0\u53F6\u6D3E")) return ["IR"];
     return note.includes("\u900A\u5C3C\u6D3E") ? islamicCalendar.filter((r) => r !== "IR") : islamicCalendar.slice();
   }
-  if (source === "foto" || source === "taoist" || source === "yuxiaji") {
+  if (source === "foto" || source === "taoist" || source === "yuxiaji" || source === "regional-deity") {
     return chineseCalendar.slice();
   }
   if (!["tyme", "folk", "6tail"].includes(source)) return [];
@@ -19157,17 +19157,23 @@ class FolkFestival extends AbstractCulture {
   }
 }
 class DeityFestival extends AbstractCulture {
-  month;
-  day;
-  names;
-  constructor(month, day, names) {
+  constructor(month, day, names, source = "yuxiaji") {
     super();
+    this.source = source;
     this.month = month;
     this.day = day;
     this.names = names;
   }
+  month;
+  day;
+  names;
+  getSource() {
+    return this.source;
+  }
   static fromLunarMonthDay(month, day) {
     const key = (month < 10 ? "0" : "") + month + (day < 10 ? "0" : "") + day;
+    const regional = DeityFestival.REGIONAL[key];
+    if (regional) return new DeityFestival(month, day, regional, "regional-deity");
     const names = DeityFestival.DATA[key];
     return names ? new DeityFestival(month, day, names) : null;
   }
@@ -19193,8 +19199,12 @@ class DeityFestival extends AbstractCulture {
    * 月日键数，用于完整性校验
    */
   static getSize() {
-    return Object.keys(DeityFestival.DATA).length;
+    return Object.keys(DeityFestival.DATA).length + Object.keys(DeityFestival.REGIONAL).length;
   }
+  // 只收《玉匣记》未载的月日。2027 年《风生水起》1 月 4 日、12 月 24 日及 https://www.newrank.org/?p=18426
+  static REGIONAL = {
+    "1127": ["\u666E\u5EB5\u7956\u5E08\u8BDE"]
+  };
   static DATA = {
     "0101": ["\u5929\u814A\u4E4B\u8FB0\xB7\u5F25\u52D2\u4F5B\u5723\u8BDE"],
     "0103": ["\u5B59\u771F\u4EBA\u3001\u90DD\u771F\u4EBA\u5723\u8BDE"],
@@ -19593,7 +19603,7 @@ class Festivals extends AbstractCulture {
         for (let j = 0; j < parts.length; j++) {
           if (parts[j]) {
             const canon = Festivals.ALIAS[parts[j]] || parts[j];
-            raw.push(new FestivalEntry(canon, FestivalCategory.RELIGIOUS, "yuxiaji"));
+            raw.push(new FestivalEntry(canon, FestivalCategory.RELIGIOUS, deity.getSource()));
           }
         }
       }
@@ -20668,6 +20678,127 @@ class Era extends AbstractCulture {
    */
   static getJucheYear(solarYear) {
     return solarYear - 1911;
+  }
+}
+
+const CANDIDATES = [
+  "\u5B50\u4E11\u5BC5\u8FB0\u672A\u7533",
+  "\u5B50\u4E11\u5BC5\u536F\u7533\u9149",
+  "\u5B50\u536F\u5348\u9149",
+  "\u5BC5\u5348\u672A",
+  "\u4E11\u536F\u5DF3\u672A\u7533\u9149",
+  "\u5B50\u5BC5\u5348\u672A\u7533",
+  "\u4E11\u5BC5\u5348\u672A\u7533\u9149",
+  "\u5BC5\u536F\u5DF3\u5348\u7533",
+  "\u5B50\u4E11\u536F\u8FB0\u5DF3\u672A\u9149",
+  "\u5B50\u4E11\u5BC5\u8FB0\u5DF3\u7533",
+  "\u4E11\u5BC5\u536F\u5DF3\u672A",
+  "\u5B50\u4E11\u5BC5\u536F\u672A",
+  "\u5B50\u4E11\u5DF3\u9149\u620C\u4EA5",
+  "\u5B50\u5DF3\u5348\u9149\u4EA5",
+  "\u4E11\u536F\u8FB0\u5DF3\u5348\u672A",
+  "\u5B50\u5BC5\u536F\u5348\u672A",
+  "\u4E11\u5BC5\u8FB0\u5DF3\u5348\u672A\u4EA5",
+  "\u4E11\u5BC5\u5DF3\u5348\u672A\u620C",
+  "\u4E11\u5BC5\u536F\u5DF3\u672A\u4EA5",
+  "\u5B50\u5BC5\u536F\u5DF3\u5348\u620C",
+  "\u5B50\u4E11\u8FB0\u5DF3\u672A\u7533\u9149",
+  "\u5B50\u4E11\u5BC5\u8FB0\u7533\u9149",
+  "\u5B50\u5BC5\u536F\u5DF3\u7533\u9149\u620C\u4EA5",
+  "\u4E11\u5BC5\u5348\u672A\u9149\u620C\u4EA5",
+  "\u4E11\u536F\u8FB0\u5DF3\u7533\u9149",
+  "\u5B50\u5BC5\u536F\u5DF3\u7533\u9149",
+  "\u4E11\u5BC5\u536F\u8FB0",
+  "\u5BC5\u536F\u5DF3\u5348\u620C",
+  "\u4E11\u5BC5\u536F\u5DF3\u9149\u4EA5",
+  "\u5B50\u536F\u8FB0\u5DF3\u7533\u620C",
+  "\u4E11\u5BC5\u672A\u9149",
+  "\u5B50\u5BC5\u536F\u7533\u620C\u4EA5",
+  "\u5B50\u4E11\u5DF3\u672A\u7533\u9149\u620C\u4EA5",
+  "\u4E11\u5348\u672A\u9149\u4EA5",
+  "\u4E11\u536F\u5348\u672A\u7533",
+  "\u5B50\u5BC5\u536F\u5348\u672A\u7533",
+  "\u4E11\u672A\u7533\u9149",
+  "\u4E11\u5BC5\u536F\u5DF3\u5348\u7533\u4EA5",
+  "\u4E11\u5BC5\u536F\u672A\u620C",
+  "\u5B50\u5BC5\u536F\u620C",
+  "\u5B50\u4E11\u5BC5\u8FB0\u672A\u9149\u4EA5",
+  "\u5B50\u4E11\u7533\u9149\u620C",
+  "\u5DF3\u5348\u7533\u9149\u620C\u4EA5",
+  "\u5DF3\u5348\u672A\u9149\u4EA5",
+  "\u4E11\u8FB0\u5DF3\u672A\u7533",
+  "\u5B50\u8FB0\u5DF3\u5348\u672A\u7533",
+  "\u4E11\u5348\u672A\u7533",
+  "\u4E11\u5BC5\u536F\u5348\u672A\u620C",
+  "\u5B50\u4E11\u5BC5\u536F\u8FB0\u5DF3\u672A",
+  "\u5B50\u4E11\u8FB0\u5DF3\u7533\u9149\u620C",
+  "\u5BC5\u8FB0\u672A\u9149\u620C",
+  "\u5BC5\u536F\u672A\u7533\u620C\u4EA5",
+  "\u5DF3\u7533\u9149\u4EA5",
+  "\u4E11\u5DF3\u5348\u672A\u9149\u620C",
+  "\u536F\u5DF3\u672A\u7533\u9149",
+  "\u5BC5\u536F\u5DF3\u5348\u672A\u7533",
+  "\u4E11\u8FB0\u5DF3\u5348\u672A\u7533",
+  "\u5BC5\u8FB0\u5DF3\u5348",
+  "\u5BC5\u536F\u5DF3\u672A\u620C\u4EA5",
+  "\u5BC5\u536F\u8FB0\u5348\u620C\u4EA5"
+];
+const PAPER_ADDITIONS = {
+  3: "\u4EA5",
+  11: "\u7533",
+  26: "\u672A",
+  49: "\u536F",
+  51: "\u5B50"
+};
+function pillars(day, start, boundary) {
+  switch (boundary) {
+    case "solar-day":
+      return [day];
+    case "start-hour":
+      return [start];
+    case "both-months":
+      return [start, day];
+    case "noon": {
+      const d = day.getSolarDay();
+      return [SolarTime.fromYmdHms(d.getYear(), d.getMonth(), d.getDay(), 12, 0, 0).getSixtyCycleHour()];
+    }
+    default:
+      throw new RangeError("\u672A\u77E5\u4EA4\u8282\u53E3\u5F84 " + boundary);
+  }
+}
+class AlmanacHourFortune extends HourFortune {
+  constructor(hour, candidate, conflicts) {
+    super(hour);
+    this.candidate = candidate;
+    this.conflicts = conflicts;
+  }
+  /** 一天共用同一组年、月柱，避免在十二时辰中途换月。 */
+  static fromDay(day, method, boundary = method === "fengshui" ? "noon" : "both-months") {
+    if (method !== "fengshui" && method !== "mastersung-estimate") {
+      throw new RangeError("\u672A\u77E5\u62E9\u65F6\u65B9\u6CD5 " + method);
+    }
+    const hours = day.getHours();
+    const cycle = day.getSixtyCycle();
+    const index = cycle.getIndex();
+    const bases = pillars(day, hours[0], boundary);
+    const candidates = CANDIDATES[index] + (method === "fengshui" ? PAPER_ADDITIONS[index] || "" : "");
+    return hours.map((hour) => {
+      const h = hour.getSixtyCycle();
+      const branch = h.getEarthBranch();
+      const clashes = (pillar) => branch.equals(pillar.getEarthBranch().getOpposite());
+      const conflicts = [];
+      if (bases.some((p) => clashes(p.getYear()))) conflicts.push("\u5C81\u7834");
+      if (bases.some((p) => clashes(p.getMonth()))) conflicts.push("\u6708\u7834");
+      if (clashes(cycle)) conflicts.push("\u65E5\u7834");
+      if (h.getHeavenStem().equals(cycle.getHeavenStem().next(6))) conflicts.push("\u4E94\u4E0D\u9047\u65F6");
+      return new AlmanacHourFortune(hour, candidates.includes(branch.getName()), conflicts);
+    });
+  }
+  getConflicts() {
+    return this.conflicts.slice();
+  }
+  getGrade() {
+    return this.conflicts.length ? 2 : this.candidate ? 0 : 1;
   }
 }
 
@@ -22028,16 +22159,8 @@ class DayAlmanac {
   getLunarMonthSize() {
     return this.getLunarDay().getLunarMonth().getDayCount() === 30 ? "\u5927" : "\u5C0F";
   }
-  /**
-   * 十二时辰吉凶
-   */
-  getHourFortunes() {
-    const hours = this.getHours();
-    const l = [];
-    for (let i = 0; i < hours.length; i++) {
-      l.push(HourFortune.fromSixtyCycleHour(hours[i]));
-    }
-    return l;
+  getHourFortunes(method = "tyme", boundary) {
+    return method === "tyme" ? this.getHours().map((h) => HourFortune.fromSixtyCycleHour(h)) : AlmanacHourFortune.fromDay(this.getSixtyCycleDay(), method, boundary);
   }
   /**
    * 某年命与今日的关系，对应通胜「日禄」「择日须知」两栏
@@ -22097,4 +22220,4 @@ class DayAlmanac {
   }
 }
 
-export { ANNIVERSARY, AbstractChildLimitProvider, AbstractCulture, AbstractCultureDay, AbstractDay, AbstractFestival, AbstractLeapMonth, AbstractMonth, AbstractTraditionalYear, AbstractTyme, AbstractWeek, AbstractYear, Animal, AnniversaryFestival, BUDDHIST, BUDDHIST_OTHER, BanglaDay, Beast, BhutaneseDay, BikramSambatDay, BuddhistFestival, ChildLimit, ChildLimitInfo, China95ChildLimitProvider, Clash, Constellation, DailyNumbers, DayAlmanac, DayUnit, DecadeFortune, DefaultChildLimitProvider, DefaultEightCharProvider, DeityFestival, Dipper, Direction, DiyanetDay, Dog, DogDay, DreamOracle, Duty, DutyAdvice, EarthBranch, Ecliptic, EightChar, Element, ElementBalance, Era, EthiopianDay, Event, EventManager, EventType, FengShuiTip, FestivalCategory, FestivalEntry, FestivalOrdinals, FestivalPeriod, FestivalPeriods, Festivals, FetusDay, FetusEarthBranch, FetusHeavenStem, FetusMonth, FolkFestival, Fortune, GUANYIN, Gender, God, HeavenStem, HebrewDay, HebrewFestival, HebrewMonth, HideHeavenStem, HideHeavenStemDay, HideHeavenStemType, HijriDay, HijriMonth, HijriYear, HinduMonth, Holiday, HolidayCalendar, HolidayRule, HolidayType, HourFortune, IcsCalendar, IcsEvent, IndianDay, IndianFestival, IslamicFestival, JulianDay, KitchenGodSteed, KoreanLunarDay, LUNAR_FOLK, Land, LegalHoliday, LifeRelation, LoopTyme, Luck, LunarDay, LunarFestival, LunarHour, LunarMonth, LunarSeason, LunarSect1ChildLimitProvider, LunarSect2ChildLimitProvider, LunarSect2EightCharProvider, LunarWeek, LunarYear, MasterSungCalendar, MinorRen, MongolianDay, MonthGeneral, MonthUnit, MyanmarDay, NameSuggestion, Naming, Nine, NineDay, NineStar, NineStarChart, OfficialHolidayCalendar, Palace, PengZu, PengZuEarthBranch, PengZuHeavenStem, PersianDay, Phase, PhaseDay, Phenology, PhenologyDay, PlumRain, PlumRainDay, RabByungDay, RabByungElement, RabByungMonth, RabByungYear, SakaDay, SecondUnit, SevenStar, ShouXingUtil, Side, SixStar, Sixty, SixtyCycle, SixtyCycleDay, SixtyCycleHour, SixtyCycleMonth, SixtyCycleYear, SolarDay, SolarFestival, SolarHalfYear, SolarMonth, SolarSeason, SolarTerm, SolarTermDay, SolarTime, SolarWeek, SolarYear, Sound, TAOIST, Taboo, TaoistFestival, Ten, TenStar, Terrain, ThaiLunarDay, ThreePhenology, ThreePillars, Tithi, TwelveStar, Twenty, TwentyEightStar, UmmAlQuraDay, VegetarianType, VietnameseLunarDay, Week, WeekUnit, WuHouDay, YANG_GONG, YearUnit, YinYang, Zodiac, ZodiacFortune, ZodiacNumbers, Zone, findSankranti, getCategoryPriority, getSolarTermDay, readTungShing };
+export { ANNIVERSARY, AbstractChildLimitProvider, AbstractCulture, AbstractCultureDay, AbstractDay, AbstractFestival, AbstractLeapMonth, AbstractMonth, AbstractTraditionalYear, AbstractTyme, AbstractWeek, AbstractYear, AlmanacHourFortune, Animal, AnniversaryFestival, BUDDHIST, BUDDHIST_OTHER, BanglaDay, Beast, BhutaneseDay, BikramSambatDay, BuddhistFestival, ChildLimit, ChildLimitInfo, China95ChildLimitProvider, Clash, Constellation, DailyNumbers, DayAlmanac, DayUnit, DecadeFortune, DefaultChildLimitProvider, DefaultEightCharProvider, DeityFestival, Dipper, Direction, DiyanetDay, Dog, DogDay, DreamOracle, Duty, DutyAdvice, EarthBranch, Ecliptic, EightChar, Element, ElementBalance, Era, EthiopianDay, Event, EventManager, EventType, FengShuiTip, FestivalCategory, FestivalEntry, FestivalOrdinals, FestivalPeriod, FestivalPeriods, Festivals, FetusDay, FetusEarthBranch, FetusHeavenStem, FetusMonth, FolkFestival, Fortune, GUANYIN, Gender, God, HeavenStem, HebrewDay, HebrewFestival, HebrewMonth, HideHeavenStem, HideHeavenStemDay, HideHeavenStemType, HijriDay, HijriMonth, HijriYear, HinduMonth, Holiday, HolidayCalendar, HolidayRule, HolidayType, HourFortune, IcsCalendar, IcsEvent, IndianDay, IndianFestival, IslamicFestival, JulianDay, KitchenGodSteed, KoreanLunarDay, LUNAR_FOLK, Land, LegalHoliday, LifeRelation, LoopTyme, Luck, LunarDay, LunarFestival, LunarHour, LunarMonth, LunarSeason, LunarSect1ChildLimitProvider, LunarSect2ChildLimitProvider, LunarSect2EightCharProvider, LunarWeek, LunarYear, MasterSungCalendar, MinorRen, MongolianDay, MonthGeneral, MonthUnit, MyanmarDay, NameSuggestion, Naming, Nine, NineDay, NineStar, NineStarChart, OfficialHolidayCalendar, Palace, PengZu, PengZuEarthBranch, PengZuHeavenStem, PersianDay, Phase, PhaseDay, Phenology, PhenologyDay, PlumRain, PlumRainDay, RabByungDay, RabByungElement, RabByungMonth, RabByungYear, SakaDay, SecondUnit, SevenStar, ShouXingUtil, Side, SixStar, Sixty, SixtyCycle, SixtyCycleDay, SixtyCycleHour, SixtyCycleMonth, SixtyCycleYear, SolarDay, SolarFestival, SolarHalfYear, SolarMonth, SolarSeason, SolarTerm, SolarTermDay, SolarTime, SolarWeek, SolarYear, Sound, TAOIST, Taboo, TaoistFestival, Ten, TenStar, Terrain, ThaiLunarDay, ThreePhenology, ThreePillars, Tithi, TwelveStar, Twenty, TwentyEightStar, UmmAlQuraDay, VegetarianType, VietnameseLunarDay, Week, WeekUnit, WuHouDay, YANG_GONG, YearUnit, YinYang, Zodiac, ZodiacFortune, ZodiacNumbers, Zone, findSankranti, getCategoryPriority, getSolarTermDay, readTungShing };

@@ -617,6 +617,28 @@ export const API_FIELDS = [
     "code": "import {DayAlmanac} from 'tyme4ts-enhanced';\n\nconst a = DayAlmanac.fromYmd(2025, 4, 3);\nconst value = a.getHourFortunes();\n// 返回类型：HourFortune[]\nconsole.log(value.map(item => item.toString()));"
   },
   {
+    "id": "api-140",
+    "group": "择日",
+    "title": "风生水起时辰",
+    "expression": "a.getHourFortunes('fengshui').map(h => [h.getHour().getSixtyCycle().getName(), h.getName(), h.getConflicts()])",
+    "description": "按纸历归纳三级吉凶，列出岁破、月破、日破及五不遇时。个别印本结果会有差异。",
+    "parameters": "第二参数可选 noon（默认）、start-hour、solar-day 或 both-months，用于指定交节口径。",
+    "output": "[\n  \"庚子,中,\",\n  \"辛丑,吉,\",\n  \"壬寅,吉,\",\n  \"癸卯,吉,\",\n  \"甲辰,中,\",\n  \"乙巳,中,\",\n  \"丙午,中,\",\n  \"丁未,吉,\",\n  \"戊申,凶,日破,五不遇时\",\n  \"己酉,凶,月破\",\n  \"庚戌,吉,\",\n  \"辛亥,凶,岁破\"\n]",
+    "returns": "(string | HourConflict[])[][]",
+    "code": "import {DayAlmanac} from 'tyme4ts-enhanced';\n\nconst a = DayAlmanac.fromYmd(2025, 4, 3);\nconst value = a.getHourFortunes('fengshui').map(h => [h.getHour().getSixtyCycle().getName(), h.getName(), h.getConflicts()]);\n// 返回类型：(string | HourConflict[])[][]\nconsole.log(value.map(item => item.toString()));"
+  },
+  {
+    "id": "api-141",
+    "group": "择日",
+    "title": "宋韶光吉时推演",
+    "expression": "a.getHourFortunes('mastersung-estimate').filter(h => h.getGrade() === 0).map(h => h.getHour().getSixtyCycle().getEarthBranch().getName())",
+    "description": "只推演吉时集合。查实录请使用 a.getTungShing('mastersung')?.luckyHours。",
+    "parameters": "第二参数为交节口径，默认 both-months，首时与当日的年、月冲均排除。",
+    "output": "[\n  \"丑\",\n  \"寅\",\n  \"卯\",\n  \"未\",\n  \"戌\"\n]",
+    "returns": "string[]",
+    "code": "import {DayAlmanac} from 'tyme4ts-enhanced';\n\nconst a = DayAlmanac.fromYmd(2025, 4, 3);\nconst value = a.getHourFortunes('mastersung-estimate').filter(h => h.getGrade() === 0).map(h => h.getHour().getSixtyCycle().getEarthBranch().getName());\n// 返回类型：string[]\nconsole.log(value);"
+  },
+  {
     "id": "api-057",
     "group": "择日",
     "title": "九星",
@@ -876,7 +898,7 @@ export const API_FIELDS = [
     "expression": "Festivals.getStat()",
     "description": "返回各来源日期键数量；不是去重后的全年放假天数。",
     "parameters": "使用示例中构造的日期对象；本查询无需额外输入。",
-    "output": "{\n  \"anniversary\": 141,\n  \"folk\": 29,\n  \"buddhist\": 219,\n  \"buddhistOther\": 30,\n  \"guanyin\": 22,\n  \"yangGong\": 13,\n  \"taoist\": 96,\n  \"deity\": 125\n}",
+    "output": "{\n  \"anniversary\": 141,\n  \"folk\": 29,\n  \"buddhist\": 219,\n  \"buddhistOther\": 30,\n  \"guanyin\": 22,\n  \"yangGong\": 13,\n  \"taoist\": 96,\n  \"deity\": 126\n}",
     "returns": "{ [key: string]: number; }",
     "code": "import {DayAlmanac, Festivals} from 'tyme4ts-enhanced';\n\nconst a = DayAlmanac.fromYmd(2025, 4, 3);\nconst value = Festivals.getStat();\n// 返回类型：{ [key: string]: number; }\nconsole.log(value);"
   },

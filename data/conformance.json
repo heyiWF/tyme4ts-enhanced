@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-11-23",
+ "generated": "2027-01-01",
  "note": "跨语言一致性测试向量。日期取自 1900-01-01 起每隔 300 天，另加基准日与闰月、闰年、世纪交界样本。",
  "fields": {
   "solar": "公历 YYYY-MM-DD",
@@ -1812,7 +1812,7 @@
    "wuhou": "麋角解",
    "monthGeneral": "大吉",
    "voidBranches": "申酉",
-   "festivals": "斗降",
+   "festivals": "斗降、普庵祖师诞",
    "hijri": "1365年穆哈兰姆月26日",
    "hebrew": "5706年提别月27日",
    "ummAlQura": "1365年穆哈兰姆月27日",
@@ -6040,7 +6040,7 @@
    "wuhou": "雁北乡",
    "monthGeneral": "大吉",
    "voidBranches": "申酉",
-   "festivals": "斗降",
+   "festivals": "斗降、普庵祖师诞",
    "hijri": "1492年都尔喀尔德月26日",
    "hebrew": "5830年提别月26日",
    "ummAlQura": "1492年都尔喀尔德月26日",
